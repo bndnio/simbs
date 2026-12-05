@@ -41,3 +41,6 @@ jobs:
         with:
           eslint: true
           prettier: true
+
+      - name: Type check
+        run: npm run typecheck
