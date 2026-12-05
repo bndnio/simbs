@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import { GoogleAnalytics } from "@next/third-parties/google"
-import { getPreviewRef, PrismicPreview } from "@prismicio/next"
+import { PrismicPreview } from "@prismicio/next"
 import { repositoryName } from "@/prismicio"
 import { getAnnouncementBanner, getSingleton } from "@/lib/content"
 import { toAnnouncementBanner } from "@/lib/announcementBanner"
@@ -21,12 +21,11 @@ export default async function RootLayout({
 }: {
   children: ReactNode
 }) {
-  const ref = await getPreviewRef()
   const [navigation, banner, sponsors, acknowledgement] = await Promise.all([
-    getSingleton("navigation", ref),
-    getAnnouncementBanner(ref),
-    getSingleton("sponsors", ref),
-    getSingleton("territorial_acknowledgement", ref),
+    getSingleton("navigation"),
+    getAnnouncementBanner(),
+    getSingleton("sponsors"),
+    getSingleton("territorial_acknowledgement"),
   ])
 
   return (

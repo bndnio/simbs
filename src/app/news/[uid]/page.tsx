@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { getPreviewRef } from "@prismicio/next"
 import { SliceZone } from "@prismicio/react"
 import { getAllPosts, getPost } from "@/lib/content"
 import { imageUrl } from "@/lib/images"
@@ -18,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params) {
   const { uid } = await params
-  const post = await getPost(uid, await getPreviewRef())
+  const post = await getPost(uid)
   if (!post) notFound()
   return pageMetadata({
     path: `/news/${uid}`,
@@ -32,7 +31,7 @@ export async function generateMetadata({ params }: Params) {
 
 export default async function PostPage({ params }: Params) {
   const { uid } = await params
-  const post = await getPost(uid, await getPreviewRef())
+  const post = await getPost(uid)
   if (!post) notFound()
   const date = postDate(post)
   const author = postAuthor(post)

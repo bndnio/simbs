@@ -1,9 +1,5 @@
-import { cacheLife, cacheTag } from "next/cache"
 import { NotFoundError, type Content } from "@prismicio/client"
 import { createClient } from "@/prismicio"
-
-// Every query takes the preview ref (from getPreviewRef) as an argument, so
-// draft content is cached separately from published content.
 
 type SingletonType = Exclude<
   Content.AllDocumentTypes,
@@ -24,62 +20,37 @@ const postQuery = {
   ],
 }
 
-function cacheUntilNextPublish() {
-  cacheLife("max")
-  cacheTag("prismic")
-}
-
 function nullIfMissing(error: unknown): null {
   if (error instanceof NotFoundError) return null
   throw error
 }
 
-export async function getSingleton<Type extends SingletonType>(
-  type: Type,
-  ref?: string
-) {
-  "use cache"
-  cacheUntilNextPublish()
-  return createClient().getSingle<Content.AllDocumentTypes, Type>(type, {
-    ref,
-  })
+export function getSingleton<Type extends SingletonType>(type: Type) {
+  return createClient().getSingle<Content.AllDocumentTypes, Type>(type)
 }
 
-export async function getAnnouncementBanner(ref?: string) {
-  "use cache"
-  cacheUntilNextPublish()
-  return createClient()
-    .getSingle("announcement_banner", { ref })
-    .catch(nullIfMissing)
+export function getAnnouncementBanner() {
+  return createClient().getSingle("announcement_banner").catch(nullIfMissing)
 }
 
-export async function getLatestPosts(limit: number, ref?: string) {
-  "use cache"
-  cacheUntilNextPublish()
+export async function getLatestPosts(limit: number) {
   const { results } = await createClient().getByType("post", {
     ...postQuery,
     pageSize: limit,
-    ref,
   })
   return results
 }
 
-export async function getAllPosts(ref?: string) {
-  "use cache"
-  cacheUntilNextPublish()
-  return createClient().getAllByType("post", { ...postQuery, ref })
+export function getAllPosts() {
+  return createClient().getAllByType("post", postQuery)
 }
 
-export async function getPost(uid: string, ref?: string) {
-  "use cache"
-  cacheUntilNextPublish()
+export function getPost(uid: string) {
   return createClient()
-    .getByUID("post", uid, { fetchLinks: postQuery.fetchLinks, ref })
+    .getByUID("post", uid, { fetchLinks: postQuery.fetchLinks })
     .catch(nullIfMissing)
 }
 
-export async function getCategories(ref?: string) {
-  "use cache"
-  cacheUntilNextPublish()
-  return createClient().getAllByType("blog_post_category", { ref })
+export function getCategories() {
+  return createClient().getAllByType("blog_post_category")
 }

@@ -1,5 +1,4 @@
 import { asLinkAttrs, asText, type Content } from "@prismicio/client"
-import { getPreviewRef } from "@prismicio/next"
 import { SliceZone } from "@prismicio/react"
 import { getLatestPosts, getSingleton } from "@/lib/content"
 import { imageUrl } from "@/lib/images"
@@ -12,7 +11,7 @@ import PostCards from "@/components/PostCards"
 type Sponsor = Content.SponsorsDocumentData["sponsor"][number]
 
 export async function generateMetadata() {
-  const home = await getSingleton("home_page", await getPreviewRef())
+  const home = await getSingleton("home_page")
   return pageMetadata({
     path: "/",
     title: "Home",
@@ -110,11 +109,10 @@ function FacebookFeed() {
 }
 
 export default async function HomePage() {
-  const ref = await getPreviewRef()
   const [home, posts, sponsors] = await Promise.all([
-    getSingleton("home_page", ref),
-    getLatestPosts(3, ref),
-    getSingleton("sponsors", ref),
+    getSingleton("home_page"),
+    getLatestPosts(3),
+    getSingleton("sponsors"),
   ])
 
   return (

@@ -1,5 +1,4 @@
 import { asText } from "@prismicio/client"
-import { getPreviewRef } from "@prismicio/next"
 import { SliceZone } from "@prismicio/react"
 import { getSingleton } from "@/lib/content"
 import { imageUrl } from "@/lib/images"
@@ -24,7 +23,7 @@ export function standardPageMetadata(slug: Slug) {
 }
 
 export default async function StandardPage({ slug }: { slug: Slug }) {
-  const { data } = await getSingleton(pages[slug].type, await getPreviewRef())
+  const { data } = await getSingleton(pages[slug].type)
 
   return (
     <main>

@@ -1,5 +1,4 @@
 import { Fragment } from "react"
-import { cacheLife } from "next/cache"
 import {
   asLinkAttrs,
   type Content,
@@ -44,12 +43,6 @@ function SponsorTiers({ sponsors }: { sponsors: Sponsor[] }) {
   ))
 }
 
-async function CurrentYear() {
-  "use cache"
-  cacheLife("days")
-  return new Date().getFullYear()
-}
-
 export default function Footer({
   sponsors,
   acknowledgement,
@@ -85,7 +78,8 @@ export default function Footer({
           </li>
         </ul>
         <p>
-          ©<CurrentYear /> South Island Mountain Bike Society | Made with 🖤 by{" "}
+          ©{new Date().getFullYear()} South Island Mountain Bike Society | Made
+          with 🖤 by{" "}
           <a
             href="https://github.com/bndnio"
             target="_blank"
