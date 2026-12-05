@@ -27,12 +27,9 @@ function CTACard({ card }) {
       >
         <div className="card-top">
           <h3>{asText(card.card_title.richText)}</h3>
-          {card.card_description &&
-            asText(card.card_description.richText) && (
-              <span className="h5">
-                {asText(card.card_description.richText)}
-              </span>
-            )}
+          {card.card_description && asText(card.card_description.richText) && (
+            <span className="h5">{asText(card.card_description.richText)}</span>
+          )}
         </div>
         {card.cta_text && asText(card.cta_text.richText) && (
           <span className="btn">{asText(card.cta_text.richText)}</span>

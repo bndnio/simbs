@@ -21,7 +21,8 @@ header {
     height: $navbar-height;
     padding: 0rem 1rem;
 
-    transition: background-color 0.2s ease-in-out,
+    transition:
+      background-color 0.2s ease-in-out,
       border-bottom-color 0.2s ease-in-out;
     background-color: color.change($color: $color-background, $alpha: 1);
     border-bottom: 1px solid

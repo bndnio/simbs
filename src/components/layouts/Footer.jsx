@@ -36,11 +36,7 @@ const sponsorQuery = graphql`
 
 function Sponsor({ sponsor }) {
   return (
-    <a
-      href={sponsor.link?.url}
-      rel="noopener"
-      target={sponsor.link?.target}
-    >
+    <a href={sponsor.link?.url} rel="noopener" target={sponsor.link?.target}>
       <img src={sponsor.logo.url} alt={sponsor.logo.alt} className="sponsor" />
     </a>
   )
@@ -98,7 +94,9 @@ function Footer(props) {
   return (
     <footer>
       <div className="container">
-        <div className="acknowledge-text"><RichText field={ackText} /></div>
+        <div className="acknowledge-text">
+          <RichText field={ackText} />
+        </div>
         <Sponsors
           sponsors={props.prismicSponsors.data.sponsor}
           hideTopTierSponsors={hideTopTierSponsors}

@@ -11,90 +11,92 @@ import Categories from "../components/Categories"
 import toArray from "../utils/toArray"
 
 // Query for the News Home content in Prismic
-export const query = graphql`{
-  prismicBlogHome {
-    _previewable
-    id
-    type
-    data {
-      title {
-        richText
-      }
-      subtitle {
-        richText
-      }
-      image {
-        url
-        alt
-      }
-    }
-  }
-  allPrismicPost(sort: {data: {date: DESC}}) {
-    nodes {
+export const query = graphql`
+  {
+    prismicBlogHome {
       _previewable
       id
-      uid
       type
       data {
         title {
           richText
         }
-        author {
-          document {
-            ... on PrismicAuthor {
-              data {
-                first_name
-                last_name
+        subtitle {
+          richText
+        }
+        image {
+          url
+          alt
+        }
+      }
+    }
+    allPrismicPost(sort: { data: { date: DESC } }) {
+      nodes {
+        _previewable
+        id
+        uid
+        type
+        data {
+          title {
+            richText
+          }
+          author {
+            document {
+              ... on PrismicAuthor {
+                data {
+                  first_name
+                  last_name
+                }
               }
             }
           }
-        }
-        date
-        banner {
-          url(imgixParams: {ar: "16:9", fit: "crop"})
-          alt
-        }
-        categories {
-          category {
-            document {
-              ... on PrismicBlogPostCategory {
-                uid
-                data {
-                  name
+          date
+          banner {
+            url(imgixParams: { ar: "16:9", fit: "crop" })
+            alt
+          }
+          categories {
+            category {
+              document {
+                ... on PrismicBlogPostCategory {
+                  uid
+                  data {
+                    name
+                  }
+                }
+              }
+            }
+          }
+          body {
+            ... on PrismicPostDataBodyText {
+              slice_type
+              primary {
+                anchor
+                title {
+                  richText
+                }
+                text {
+                  richText
                 }
               }
             }
           }
         }
-        body {
-          ... on PrismicPostDataBodyText {
-            slice_type
-            primary {
-              anchor
-              title {
-                richText
-              }
-              text {
-                richText
-              }
-            }
+      }
+    }
+    allPrismicBlogPostCategory {
+      nodes {
+        uid
+        data {
+          name
+          description {
+            richText
           }
         }
       }
     }
   }
-  allPrismicBlogPostCategory {
-    nodes {
-      uid
-      data {
-        name
-        description {
-          richText
-        }
-      }
-    }
-  }
-}`
+`
 
 function postHasCategories(post, categories) {
   // If categories are falsey allow all posts
