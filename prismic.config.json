@@ -1,0 +1,13 @@
+{
+  "repositoryName": "simbs",
+  "routes": [
+    { "type": "home_page", "path": "/" },
+    { "type": "about_page", "path": "/about" },
+    { "type": "advocacy_page", "path": "/advocacy" },
+    { "type": "events_page", "path": "/events" },
+    { "type": "membership_page", "path": "/membership" },
+    { "type": "trails_page", "path": "/trails" },
+    { "type": "blog_home", "path": "/news" },
+    { "type": "post", "path": "/news/:uid" }
+  ]
+}
