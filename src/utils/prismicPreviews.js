@@ -1,5 +1,5 @@
+import { lazy } from "react"
 import linkResolver from "./linkResolver"
-import PostTemplate from "../templates/post"
 
 // Shared Prismic preview configuration used by gatsby-browser.js and gatsby-ssr.js
 export const repositoryConfigs = [
@@ -8,7 +8,7 @@ export const repositoryConfigs = [
     linkResolver,
     // Unpublished documents of these types render with the given template
     componentResolver: {
-      post: PostTemplate,
+      post: lazy(() => import("../templates/post")),
     },
   },
 ]
