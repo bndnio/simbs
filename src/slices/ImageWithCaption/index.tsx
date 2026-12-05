@@ -1,10 +1,10 @@
-import { asText, isFilled } from "@prismicio/client"
+import { asText, isFilled, type Content } from "@prismicio/client"
+import type { SliceComponentProps } from "@prismicio/react"
 import { imageUrl } from "@/lib/images"
-import type { LegacySliceProps } from "../types"
 
 export default function ImageWithCaption({
   slice,
-}: LegacySliceProps<"image_with_caption">) {
+}: SliceComponentProps<Content.ImageWithCaptionSlice>) {
   const { image, image_caption } = slice.primary
   if (!isFilled.image(image)) return null
   const caption = asText(image_caption)

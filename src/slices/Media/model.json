@@ -1,0 +1,43 @@
+{
+  "id": "media",
+  "legacyPaths": {
+    "post::body::media": "default"
+  },
+  "name": "Media",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "media_title": {
+          "config": {
+            "label": "Media Title",
+            "placeholder": "Media Title (optional)",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "media_link": {
+          "config": {
+            "label": "Media Link"
+          },
+          "type": "Embed"
+        },
+        "media_caption": {
+          "config": {
+            "label": "Media Caption",
+            "placeholder": "Media Caption (optional)",
+            "single": "heading3"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "format": "custom",
+  "id": "sponsorship_page",
+  "json": {
+    "Main": {
+      "title": {
+        "config": {
+          "label": "Title",
+          "placeholder": "Sponsors",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
+      },
+      "subtitle": {
+        "config": {
+          "label": "Subtitle",
+          "placeholder": "These people are great",
+          "single": "heading2"
+        },
+        "type": "StructuredText"
+      },
+      "image": {
+        "config": {
+          "constraint": {
+            "height": 700,
+            "width": 3072
+          },
+          "label": "Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      },
+      "description": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Description",
+          "multi": "paragraph,strong,em,hyperlink"
+        },
+        "type": "StructuredText"
+      },
+      "body": {
+        "config": {
+          "choices": {
+            "cta_cards": {
+              "description": "Series of CTA Cards",
+              "display": "list",
+              "fieldset": "CTA Cards",
+              "icon": "filter_none",
+              "non-repeat": {
+                "cta_cards_title": {
+                  "config": {
+                    "label": "CTA Cards Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
+                },
+                "cta_explainer_text": {
+                  "config": {
+                    "allowTargetBlank": true,
+                    "label": "CTA Explainer Text",
+                    "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "repeat": {
+                "cta_background": {
+                  "config": {
+                    "constraint": {},
+                    "label": "CTA Background",
+                    "thumbnails": []
+                  },
+                  "type": "Image"
+                },
+                "card_title": {
+                  "config": {
+                    "label": "Card Title",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
+                },
+                "card_description": {
+                  "config": {
+                    "allowTargetBlank": true,
+                    "label": "Card Description",
+                    "multi": "paragraph,strong,em,hyperlink"
+                  },
+                  "type": "StructuredText"
+                },
+                "cta_text": {
+                  "config": {
+                    "label": "CTA Text",
+                    "single": "heading4"
+                  },
+                  "type": "StructuredText"
+                },
+                "cta_internal_link": {
+                  "config": {
+                    "label": "CTA Internal Link",
+                    "placeholder": "/page"
+                  },
+                  "type": "Text"
+                },
+                "cta_link": {
+                  "config": {
+                    "allowTargetBlank": true,
+                    "label": "CTA Link",
+                    "select": null
+                  },
+                  "type": "Link"
+                }
+              },
+              "type": "Slice"
+            },
+            "info_panel": {
+              "description": "Alternating Image + Text Pairs",
+              "display": "list",
+              "fieldset": "Info Panel",
+              "icon": "art_track",
+              "non-repeat": {
+                "info_title": {
+                  "config": {
+                    "label": "Info Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "repeat": {
+                "info_image": {
+                  "config": {
+                    "constraint": {},
+                    "label": "Info Image",
+                    "thumbnails": []
+                  },
+                  "type": "Image"
+                },
+                "info_slogan": {
+                  "config": {
+                    "label": "Info Slogan",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
+                },
+                "info_description": {
+                  "config": {
+                    "allowTargetBlank": true,
+                    "label": "Info Description",
+                    "single": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "type": "Slice"
+            },
+            "text": {
+              "description": "Rich Text Section",
+              "fieldset": "Text",
+              "icon": "text_fields",
+              "non-repeat": {
+                "anchor": {
+                  "config": {
+                    "label": "anchor",
+                    "placeholder": "anchor"
+                  },
+                  "type": "Text"
+                },
+                "title": {
+                  "config": {
+                    "label": "title",
+                    "placeholder": "Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
+                },
+                "text": {
+                  "config": {
+                    "allowTargetBlank": true,
+                    "label": "text",
+                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,o-list-item",
+                    "placeholder": "Text content here"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "repeat": {},
+              "type": "Slice"
+            },
+            "image_with_caption": {
+              "description": "An image with an optional caption",
+              "fieldset": "Image with Caption",
+              "icon": "image",
+              "non-repeat": {
+                "image": {
+                  "config": {
+                    "constraint": {
+                      "width": null
+                    },
+                    "label": "Image",
+                    "thumbnails": []
+                  },
+                  "type": "Image"
+                },
+                "iamge_caption": {
+                  "config": {
+                    "label": "Image Caption",
+                    "placeholder": "Image Caption...",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "repeat": {},
+              "type": "Slice"
+            },
+            "sponsors_card_list": {
+              "description": "Card layout of our sponsors",
+              "display": "list",
+              "fieldset": "Sponsors Card List",
+              "icon": "monetization_on",
+              "non-repeat": {
+                "anchor": {
+                  "config": {
+                    "label": "Anchor",
+                    "placeholder": "double_black_diamond"
+                  },
+                  "type": "Text"
+                },
+                "sponsors_card_list_title": {
+                  "config": {
+                    "label": "Sponsors Card list Title",
+                    "placeholder": "Double Black Diamond Sponsors",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
+                },
+                "tier": {
+                  "config": {
+                    "label": "Tier",
+                    "options": [
+                      "Double Black Diamond",
+                      "Black Diamond",
+                      "Blue Square",
+                      "Green Circle"
+                    ],
+                    "placeholder": "Sponsor Tier"
+                  },
+                  "type": "Select"
+                }
+              },
+              "repeat": {},
+              "type": "Slice"
+            }
+          },
+          "labels": null
+        },
+        "fieldset": "Slice zone",
+        "type": "Slices"
+      }
+    }
+  },
+  "label": "Sponsorship Page",
+  "repeatable": false,
+  "status": true
+}

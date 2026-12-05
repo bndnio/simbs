@@ -1,32 +1,34 @@
 {
-  "id": "announcement_banner",
-  "label": "Announcement Banner",
-  "repeatable": false,
-  "status": true,
   "format": "custom",
+  "id": "announcement_banner",
   "json": {
     "Main": {
       "show_banner": {
-        "type": "Boolean",
         "config": {
           "default_value": false,
-          "label": "Show banner"
-        }
+          "label": "show_banner"
+        },
+        "type": "Boolean"
       },
       "message": {
-        "type": "StructuredText",
         "config": {
-          "multi": "paragraph,strong,em",
-          "label": "Message"
-        }
+          "label": "message",
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink",
+          "placeholder": "announcement message"
+        },
+        "type": "StructuredText"
       },
       "link": {
-        "type": "Link",
         "config": {
           "allowTargetBlank": true,
-          "label": "Link"
-        }
+          "label": "link",
+          "placeholder": "link when clicked"
+        },
+        "type": "Link"
       }
     }
-  }
+  },
+  "label": "Announcement Banner",
+  "repeatable": false,
+  "status": true
 }

@@ -1,0 +1,82 @@
+{
+  "id": "cta_cards",
+  "legacyPaths": {
+    "home_page::body::cta_cards": "default"
+  },
+  "name": "CtaCards",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {
+        "cta_background": {
+          "config": {
+            "constraint": {},
+            "label": "CTA Background",
+            "thumbnails": []
+          },
+          "type": "Image"
+        },
+        "card_title": {
+          "config": {
+            "label": "Card Title",
+            "single": "heading3"
+          },
+          "type": "StructuredText"
+        },
+        "card_description": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Card Description",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "cta_text": {
+          "config": {
+            "label": "CTA Text",
+            "single": "heading4"
+          },
+          "type": "StructuredText"
+        },
+        "cta_internal_link": {
+          "config": {
+            "label": "CTA Internal Link",
+            "placeholder": "/page"
+          },
+          "type": "Text"
+        },
+        "cta_link": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "CTA Link",
+            "select": null
+          },
+          "type": "Link"
+        }
+      },
+      "name": "Default",
+      "primary": {
+        "cta_cards_title": {
+          "config": {
+            "label": "CTA Cards Title",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "cta_explainer_text": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "CTA Explainer Text",
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

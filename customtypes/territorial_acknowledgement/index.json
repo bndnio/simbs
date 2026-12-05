@@ -1,19 +1,19 @@
 {
-  "id": "territorial_acknowledgement",
-  "label": "Territorial Acknowledgement",
-  "repeatable": false,
-  "status": true,
   "format": "custom",
+  "id": "territorial_acknowledgement",
   "json": {
     "Main": {
       "text": {
-        "type": "StructuredText",
         "config": {
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
           "allowTargetBlank": true,
-          "label": "text"
-        }
+          "label": "text",
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+        },
+        "type": "StructuredText"
       }
     }
-  }
+  },
+  "label": "Territorial Acknowledgement",
+  "repeatable": false,
+  "status": true
 }

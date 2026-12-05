@@ -1,7 +1,9 @@
-import { asText } from "@prismicio/client"
-import type { LegacySliceProps } from "../types"
+import { asText, type Content } from "@prismicio/client"
+import type { SliceComponentProps } from "@prismicio/react"
 
-export default function Media({ slice }: LegacySliceProps<"media">) {
+export default function Media({
+  slice,
+}: SliceComponentProps<Content.MediaSlice>) {
   const caption = asText(slice.primary.media_caption)
 
   return (

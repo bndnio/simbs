@@ -1,9 +1,9 @@
-import { asText } from "@prismicio/client"
+import { asText, type Content } from "@prismicio/client"
 import { imageUrl } from "@/lib/images"
 import RichText from "@/components/RichText"
-import type { LegacySliceProps } from "../types"
+import type { SliceComponentProps } from "@prismicio/react"
 
-type Member = LegacySliceProps<"team">["slice"]["items"][number]
+type Member = Content.TeamSlice["items"][number]
 
 function Portrait({ member }: { member: Member }) {
   const portrait = imageUrl(member.portrait)
@@ -39,7 +39,9 @@ function TeamMember({ member }: { member: Member }) {
   )
 }
 
-export default function Team({ slice }: LegacySliceProps<"team">) {
+export default function Team({
+  slice,
+}: SliceComponentProps<Content.TeamSlice>) {
   const heading = asText(slice.primary.team_section)
 
   return (

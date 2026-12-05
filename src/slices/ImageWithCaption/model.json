@@ -1,0 +1,39 @@
+{
+  "id": "image_with_caption",
+  "legacyPaths": {
+    "post::body::image_with_caption": "default"
+  },
+  "name": "ImageWithCaption",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "image": {
+          "config": {
+            "constraint": {
+              "width": null
+            },
+            "label": "Image",
+            "thumbnails": []
+          },
+          "type": "Image"
+        },
+        "image_caption": {
+          "config": {
+            "label": "Image Caption",
+            "placeholder": "Image Caption...",
+            "single": "heading3"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

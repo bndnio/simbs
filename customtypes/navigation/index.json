@@ -1,44 +1,44 @@
 {
-  "id": "navigation",
-  "label": "Navigation",
-  "repeatable": false,
-  "status": true,
   "format": "custom",
+  "id": "navigation",
   "json": {
     "Main": {
       "logo": {
-        "type": "Image",
         "config": {
           "constraint": {
-            "width": null,
-            "height": null
+            "height": null,
+            "width": null
           },
-          "thumbnails": [],
-          "label": "logo"
-        }
+          "label": "logo",
+          "thumbnails": []
+        },
+        "type": "Image"
       },
       "navto": {
-        "type": "Group",
         "config": {
           "fields": {
             "page_name": {
-              "type": "Text",
               "config": {
                 "label": "Page Name",
                 "placeholder": "Page"
-              }
+              },
+              "type": "Text"
             },
             "page": {
-              "type": "Text",
               "config": {
                 "label": "page",
                 "placeholder": "/page"
-              }
+              },
+              "type": "Text"
             }
           },
           "label": "NavTo"
-        }
+        },
+        "type": "Group"
       }
     }
-  }
+  },
+  "label": "Navigation",
+  "repeatable": false,
+  "status": true
 }

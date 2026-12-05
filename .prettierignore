@@ -2,3 +2,7 @@
 next-env.d.ts
 package-lock.json
 prismicio-types.d.ts
+customtypes
+src/slices/index.ts
+src/slices/*/model.json
+prismic.config.json
