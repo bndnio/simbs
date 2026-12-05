@@ -3,6 +3,7 @@
   "private": true,
   "description": "The SIMBS website built using Next.js connected to Prismic CMS",
   "version": "0.1.0",
+  "type": "module",
   "author": "Brendon",
   "dependencies": {
     "@next/third-parties": "^16.5.0",
@@ -33,7 +34,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write . && eslint . --fix",
-    "test": "npm run lint && npm run typecheck"
+    "test": "npm run lint && npm run typecheck",
+    "migrate:pages": "node scripts/migrate-pages.ts"
   },
   "repository": {
     "type": "git",
