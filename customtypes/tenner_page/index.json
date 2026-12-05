@@ -1,0 +1,96 @@
+{
+  "format": "custom",
+  "id": "tenner_page",
+  "json": {
+    "Main": {
+      "title": {
+        "config": {
+          "label": "Title",
+          "placeholder": "Tenner",
+          "single": "heading1,heading2,heading3,heading4,heading5,heading6"
+        },
+        "type": "StructuredText"
+      },
+      "subtitle": {
+        "config": {
+          "label": "Subtitle",
+          "placeholder": "Community Enduro Races",
+          "single": "heading1,heading2,heading3,heading4,heading5,heading6"
+        },
+        "type": "StructuredText"
+      },
+      "body": {
+        "config": {
+          "choices": {
+            "text": {
+              "description": "Rich Text Section",
+              "fieldset": "Text",
+              "icon": "text_fields",
+              "non-repeat": {
+                "anchor": {
+                  "config": {
+                    "label": "anchor",
+                    "placeholder": "anchor"
+                  },
+                  "type": "Text"
+                },
+                "title": {
+                  "config": {
+                    "label": "title",
+                    "placeholder": "Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
+                },
+                "text": {
+                  "config": {
+                    "allowTargetBlank": true,
+                    "label": "text",
+                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item",
+                    "placeholder": "Text content here"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "repeat": {},
+              "type": "Slice"
+            },
+            "image_with_caption": {
+              "description": "An image with an optional caption",
+              "fieldset": "Image with Caption",
+              "icon": "image",
+              "non-repeat": {
+                "image": {
+                  "config": {
+                    "constraint": {
+                      "width": null
+                    },
+                    "label": "Image",
+                    "thumbnails": []
+                  },
+                  "type": "Image"
+                },
+                "image_caption": {
+                  "config": {
+                    "label": "Image Caption",
+                    "placeholder": "Image Caption...",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "repeat": {},
+              "type": "Slice"
+            }
+          },
+          "labels": {}
+        },
+        "fieldset": "Slice zone",
+        "type": "Slices"
+      }
+    }
+  },
+  "label": "Tenner Page",
+  "repeatable": false,
+  "status": true
+}

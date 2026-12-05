@@ -1,148 +1,148 @@
 {
-  "id": "advocacy_page",
-  "label": "Advocacy Page",
-  "repeatable": false,
-  "status": true,
   "format": "custom",
+  "id": "advocacy_page",
   "json": {
     "Main": {
       "title": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading1",
           "label": "Title",
-          "placeholder": "Advocacy"
-        }
+          "placeholder": "Advocacy",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
       },
       "subtitle": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading2",
           "label": "Subtitle",
-          "placeholder": "SIMBS Does Things"
-        }
+          "placeholder": "SIMBS Does Things",
+          "single": "heading2"
+        },
+        "type": "StructuredText"
       },
       "image": {
-        "type": "Image",
         "config": {
           "constraint": {
-            "width": 3072,
-            "height": 700
+            "height": 700,
+            "width": 3072
           },
-          "thumbnails": [],
-          "label": "Image"
-        }
+          "label": "Image",
+          "thumbnails": []
+        },
+        "type": "Image"
       },
       "description": {
-        "type": "StructuredText",
         "config": {
-          "multi": "paragraph, strong, em, hyperlink",
           "allowTargetBlank": true,
           "label": "Description",
+          "multi": "paragraph,strong,em,hyperlink",
           "placeholder": "What does advocacy mean for SIMBS?"
-        }
+        },
+        "type": "StructuredText"
       },
       "body": {
-        "type": "Slices",
-        "fieldset": "Slice zone",
         "config": {
-          "labels": {},
           "choices": {
             "text": {
-              "type": "Slice",
-              "fieldset": "Text",
               "description": "Rich Text Section",
+              "fieldset": "Text",
               "icon": "text_fields",
               "non-repeat": {
                 "anchor": {
-                  "type": "Text",
                   "config": {
                     "label": "anchor",
                     "placeholder": "anchor"
-                  }
+                  },
+                  "type": "Text"
                 },
                 "title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading2",
                     "label": "title",
-                    "placeholder": "Title"
-                  }
+                    "placeholder": "Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
                 },
                 "text": {
-                  "type": "StructuredText",
                   "config": {
-                    "multi": "paragraph, preformatted, heading3, heading4, heading5, heading6, strong, em, hyperlink, image, embed, list-item, o-list-item, o-list-item",
                     "allowTargetBlank": true,
                     "label": "text",
+                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,o-list-item",
                     "placeholder": "Text content here"
-                  }
+                  },
+                  "type": "StructuredText"
                 }
               },
-              "repeat": {}
+              "repeat": {},
+              "type": "Slice"
             },
             "info_panel": {
-              "type": "Slice",
-              "fieldset": "Info Panel",
               "description": "Alternating Image + Text Pairs",
-              "icon": "art_track",
               "display": "list",
+              "fieldset": "Info Panel",
+              "icon": "art_track",
               "non-repeat": {
                 "info_title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading2",
-                    "label": "Info Title"
-                  }
+                    "label": "Info Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
                 }
               },
               "repeat": {
                 "info_image": {
-                  "type": "Image",
                   "config": {
                     "constraint": {},
-                    "thumbnails": [],
-                    "label": "Info Image"
-                  }
+                    "label": "Info Image",
+                    "thumbnails": []
+                  },
+                  "type": "Image"
                 },
                 "info_slogan": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading3",
-                    "label": "Info Slogan"
-                  }
+                    "label": "Info Slogan",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
                 },
                 "info_description": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "paragraph, strong, em, hyperlink, list-item, o-list-item",
                     "allowTargetBlank": true,
-                    "label": "Info Description"
-                  }
+                    "label": "Info Description",
+                    "single": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+                  },
+                  "type": "StructuredText"
                 }
-              }
+              },
+              "type": "Slice"
             },
             "pull_quote": {
-              "type": "Slice",
-              "fieldset": "Pull Quote",
               "description": "A Pull Quote section",
+              "display": "list",
+              "fieldset": "Pull Quote",
               "icon": "format_quote",
               "non-repeat": {
                 "quote": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "paragraph",
                     "label": "Quote",
-                    "placeholder": "Post Quote..."
-                  }
+                    "placeholder": "Post Quote...",
+                    "single": "paragraph"
+                  },
+                  "type": "StructuredText"
                 }
               },
               "repeat": {},
-              "display": "list"
+              "type": "Slice"
             }
-          }
-        }
+          },
+          "labels": {}
+        },
+        "fieldset": "Slice zone",
+        "type": "Slices"
       }
     }
-  }
+  },
+  "label": "Advocacy Page",
+  "repeatable": false,
+  "status": true
 }

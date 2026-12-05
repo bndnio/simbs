@@ -290,6 +290,33 @@ interface AboutPageDocumentData {
 export type AboutPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<AboutPageDocumentData>, "about_page", Lang>;
 
 /**
+ * Content for Acknowledgements documents
+ */
+interface AcknowledgementsDocumentData {
+	/**
+	 * Acknowledgements field in *Acknowledgements*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: acknowledgements.acknowledgements
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	acknowledgements: prismic.RichTextField;
+}
+
+/**
+ * Acknowledgements document from Prismic
+ *
+ * - **API ID**: `acknowledgements`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AcknowledgementsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<AcknowledgementsDocumentData>, "acknowledgements", Lang>;
+
+/**
  * Primary content in *Advocacy Page → Slice zone → Text → Primary*
  */
 export interface AdvocacyPageDocumentDataBodyTextSlicePrimary {
@@ -482,7 +509,7 @@ export type AdvocacyPageDocument<Lang extends string = string> = prismic.Prismic
  */
 interface AnnouncementBannerDocumentData {
 	/**
-	 * Show banner field in *Announcement Banner*
+	 * show_banner field in *Announcement Banner*
 	 *
 	 * - **Field Type**: Boolean
 	 * - **Placeholder**: *None*
@@ -494,10 +521,10 @@ interface AnnouncementBannerDocumentData {
 	show_banner: prismic.BooleanField;
 	
 	/**
-	 * Message field in *Announcement Banner*
+	 * message field in *Announcement Banner*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: announcement message
 	 * - **API ID Path**: announcement_banner.message
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
@@ -505,10 +532,10 @@ interface AnnouncementBannerDocumentData {
 	message: prismic.RichTextField;
 	
 	/**
-	 * Link field in *Announcement Banner*
+	 * link field in *Announcement Banner*
 	 *
 	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: link when clicked
 	 * - **API ID Path**: announcement_banner.link
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/link
@@ -566,11 +593,11 @@ interface AuthorDocumentData {
 export type AuthorDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<AuthorDocumentData>, "author", Lang>;
 
 /**
- * Content for Blog Home documents
+ * Content for News Home documents
  */
 interface BlogHomeDocumentData {
 	/**
-	 * Title field in *Blog Home*
+	 * Title field in *News Home*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: Blog
@@ -581,7 +608,7 @@ interface BlogHomeDocumentData {
 	title: prismic.RichTextField;
 	
 	/**
-	 * Subtitle field in *Blog Home*
+	 * Subtitle field in *News Home*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: News About Things
@@ -592,7 +619,7 @@ interface BlogHomeDocumentData {
 	subtitle: prismic.RichTextField;
 	
 	/**
-	 * Image field in *Blog Home*
+	 * Image field in *News Home*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -604,7 +631,7 @@ interface BlogHomeDocumentData {
 }
 
 /**
- * Blog Home document from Prismic
+ * News Home document from Prismic
  *
  * - **API ID**: `blog_home`
  * - **Repeatable**: `false`
@@ -615,11 +642,11 @@ interface BlogHomeDocumentData {
 export type BlogHomeDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<BlogHomeDocumentData>, "blog_home", Lang>;
 
 /**
- * Content for Blog Post Category documents
+ * Content for Post Category documents
  */
 interface BlogPostCategoryDocumentData {
 	/**
-	 * Category Name field in *Blog Post Category*
+	 * Category Name field in *Post Category*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: News
@@ -630,7 +657,7 @@ interface BlogPostCategoryDocumentData {
 	name: prismic.KeyTextField;
 	
 	/**
-	 * Description field in *Blog Post Category*
+	 * Description field in *Post Category*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: Up to date news about SIMBS.
@@ -642,7 +669,7 @@ interface BlogPostCategoryDocumentData {
 }
 
 /**
- * Blog Post Category document from Prismic
+ * Post Category document from Prismic
  *
  * - **API ID**: `blog_post_category`
  * - **Repeatable**: `true`
@@ -1012,6 +1039,17 @@ interface HomePageDocumentData {
 	cta_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
+	 * Newsletter Signup field in *Home Page*
+	 *
+	 * - **Field Type**: Embed
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: home_page.newsletter_signup
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/embed
+	 */
+	newsletter_signup: prismic.EmbedField
+	
+	/**
 	 * Sponsors Title field in *Home Page*
 	 *
 	 * - **Field Type**: Rich Text
@@ -1044,36 +1082,6 @@ interface HomePageDocumentData {
  * @typeParam Lang - Language API ID of the document.
  */
 export type HomePageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomePageDocumentData>, "home_page", Lang>;
-
-/**
- * Primary content in *Membership Page → Slice zone → Image with Caption → Primary*
- */
-export interface MembershipPageDocumentDataBodyImageWithCaptionSlicePrimary {
-	/**
-	 * Image field in *Membership Page → Slice zone → Image with Caption → Primary*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: membership_page.body[].image_with_caption.primary.image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	image: prismic.ImageField<never>;
-	
-	/**
-	 * Image Caption field in *Membership Page → Slice zone → Image with Caption → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Image Caption...
-	 * - **API ID Path**: membership_page.body[].image_with_caption.primary.image_caption
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	image_caption: prismic.RichTextField;
-}
-
-/**
- * Slice for *Membership Page → Slice zone*
- */
-export type MembershipPageDocumentDataBodyImageWithCaptionSlice = prismic.Slice<"image_with_caption", Simplify<MembershipPageDocumentDataBodyImageWithCaptionSlicePrimary>, never>
 
 /**
  * Primary content in *Membership Page → Slice zone → Text → Primary*
@@ -1250,7 +1258,97 @@ export interface MembershipPageDocumentDataBodyCtaCardsSliceItem {
  */
 export type MembershipPageDocumentDataBodyCtaCardsSlice = prismic.Slice<"cta_cards", Simplify<MembershipPageDocumentDataBodyCtaCardsSlicePrimary>, Simplify<MembershipPageDocumentDataBodyCtaCardsSliceItem>>
 
-type MembershipPageDocumentDataBodySlice = MembershipPageDocumentDataBodyImageWithCaptionSlice | MembershipPageDocumentDataBodyTextSlice | MembershipPageDocumentDataBodyMediaSlice | MembershipPageDocumentDataBodyCtaCardsSlice
+/**
+ * Primary content in *Membership Page → Slice zone → Banner with caption → Primary*
+ */
+export interface MembershipPageDocumentDataBodyBannerWithCaptionSlicePrimary {
+	/**
+	 * Image Banner field in *Membership Page → Slice zone → Banner with caption → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: membership_page.body[].banner_with_caption.primary.image_banner
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image_banner: prismic.ImageField<never>;
+	
+	/**
+	 * Title Of banner field in *Membership Page → Slice zone → Banner with caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: My title of banner
+	 * - **API ID Path**: membership_page.body[].banner_with_caption.primary.title_of_banner
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title_of_banner: prismic.RichTextField;
+	
+	/**
+	 * Description field in *Membership Page → Slice zone → Banner with caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: My description
+	 * - **API ID Path**: membership_page.body[].banner_with_caption.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Button label field in *Membership Page → Slice zone → Banner with caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Click Here
+	 * - **API ID Path**: membership_page.body[].banner_with_caption.primary.button_label
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	button_label: prismic.RichTextField;
+	
+	/**
+	 * Button Link field in *Membership Page → Slice zone → Banner with caption → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: Select the link
+	 * - **API ID Path**: membership_page.body[].banner_with_caption.primary.button_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	button_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Slice for *Membership Page → Slice zone*
+ */
+export type MembershipPageDocumentDataBodyBannerWithCaptionSlice = prismic.Slice<"banner_with_caption", Simplify<MembershipPageDocumentDataBodyBannerWithCaptionSlicePrimary>, never>
+
+/**
+ * Primary content in *Membership Page → Slice zone → Image with Caption → Primary*
+ */
+export interface MembershipPageDocumentDataBodyImageWithCaptionSlicePrimary {
+	/**
+	 * Image field in *Membership Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: membership_page.body[].image_with_caption.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Image Caption field in *Membership Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Image Caption...
+	 * - **API ID Path**: membership_page.body[].image_with_caption.primary.iamge_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	iamge_caption: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Membership Page → Slice zone*
+ */
+export type MembershipPageDocumentDataBodyImageWithCaptionSlice = prismic.Slice<"image_with_caption", Simplify<MembershipPageDocumentDataBodyImageWithCaptionSlicePrimary>, never>
+
+type MembershipPageDocumentDataBodySlice = MembershipPageDocumentDataBodyTextSlice | MembershipPageDocumentDataBodyMediaSlice | MembershipPageDocumentDataBodyCtaCardsSlice | MembershipPageDocumentDataBodyBannerWithCaptionSlice | MembershipPageDocumentDataBodyImageWithCaptionSlice
 
 /**
  * Content for Membership Page documents
@@ -1655,27 +1753,17 @@ export interface PostDocumentDataBodyTeamSliceItem {
 	 * Position field in *Post → Slice zone → Team → Items*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Trail Director
+	 * - **Placeholder**: Design director
 	 * - **API ID Path**: post.body[].team.items.position
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	position: prismic.RichTextField;
 	
 	/**
-	 * email field in *Post → Slice zone → Team → Items*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: position@simbs.com
-	 * - **API ID Path**: post.body[].team.items.email
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	email: prismic.KeyTextField;
-	
-	/**
 	 * description field in *Post → Slice zone → Team → Items*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Description of position
+	 * - **Placeholder**: Description of person / position
 	 * - **API ID Path**: post.body[].team.items.description
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
@@ -1876,6 +1964,742 @@ interface SponsorsDocumentData {
 export type SponsorsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SponsorsDocumentData>, "sponsors", Lang>;
 
 /**
+ * Primary content in *Sponsorship Page → Slice zone → CTA Cards → Primary*
+ */
+export interface SponsorshipPageDocumentDataBodyCtaCardsSlicePrimary {
+	/**
+	 * CTA Cards Title field in *Sponsorship Page → Slice zone → CTA Cards → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.primary.cta_cards_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_cards_title: prismic.RichTextField;
+	
+	/**
+	 * CTA Explainer Text field in *Sponsorship Page → Slice zone → CTA Cards → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.primary.cta_explainer_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_explainer_text: prismic.RichTextField;
+}
+
+/**
+ * Item content in *Sponsorship Page → Slice zone → CTA Cards → Items*
+ */
+export interface SponsorshipPageDocumentDataBodyCtaCardsSliceItem {
+	/**
+	 * CTA Background field in *Sponsorship Page → Slice zone → CTA Cards → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.items.cta_background
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	cta_background: prismic.ImageField<never>;
+	
+	/**
+	 * Card Title field in *Sponsorship Page → Slice zone → CTA Cards → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.items.card_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	card_title: prismic.RichTextField;
+	
+	/**
+	 * Card Description field in *Sponsorship Page → Slice zone → CTA Cards → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.items.card_description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	card_description: prismic.RichTextField;
+	
+	/**
+	 * CTA Text field in *Sponsorship Page → Slice zone → CTA Cards → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.items.cta_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_text: prismic.RichTextField;
+	
+	/**
+	 * CTA Internal Link field in *Sponsorship Page → Slice zone → CTA Cards → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: /page
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.items.cta_internal_link
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	cta_internal_link: prismic.KeyTextField;
+	
+	/**
+	 * CTA Link field in *Sponsorship Page → Slice zone → CTA Cards → Items*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].cta_cards.items.cta_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Slice for *Sponsorship Page → Slice zone*
+ */
+export type SponsorshipPageDocumentDataBodyCtaCardsSlice = prismic.Slice<"cta_cards", Simplify<SponsorshipPageDocumentDataBodyCtaCardsSlicePrimary>, Simplify<SponsorshipPageDocumentDataBodyCtaCardsSliceItem>>
+
+/**
+ * Primary content in *Sponsorship Page → Slice zone → Info Panel → Primary*
+ */
+export interface SponsorshipPageDocumentDataBodyInfoPanelSlicePrimary {
+	/**
+	 * Info Title field in *Sponsorship Page → Slice zone → Info Panel → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].info_panel.primary.info_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	info_title: prismic.RichTextField;
+}
+
+/**
+ * Item content in *Sponsorship Page → Slice zone → Info Panel → Items*
+ */
+export interface SponsorshipPageDocumentDataBodyInfoPanelSliceItem {
+	/**
+	 * Info Image field in *Sponsorship Page → Slice zone → Info Panel → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].info_panel.items.info_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	info_image: prismic.ImageField<never>;
+	
+	/**
+	 * Info Slogan field in *Sponsorship Page → Slice zone → Info Panel → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].info_panel.items.info_slogan
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	info_slogan: prismic.RichTextField;
+	
+	/**
+	 * Info Description field in *Sponsorship Page → Slice zone → Info Panel → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].info_panel.items.info_description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	info_description: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Sponsorship Page → Slice zone*
+ */
+export type SponsorshipPageDocumentDataBodyInfoPanelSlice = prismic.Slice<"info_panel", Simplify<SponsorshipPageDocumentDataBodyInfoPanelSlicePrimary>, Simplify<SponsorshipPageDocumentDataBodyInfoPanelSliceItem>>
+
+/**
+ * Primary content in *Sponsorship Page → Slice zone → Text → Primary*
+ */
+export interface SponsorshipPageDocumentDataBodyTextSlicePrimary {
+	/**
+	 * anchor field in *Sponsorship Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: anchor
+	 * - **API ID Path**: sponsorship_page.body[].text.primary.anchor
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor: prismic.KeyTextField;
+	
+	/**
+	 * title field in *Sponsorship Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Title
+	 * - **API ID Path**: sponsorship_page.body[].text.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * text field in *Sponsorship Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Text content here
+	 * - **API ID Path**: sponsorship_page.body[].text.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Sponsorship Page → Slice zone*
+ */
+export type SponsorshipPageDocumentDataBodyTextSlice = prismic.Slice<"text", Simplify<SponsorshipPageDocumentDataBodyTextSlicePrimary>, never>
+
+/**
+ * Primary content in *Sponsorship Page → Slice zone → Image with Caption → Primary*
+ */
+export interface SponsorshipPageDocumentDataBodyImageWithCaptionSlicePrimary {
+	/**
+	 * Image field in *Sponsorship Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[].image_with_caption.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Image Caption field in *Sponsorship Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Image Caption...
+	 * - **API ID Path**: sponsorship_page.body[].image_with_caption.primary.iamge_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	iamge_caption: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Sponsorship Page → Slice zone*
+ */
+export type SponsorshipPageDocumentDataBodyImageWithCaptionSlice = prismic.Slice<"image_with_caption", Simplify<SponsorshipPageDocumentDataBodyImageWithCaptionSlicePrimary>, never>
+
+/**
+ * Primary content in *Sponsorship Page → Slice zone → Sponsors Card List → Primary*
+ */
+export interface SponsorshipPageDocumentDataBodySponsorsCardListSlicePrimary {
+	/**
+	 * Anchor field in *Sponsorship Page → Slice zone → Sponsors Card List → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: double_black_diamond
+	 * - **API ID Path**: sponsorship_page.body[].sponsors_card_list.primary.anchor
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor: prismic.KeyTextField;
+	
+	/**
+	 * Sponsors Card list Title field in *Sponsorship Page → Slice zone → Sponsors Card List → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Double Black Diamond Sponsors
+	 * - **API ID Path**: sponsorship_page.body[].sponsors_card_list.primary.sponsors_card_list_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	sponsors_card_list_title: prismic.RichTextField;
+	
+	/**
+	 * Tier field in *Sponsorship Page → Slice zone → Sponsors Card List → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: Sponsor Tier
+	 * - **API ID Path**: sponsorship_page.body[].sponsors_card_list.primary.tier
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	tier: prismic.SelectField<"Double Black Diamond" | "Black Diamond" | "Blue Square" | "Green Circle">;
+}
+
+/**
+ * Slice for *Sponsorship Page → Slice zone*
+ */
+export type SponsorshipPageDocumentDataBodySponsorsCardListSlice = prismic.Slice<"sponsors_card_list", Simplify<SponsorshipPageDocumentDataBodySponsorsCardListSlicePrimary>, never>
+
+type SponsorshipPageDocumentDataBodySlice = SponsorshipPageDocumentDataBodyCtaCardsSlice | SponsorshipPageDocumentDataBodyInfoPanelSlice | SponsorshipPageDocumentDataBodyTextSlice | SponsorshipPageDocumentDataBodyImageWithCaptionSlice | SponsorshipPageDocumentDataBodySponsorsCardListSlice
+
+/**
+ * Content for Sponsorship Page documents
+ */
+interface SponsorshipPageDocumentData {
+	/**
+	 * Title field in *Sponsorship Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Sponsors
+	 * - **API ID Path**: sponsorship_page.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Subtitle field in *Sponsorship Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: These people are great
+	 * - **API ID Path**: sponsorship_page.subtitle
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+	
+	/**
+	 * Image field in *Sponsorship Page*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.image
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Description field in *Sponsorship Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.description
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Slice zone field in *Sponsorship Page*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sponsorship_page.body[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	body: prismic.SliceZone<SponsorshipPageDocumentDataBodySlice>;
+}
+
+/**
+ * Sponsorship Page document from Prismic
+ *
+ * - **API ID**: `sponsorship_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type SponsorshipPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SponsorshipPageDocumentData>, "sponsorship_page", Lang>;
+
+/**
+ * Primary content in *Tenner Page → Slice zone → Text → Primary*
+ */
+export interface TennerPageDocumentDataBodyTextSlicePrimary {
+	/**
+	 * anchor field in *Tenner Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: anchor
+	 * - **API ID Path**: tenner_page.body[].text.primary.anchor
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor: prismic.KeyTextField;
+	
+	/**
+	 * title field in *Tenner Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Title
+	 * - **API ID Path**: tenner_page.body[].text.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * text field in *Tenner Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Text content here
+	 * - **API ID Path**: tenner_page.body[].text.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Tenner Page → Slice zone*
+ */
+export type TennerPageDocumentDataBodyTextSlice = prismic.Slice<"text", Simplify<TennerPageDocumentDataBodyTextSlicePrimary>, never>
+
+/**
+ * Primary content in *Tenner Page → Slice zone → Image with Caption → Primary*
+ */
+export interface TennerPageDocumentDataBodyImageWithCaptionSlicePrimary {
+	/**
+	 * Image field in *Tenner Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: tenner_page.body[].image_with_caption.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Image Caption field in *Tenner Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Image Caption...
+	 * - **API ID Path**: tenner_page.body[].image_with_caption.primary.image_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	image_caption: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Tenner Page → Slice zone*
+ */
+export type TennerPageDocumentDataBodyImageWithCaptionSlice = prismic.Slice<"image_with_caption", Simplify<TennerPageDocumentDataBodyImageWithCaptionSlicePrimary>, never>
+
+type TennerPageDocumentDataBodySlice = TennerPageDocumentDataBodyTextSlice | TennerPageDocumentDataBodyImageWithCaptionSlice
+
+/**
+ * Content for Tenner Page documents
+ */
+interface TennerPageDocumentData {
+	/**
+	 * Title field in *Tenner Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Tenner
+	 * - **API ID Path**: tenner_page.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Subtitle field in *Tenner Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Community Enduro Races
+	 * - **API ID Path**: tenner_page.subtitle
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+	
+	/**
+	 * Slice zone field in *Tenner Page*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: tenner_page.body[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	body: prismic.SliceZone<TennerPageDocumentDataBodySlice>;
+}
+
+/**
+ * Tenner Page document from Prismic
+ *
+ * - **API ID**: `tenner_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type TennerPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<TennerPageDocumentData>, "tenner_page", Lang>;
+
+/**
+ * Primary content in *Tenner Series Page → Slice zone → Text → Primary*
+ */
+export interface TennerSeriesDocumentDataBodyTextSlicePrimary {
+	/**
+	 * anchor field in *Tenner Series Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: anchor
+	 * - **API ID Path**: tenner_series.body[].text.primary.anchor
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor: prismic.KeyTextField;
+	
+	/**
+	 * title field in *Tenner Series Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Title
+	 * - **API ID Path**: tenner_series.body[].text.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * text field in *Tenner Series Page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Text content here
+	 * - **API ID Path**: tenner_series.body[].text.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Tenner Series Page → Slice zone*
+ */
+export type TennerSeriesDocumentDataBodyTextSlice = prismic.Slice<"text", Simplify<TennerSeriesDocumentDataBodyTextSlicePrimary>, never>
+
+/**
+ * Primary content in *Tenner Series Page → Slice zone → Image with Caption → Primary*
+ */
+export interface TennerSeriesDocumentDataBodyImageWithCaptionSlicePrimary {
+	/**
+	 * Image field in *Tenner Series Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: tenner_series.body[].image_with_caption.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Image Caption field in *Tenner Series Page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Image Caption...
+	 * - **API ID Path**: tenner_series.body[].image_with_caption.primary.image_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	image_caption: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Tenner Series Page → Slice zone*
+ */
+export type TennerSeriesDocumentDataBodyImageWithCaptionSlice = prismic.Slice<"image_with_caption", Simplify<TennerSeriesDocumentDataBodyImageWithCaptionSlicePrimary>, never>
+
+type TennerSeriesDocumentDataBodySlice = TennerSeriesDocumentDataBodyTextSlice | TennerSeriesDocumentDataBodyImageWithCaptionSlice
+
+/**
+ * Content for Tenner Series Page documents
+ */
+interface TennerSeriesDocumentData {
+	/**
+	 * Title field in *Tenner Series Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Tenner Series
+	 * - **API ID Path**: tenner_series.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Subtitle field in *Tenner Series Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Community Race Series
+	 * - **API ID Path**: tenner_series.subtitle
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+	
+	/**
+	 * Slice zone field in *Tenner Series Page*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: tenner_series.body[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	body: prismic.SliceZone<TennerSeriesDocumentDataBodySlice>;
+}
+
+/**
+ * Tenner Series Page document from Prismic
+ *
+ * - **API ID**: `tenner_series`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type TennerSeriesDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<TennerSeriesDocumentData>, "tenner_series", Lang>;
+
+/**
+ * Primary content in *Tenner page → Slice zone → Text → Primary*
+ */
+export interface TennerSeriesPageDocumentDataBodyTextSlicePrimary {
+	/**
+	 * anchor field in *Tenner page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: anchor
+	 * - **API ID Path**: tenner_series_page.body[].text.primary.anchor
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor: prismic.KeyTextField;
+	
+	/**
+	 * title field in *Tenner page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Title
+	 * - **API ID Path**: tenner_series_page.body[].text.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * text field in *Tenner page → Slice zone → Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Text content here
+	 * - **API ID Path**: tenner_series_page.body[].text.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Tenner page → Slice zone*
+ */
+export type TennerSeriesPageDocumentDataBodyTextSlice = prismic.Slice<"text", Simplify<TennerSeriesPageDocumentDataBodyTextSlicePrimary>, never>
+
+/**
+ * Primary content in *Tenner page → Slice zone → Media → Primary*
+ */
+export interface TennerSeriesPageDocumentDataBodyMediaSlicePrimary {
+	/**
+	 * Media Title field in *Tenner page → Slice zone → Media → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Media Title (optional)
+	 * - **API ID Path**: tenner_series_page.body[].media.primary.media_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	media_title: prismic.RichTextField;
+	
+	/**
+	 * Media Link field in *Tenner page → Slice zone → Media → Primary*
+	 *
+	 * - **Field Type**: Embed
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: tenner_series_page.body[].media.primary.media_link
+	 * - **Documentation**: https://prismic.io/docs/fields/embed
+	 */
+	media_link: prismic.EmbedField
+	
+	/**
+	 * Media Caption field in *Tenner page → Slice zone → Media → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Media Caption (optional)
+	 * - **API ID Path**: tenner_series_page.body[].media.primary.media_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	media_caption: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Tenner page → Slice zone*
+ */
+export type TennerSeriesPageDocumentDataBodyMediaSlice = prismic.Slice<"media", Simplify<TennerSeriesPageDocumentDataBodyMediaSlicePrimary>, never>
+
+/**
+ * Primary content in *Tenner page → Slice zone → Image with Caption → Primary*
+ */
+export interface TennerSeriesPageDocumentDataBodyImageWithCaptionSlicePrimary {
+	/**
+	 * Image field in *Tenner page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: tenner_series_page.body[].image_with_caption.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Image Caption field in *Tenner page → Slice zone → Image with Caption → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Image Caption...
+	 * - **API ID Path**: tenner_series_page.body[].image_with_caption.primary.image_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	image_caption: prismic.RichTextField;
+}
+
+/**
+ * Slice for *Tenner page → Slice zone*
+ */
+export type TennerSeriesPageDocumentDataBodyImageWithCaptionSlice = prismic.Slice<"image_with_caption", Simplify<TennerSeriesPageDocumentDataBodyImageWithCaptionSlicePrimary>, never>
+
+type TennerSeriesPageDocumentDataBodySlice = TennerSeriesPageDocumentDataBodyTextSlice | TennerSeriesPageDocumentDataBodyMediaSlice | TennerSeriesPageDocumentDataBodyImageWithCaptionSlice
+
+/**
+ * Content for Tenner page documents
+ */
+interface TennerSeriesPageDocumentData {
+	/**
+	 * title field in *Tenner page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Tenner
+	 * - **API ID Path**: tenner_series_page.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * subtitle field in *Tenner page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Community Enduro Races
+	 * - **API ID Path**: tenner_series_page.subtitle
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+	
+	/**
+	 * Slice zone field in *Tenner page*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: tenner_series_page.body[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	body: prismic.SliceZone<TennerSeriesPageDocumentDataBodySlice>;
+}
+
+/**
+ * Tenner page document from Prismic
+ *
+ * - **API ID**: `tenner_series_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type TennerSeriesPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<TennerSeriesPageDocumentData>, "tenner_series_page", Lang>;
+
+/**
  * Content for Territorial Acknowledgement documents
  */
 interface TerritorialAcknowledgementDocumentData {
@@ -2051,7 +2875,16 @@ interface TrailsPageDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
-	body: prismic.SliceZone<TrailsPageDocumentDataBodySlice>;
+	body: prismic.SliceZone<TrailsPageDocumentDataBodySlice>;/**
+	 * Title field in *Trails Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: trails
+	 * - **API ID Path**: trails_page.title1
+	 * - **Tab**: Hartland
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title1: prismic.RichTextField;
 }
 
 /**
@@ -2065,7 +2898,7 @@ interface TrailsPageDocumentData {
  */
 export type TrailsPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<TrailsPageDocumentData>, "trails_page", Lang>;
 
-export type AllDocumentTypes = AboutPageDocument | AdvocacyPageDocument | AnnouncementBannerDocument | AuthorDocument | BlogHomeDocument | BlogPostCategoryDocument | EventsPageDocument | HomePageDocument | MembershipPageDocument | NavigationDocument | PostDocument | SponsorsDocument | TerritorialAcknowledgementDocument | TrailsPageDocument;
+export type AllDocumentTypes = AboutPageDocument | AcknowledgementsDocument | AdvocacyPageDocument | AnnouncementBannerDocument | AuthorDocument | BlogHomeDocument | BlogPostCategoryDocument | EventsPageDocument | HomePageDocument | MembershipPageDocument | NavigationDocument | PostDocument | SponsorsDocument | SponsorshipPageDocument | TennerPageDocument | TennerSeriesDocument | TennerSeriesPageDocument | TerritorialAcknowledgementDocument | TrailsPageDocument;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -2090,6 +2923,8 @@ declare module "@prismicio/client" {
 			AboutPageDocumentDataBodyInfoPanelSlicePrimary,
 			AboutPageDocumentDataBodyInfoPanelSliceItem,
 			AboutPageDocumentDataBodySlice,
+			AcknowledgementsDocument,
+			AcknowledgementsDocumentData,
 			AdvocacyPageDocument,
 			AdvocacyPageDocumentData,
 			AdvocacyPageDocumentDataBodyTextSlicePrimary,
@@ -2118,11 +2953,12 @@ declare module "@prismicio/client" {
 			HomePageDocumentDataBodySlice,
 			MembershipPageDocument,
 			MembershipPageDocumentData,
-			MembershipPageDocumentDataBodyImageWithCaptionSlicePrimary,
 			MembershipPageDocumentDataBodyTextSlicePrimary,
 			MembershipPageDocumentDataBodyMediaSlicePrimary,
 			MembershipPageDocumentDataBodyCtaCardsSlicePrimary,
 			MembershipPageDocumentDataBodyCtaCardsSliceItem,
+			MembershipPageDocumentDataBodyBannerWithCaptionSlicePrimary,
+			MembershipPageDocumentDataBodyImageWithCaptionSlicePrimary,
 			MembershipPageDocumentDataBodySlice,
 			NavigationDocument,
 			NavigationDocumentData,
@@ -2142,6 +2978,32 @@ declare module "@prismicio/client" {
 			SponsorsDocument,
 			SponsorsDocumentData,
 			SponsorsDocumentDataSponsorItem,
+			SponsorshipPageDocument,
+			SponsorshipPageDocumentData,
+			SponsorshipPageDocumentDataBodyCtaCardsSlicePrimary,
+			SponsorshipPageDocumentDataBodyCtaCardsSliceItem,
+			SponsorshipPageDocumentDataBodyInfoPanelSlicePrimary,
+			SponsorshipPageDocumentDataBodyInfoPanelSliceItem,
+			SponsorshipPageDocumentDataBodyTextSlicePrimary,
+			SponsorshipPageDocumentDataBodyImageWithCaptionSlicePrimary,
+			SponsorshipPageDocumentDataBodySponsorsCardListSlicePrimary,
+			SponsorshipPageDocumentDataBodySlice,
+			TennerPageDocument,
+			TennerPageDocumentData,
+			TennerPageDocumentDataBodyTextSlicePrimary,
+			TennerPageDocumentDataBodyImageWithCaptionSlicePrimary,
+			TennerPageDocumentDataBodySlice,
+			TennerSeriesDocument,
+			TennerSeriesDocumentData,
+			TennerSeriesDocumentDataBodyTextSlicePrimary,
+			TennerSeriesDocumentDataBodyImageWithCaptionSlicePrimary,
+			TennerSeriesDocumentDataBodySlice,
+			TennerSeriesPageDocument,
+			TennerSeriesPageDocumentData,
+			TennerSeriesPageDocumentDataBodyTextSlicePrimary,
+			TennerSeriesPageDocumentDataBodyMediaSlicePrimary,
+			TennerSeriesPageDocumentDataBodyImageWithCaptionSlicePrimary,
+			TennerSeriesPageDocumentDataBodySlice,
 			TerritorialAcknowledgementDocument,
 			TerritorialAcknowledgementDocumentData,
 			TrailsPageDocument,

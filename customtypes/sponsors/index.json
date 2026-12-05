@@ -1,52 +1,53 @@
 {
-  "id": "sponsors",
-  "label": "Sponsors",
-  "repeatable": false,
-  "status": true,
   "format": "custom",
+  "id": "sponsors",
   "json": {
     "Main": {
       "sponsor": {
-        "type": "Group",
         "config": {
           "fields": {
             "logo": {
-              "type": "Image",
               "config": {
                 "constraint": {},
-                "thumbnails": [],
-                "label": "Logo"
-              }
+                "label": "Logo",
+                "thumbnails": []
+              },
+              "type": "Image"
             },
             "name": {
-              "type": "Text",
               "config": {
                 "label": "Name"
-              }
+              },
+              "type": "Text"
             },
             "link": {
-              "type": "Link",
               "config": {
                 "allowTargetBlank": true,
-                "label": "Link"
-              }
+                "label": "Link",
+                "select": null
+              },
+              "type": "Link"
             },
             "tier": {
-              "type": "Select",
               "config": {
+                "label": "Tier",
                 "options": [
                   "Double Black Diamond",
                   "Black Diamond",
                   "Blue Square",
                   "Green Circle"
-                ],
-                "label": "Tier"
-              }
+                ]
+              },
+              "type": "Select"
             }
           },
           "label": "Sponsor"
-        }
+        },
+        "type": "Group"
       }
     }
-  }
+  },
+  "label": "Sponsors",
+  "repeatable": false,
+  "status": true
 }

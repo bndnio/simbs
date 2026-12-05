@@ -5,9 +5,13 @@ import type { LegacySliceProps } from "../types"
 export default function ImageWithCaption({
   slice,
 }: LegacySliceProps<"image_with_caption">) {
-  const { image, image_caption } = slice.primary
-  if (!isFilled.image(image)) return null
-  const caption = asText(image_caption)
+  const { primary } = slice
+  if (!isFilled.image(primary.image)) return null
+  // The membership page's copy of this slice spells the field "iamge_caption"
+  const caption = asText(
+    "image_caption" in primary ? primary.image_caption : primary.iamge_caption
+  )
+  const { image } = primary
 
   return (
     <section>

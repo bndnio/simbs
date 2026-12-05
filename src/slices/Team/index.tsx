@@ -27,7 +27,7 @@ function TeamMember({ member }: { member: Member }) {
         <div className="team-member-head">
           <h3>{asText(member.first_and_lastname)}</h3>
           <h4 className="team-member-position">{asText(member.position)}</h4>
-          {member.email && (
+          {"email" in member && member.email && (
             <a href={`mailto:${member.email}`} target="_blank">
               <span>{member.email}</span>
             </a>

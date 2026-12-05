@@ -1,350 +1,344 @@
 {
-  "id": "post",
-  "label": "Post",
-  "repeatable": true,
-  "status": true,
   "format": "custom",
+  "id": "post",
   "json": {
     "Blog Post": {
       "uid": {
-        "type": "UID",
         "config": {
           "label": "Post Slug",
           "placeholder": "the-coolest-post-in-history"
-        }
+        },
+        "type": "UID"
       },
       "title": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading1",
           "label": "Title",
-          "placeholder": "Post Title"
-        }
+          "placeholder": "Post Title",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
       },
       "date": {
-        "type": "Date",
         "config": {
           "label": "Date"
-        }
+        },
+        "type": "Date"
       },
       "author": {
-        "type": "Link",
         "config": {
-          "select": "document",
           "customtypes": ["author"],
           "label": "Author",
-          "placeholder": "Jane Doe"
-        }
+          "placeholder": "Jane Doe",
+          "select": "document"
+        },
+        "type": "Link"
       },
       "banner": {
-        "type": "Image",
         "config": {
           "constraint": {
-            "width": 1800,
-            "height": 800
+            "height": 800,
+            "width": 1800
           },
-          "thumbnails": [],
-          "label": "Banner"
-        }
+          "label": "Banner",
+          "thumbnails": []
+        },
+        "type": "Image"
       },
       "categories": {
-        "type": "Group",
         "config": {
           "fields": {
             "category": {
-              "type": "Link",
               "config": {
-                "select": "document",
                 "customtypes": ["blog_post_category"],
                 "label": "Category",
-                "placeholder": "Category"
-              }
+                "placeholder": "Category",
+                "select": "document"
+              },
+              "type": "Link"
             }
           },
           "label": "Categories"
-        }
+        },
+        "type": "Group"
       },
       "seo_keywords": {
-        "type": "Text",
         "config": {
           "label": "SEO Keywords",
           "placeholder": "SIMBS, mtb, mountain, biking, vancouver, island, ..."
-        }
+        },
+        "type": "Text"
       },
       "seo_description": {
-        "type": "Text",
         "config": {
           "label": "Short Description",
           "placeholder": "160 Character Description for Social Media and SEO"
-        }
+        },
+        "type": "Text"
       },
       "body": {
-        "type": "Slices",
-        "fieldset": "Slice zone",
         "config": {
-          "labels": {
-            "image_with_caption": [
-              {
-                "name": "emphasized",
-                "display": "Emphasized"
-              },
-              {
-                "name": "image-full-width",
-                "display": "Full"
-              }
-            ],
-            "media": [],
-            "call_to_action": []
-          },
           "choices": {
             "image_with_caption": {
-              "type": "Slice",
-              "fieldset": "Image with Caption",
               "description": "An image with an optional caption",
+              "fieldset": "Image with Caption",
               "icon": "image",
               "non-repeat": {
                 "image": {
-                  "type": "Image",
                   "config": {
                     "constraint": {
                       "width": null
                     },
-                    "thumbnails": [],
-                    "label": "Image"
-                  }
+                    "label": "Image",
+                    "thumbnails": []
+                  },
+                  "type": "Image"
                 },
                 "image_caption": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading3",
                     "label": "Image Caption",
-                    "placeholder": "Image Caption..."
-                  }
+                    "placeholder": "Image Caption...",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
                 }
               },
-              "repeat": {}
+              "repeat": {},
+              "type": "Slice"
             },
             "media": {
-              "type": "Slice",
-              "fieldset": "Media",
               "description": "Media with an optional title and caption",
-              "icon": "personal_video",
               "display": "list",
+              "fieldset": "Media",
+              "icon": "personal_video",
               "non-repeat": {
                 "media_title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading2",
                     "label": "Media Title",
-                    "placeholder": "Media Title (optional)"
-                  }
+                    "placeholder": "Media Title (optional)",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
                 },
                 "media_link": {
-                  "type": "Embed",
                   "config": {
                     "label": "Media Link"
-                  }
+                  },
+                  "type": "Embed"
                 },
                 "media_caption": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading3",
                     "label": "Media Caption",
-                    "placeholder": "Media Caption (optional)"
-                  }
+                    "placeholder": "Media Caption (optional)",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
                 }
               },
-              "repeat": {}
+              "repeat": {},
+              "type": "Slice"
             },
             "call_to_action": {
-              "type": "Slice",
-              "fieldset": "Call to Action",
               "description": "CTA button",
-              "icon": "info",
               "display": "list",
+              "fieldset": "Call to Action",
+              "icon": "info",
               "non-repeat": {
                 "cta_title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "paragraph",
                     "label": "CTA Title",
-                    "placeholder": "Go Here for More"
-                  }
+                    "placeholder": "Go Here for More",
+                    "single": "paragraph"
+                  },
+                  "type": "StructuredText"
                 },
                 "cta_link": {
-                  "type": "Link",
                   "config": {
                     "allowTargetBlank": true,
                     "label": "CTA Link",
-                    "placeholder": "https://my-link-to-a-website.com"
-                  }
+                    "placeholder": "https://my-link-to-a-website.com",
+                    "select": null
+                  },
+                  "type": "Link"
                 }
               },
-              "repeat": {}
+              "repeat": {},
+              "type": "Slice"
             },
             "pull_quote": {
-              "type": "Slice",
-              "fieldset": "Pull Quote",
               "description": "A Pull Quote section",
+              "display": "list",
+              "fieldset": "Pull Quote",
               "icon": "format_quote",
               "non-repeat": {
                 "quote": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "paragraph",
                     "label": "Quote",
-                    "placeholder": "Post Quote..."
-                  }
+                    "placeholder": "Post Quote...",
+                    "single": "paragraph"
+                  },
+                  "type": "StructuredText"
                 }
               },
               "repeat": {},
-              "display": "list"
+              "type": "Slice"
             },
             "text": {
-              "type": "Slice",
-              "fieldset": "Text",
               "description": "Rich Text Section",
+              "fieldset": "Text",
               "icon": "text_fields",
               "non-repeat": {
                 "anchor": {
-                  "type": "Text",
                   "config": {
                     "label": "anchor",
                     "placeholder": "anchor"
-                  }
+                  },
+                  "type": "Text"
                 },
                 "title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading2",
                     "label": "title",
-                    "placeholder": "Title"
-                  }
+                    "placeholder": "Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
                 },
                 "text": {
-                  "type": "StructuredText",
                   "config": {
-                    "multi": "paragraph, preformatted, heading3, heading4, heading5, heading6, strong, em, hyperlink, image, embed, list-item, o-list-item, o-list-item",
                     "allowTargetBlank": true,
                     "label": "text",
+                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item",
                     "placeholder": "Text content here"
-                  }
-                }
-              },
-              "repeat": {}
-            },
-            "text_with_embed": {
-              "type": "Slice",
-              "fieldset": "Text with Embed",
-              "description": "Rich Text Section with Embed Code",
-              "icon": "code",
-              "non-repeat": {
-                "anchor": {
-                  "type": "Text",
-                  "config": {
-                    "label": "anchor",
-                    "placeholder": "anchor"
-                  }
-                },
-                "title": {
-                  "type": "StructuredText",
-                  "config": {
-                    "single": "heading2",
-                    "label": "title",
-                    "placeholder": "Title"
-                  }
-                },
-                "raw_embed": {
-                  "type": "StructuredText",
-                  "config": {
-                    "single": "preformatted",
-                    "label": "Raw Embed",
-                    "placeholder": "<html>..."
-                  }
-                },
-                "text": {
-                  "type": "StructuredText",
-                  "config": {
-                    "multi": "paragraph, preformatted, heading3, heading4, heading5, heading6, strong, em, hyperlink, image, embed, list-item, o-list-item, o-list-item",
-                    "allowTargetBlank": true,
-                    "label": "text",
-                    "placeholder": "Text content here"
-                  }
+                  },
+                  "type": "StructuredText"
                 }
               },
               "repeat": {},
-              "display": "list"
+              "type": "Slice"
+            },
+            "text_with_embed": {
+              "description": "Rich Text Section with Embed Code",
+              "display": "list",
+              "fieldset": "Text with Embed",
+              "icon": "code",
+              "non-repeat": {
+                "anchor": {
+                  "config": {
+                    "label": "anchor",
+                    "placeholder": "anchor"
+                  },
+                  "type": "Text"
+                },
+                "title": {
+                  "config": {
+                    "label": "title",
+                    "placeholder": "Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
+                },
+                "raw_embed": {
+                  "config": {
+                    "label": "Raw Embed",
+                    "placeholder": "<html>...",
+                    "single": "preformatted"
+                  },
+                  "type": "StructuredText"
+                },
+                "text": {
+                  "config": {
+                    "allowTargetBlank": true,
+                    "label": "text",
+                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,o-list-item",
+                    "placeholder": "Text content here"
+                  },
+                  "type": "StructuredText"
+                }
+              },
+              "repeat": {},
+              "type": "Slice"
             },
             "team": {
-              "type": "Slice",
-              "fieldset": "Team",
               "description": "Section for team member information with portrait",
+              "fieldset": "Team",
               "icon": "person_pin",
               "non-repeat": {
                 "team_section": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading3",
                     "label": "Team Section",
-                    "placeholder": "Management"
-                  }
+                    "placeholder": "Management",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
                 }
               },
               "repeat": {
                 "first_and_lastname": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading4",
                     "label": "First and LastName",
+                    "multi": "heading3",
                     "placeholder": "John Doe"
-                  }
+                  },
+                  "type": "StructuredText"
                 },
                 "position": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading5",
                     "label": "Position",
-                    "placeholder": "Trail Director"
-                  }
-                },
-                "email": {
-                  "type": "Text",
-                  "config": {
-                    "label": "email",
-                    "placeholder": "position@simbs.com"
-                  }
+                    "multi": "paragraph",
+                    "placeholder": "Design director"
+                  },
+                  "type": "StructuredText"
                 },
                 "description": {
-                  "type": "StructuredText",
                   "config": {
-                    "multi": "paragraph, strong, em, hyperlink",
                     "allowTargetBlank": true,
                     "label": "description",
-                    "placeholder": "Description of position"
-                  }
+                    "multi": "paragraph,strong,em,hyperlink",
+                    "placeholder": "Description of person / position"
+                  },
+                  "type": "StructuredText"
                 },
                 "portrait": {
-                  "type": "Image",
                   "config": {
                     "constraint": {
-                      "width": 1000,
-                      "height": 1000
+                      "height": 1000,
+                      "width": 1000
                     },
+                    "label": "Portrait",
                     "thumbnails": [
                       {
+                        "height": 500,
                         "name": "Mobile",
-                        "width": 500,
-                        "height": 500
+                        "width": 500
                       }
-                    ],
-                    "label": "Portrait"
-                  }
+                    ]
+                  },
+                  "type": "Image"
                 }
-              }
+              },
+              "type": "Slice"
             }
+          },
+          "labels": {
+            "call_to_action": [],
+            "image_with_caption": [
+              {
+                "display": "Emphasized",
+                "name": "emphasized"
+              },
+              {
+                "display": "Full",
+                "name": "image-full-width"
+              }
+            ],
+            "media": []
           }
-        }
+        },
+        "fieldset": "Slice zone",
+        "type": "Slices"
       }
     }
-  }
+  },
+  "label": "Post",
+  "repeatable": true,
+  "status": true
 }

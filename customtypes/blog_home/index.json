@@ -1,38 +1,38 @@
 {
-  "id": "blog_home",
-  "label": "Blog Home",
-  "repeatable": false,
-  "status": true,
   "format": "custom",
+  "id": "blog_home",
   "json": {
     "Main": {
       "title": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading1",
           "label": "Title",
-          "placeholder": "Blog"
-        }
+          "placeholder": "Blog",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
       },
       "subtitle": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading2",
           "label": "Subtitle",
-          "placeholder": "News About Things"
-        }
+          "placeholder": "News About Things",
+          "single": "heading2"
+        },
+        "type": "StructuredText"
       },
       "image": {
-        "type": "Image",
         "config": {
           "constraint": {
-            "width": 3072,
-            "height": 700
+            "height": 700,
+            "width": 3072
           },
-          "thumbnails": [],
-          "label": "Image"
-        }
+          "label": "Image",
+          "thumbnails": []
+        },
+        "type": "Image"
       }
     }
-  }
+  },
+  "label": "News Home",
+  "repeatable": false,
+  "status": true
 }

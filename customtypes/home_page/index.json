@@ -1,173 +1,181 @@
 {
-  "id": "home_page",
-  "label": "Home Page",
-  "repeatable": false,
-  "status": true,
   "format": "custom",
+  "id": "home_page",
   "json": {
     "Main": {
       "banner": {
-        "type": "Image",
         "config": {
           "constraint": {},
-          "thumbnails": [],
-          "label": "Banner"
-        }
+          "label": "Banner",
+          "thumbnails": []
+        },
+        "type": "Image"
       },
       "title": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading1",
           "label": "Title",
-          "placeholder": "SIMBS"
-        }
+          "placeholder": "SIMBS",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
       },
       "subtitle": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading2",
           "label": "Subtitle",
-          "placeholder": "We Do things"
-        }
+          "placeholder": "We Do things",
+          "single": "heading2"
+        },
+        "type": "StructuredText"
       },
       "cta_text": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading3",
           "label": "CTA Text",
-          "placeholder": "Become a Member"
-        }
+          "placeholder": "Become a Member",
+          "single": "heading3"
+        },
+        "type": "StructuredText"
       },
       "cta_link": {
-        "type": "Link",
         "config": {
           "allowTargetBlank": true,
           "label": "CTA Link",
-          "placeholder": "https://www.joinit.org/"
-        }
+          "placeholder": "https://www.joinit.org/",
+          "select": null
+        },
+        "type": "Link"
+      },
+      "newsletter_signup": {
+        "config": {
+          "label": "Newsletter Signup"
+        },
+        "type": "Embed"
       },
       "sponsors_title": {
-        "type": "StructuredText",
         "config": {
-          "single": "heading5",
-          "label": "Sponsors Title"
-        }
+          "label": "Sponsors Title",
+          "single": "heading5"
+        },
+        "type": "StructuredText"
       },
       "body": {
-        "type": "Slices",
-        "fieldset": "Slice zone",
         "config": {
-          "labels": {
-            "info_chunk": [],
-            "another": []
-          },
           "choices": {
             "cta_cards": {
-              "type": "Slice",
-              "fieldset": "CTA Cards",
               "description": "Series of CTA Cards",
-              "icon": "filter_none",
               "display": "list",
+              "fieldset": "CTA Cards",
+              "icon": "filter_none",
               "non-repeat": {
                 "cta_cards_title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading2",
-                    "label": "CTA Cards Title"
-                  }
+                    "label": "CTA Cards Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
                 },
                 "cta_explainer_text": {
-                  "type": "StructuredText",
                   "config": {
-                    "multi": "paragraph, strong, em, hyperlink, list-item, o-list-item",
                     "allowTargetBlank": true,
-                    "label": "CTA Explainer Text"
-                  }
+                    "label": "CTA Explainer Text",
+                    "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+                  },
+                  "type": "StructuredText"
                 }
               },
               "repeat": {
                 "cta_background": {
-                  "type": "Image",
                   "config": {
                     "constraint": {},
-                    "thumbnails": [],
-                    "label": "CTA Background"
-                  }
+                    "label": "CTA Background",
+                    "thumbnails": []
+                  },
+                  "type": "Image"
                 },
                 "card_title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading3",
-                    "label": "Card Title"
-                  }
+                    "label": "Card Title",
+                    "single": "heading3"
+                  },
+                  "type": "StructuredText"
                 },
                 "card_description": {
-                  "type": "StructuredText",
                   "config": {
-                    "multi": "paragraph, strong, em, hyperlink",
                     "allowTargetBlank": true,
-                    "label": "Card Description"
-                  }
+                    "label": "Card Description",
+                    "multi": "paragraph,strong,em,hyperlink"
+                  },
+                  "type": "StructuredText"
                 },
                 "cta_text": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading4",
-                    "label": "CTA Text"
-                  }
+                    "label": "CTA Text",
+                    "single": "heading4"
+                  },
+                  "type": "StructuredText"
                 },
                 "cta_internal_link": {
-                  "type": "Text",
                   "config": {
                     "label": "CTA Internal Link",
                     "placeholder": "/page"
-                  }
+                  },
+                  "type": "Text"
                 },
                 "cta_link": {
-                  "type": "Link",
                   "config": {
                     "allowTargetBlank": true,
-                    "label": "CTA Link"
-                  }
+                    "label": "CTA Link",
+                    "select": null
+                  },
+                  "type": "Link"
                 }
-              }
+              },
+              "type": "Slice"
             },
             "text": {
-              "type": "Slice",
-              "fieldset": "Text",
               "description": "Rich Text Section",
+              "fieldset": "Text",
               "icon": "text_fields",
               "non-repeat": {
                 "anchor": {
-                  "type": "Text",
                   "config": {
                     "label": "anchor",
                     "placeholder": "anchor"
-                  }
+                  },
+                  "type": "Text"
                 },
                 "title": {
-                  "type": "StructuredText",
                   "config": {
-                    "single": "heading2",
                     "label": "title",
-                    "placeholder": "Title"
-                  }
+                    "placeholder": "Title",
+                    "single": "heading2"
+                  },
+                  "type": "StructuredText"
                 },
                 "text": {
-                  "type": "StructuredText",
                   "config": {
-                    "multi": "paragraph, preformatted, heading3, heading4, heading5, heading6, strong, em, hyperlink, image, embed, list-item, o-list-item, o-list-item",
                     "allowTargetBlank": true,
                     "label": "text",
+                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,o-list-item",
                     "placeholder": "Text content here"
-                  }
+                  },
+                  "type": "StructuredText"
                 }
               },
-              "repeat": {}
+              "repeat": {},
+              "type": "Slice"
             }
+          },
+          "labels": {
+            "another": [],
+            "info_chunk": []
           }
-        }
+        },
+        "fieldset": "Slice zone",
+        "type": "Slices"
       }
     }
-  }
+  },
+  "label": "Home Page",
+  "repeatable": false,
+  "status": true
 }
