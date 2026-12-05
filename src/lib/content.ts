@@ -1,5 +1,4 @@
 import { cacheLife, cacheTag } from "next/cache"
-import { notFound } from "next/navigation"
 import { NotFoundError, type Content } from "@prismicio/client"
 import { createClient } from "@/prismicio"
 
@@ -76,7 +75,7 @@ export async function getPost(uid: string, ref?: string) {
   cacheUntilNextPublish()
   return createClient()
     .getByUID("post", uid, { fetchLinks: postQuery.fetchLinks, ref })
-    .catch((error) => nullIfMissing(error) ?? notFound())
+    .catch(nullIfMissing)
 }
 
 export async function getCategories(ref?: string) {
