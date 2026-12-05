@@ -161,62 +161,7 @@ export interface AboutPageDocumentDataBodyTeamSliceItem {
  */
 export type AboutPageDocumentDataBodyTeamSlice = prismic.Slice<"team", Simplify<AboutPageDocumentDataBodyTeamSlicePrimary>, Simplify<AboutPageDocumentDataBodyTeamSliceItem>>
 
-/**
- * Primary content in *About Page → Slice zone → Info Panel → Primary*
- */
-export interface AboutPageDocumentDataBodyInfoPanelSlicePrimary {
-	/**
-	 * Info Title field in *About Page → Slice zone → Info Panel → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: about_page.body[].info_panel.primary.info_title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	info_title: prismic.RichTextField;
-}
-
-/**
- * Item content in *About Page → Slice zone → Info Panel → Items*
- */
-export interface AboutPageDocumentDataBodyInfoPanelSliceItem {
-	/**
-	 * Info Image field in *About Page → Slice zone → Info Panel → Items*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: about_page.body[].info_panel.items.info_image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	info_image: prismic.ImageField<never>;
-	
-	/**
-	 * Info Slogan field in *About Page → Slice zone → Info Panel → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: about_page.body[].info_panel.items.info_slogan
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	info_slogan: prismic.RichTextField;
-	
-	/**
-	 * Info Description field in *About Page → Slice zone → Info Panel → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: about_page.body[].info_panel.items.info_description
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	info_description: prismic.RichTextField;
-}
-
-/**
- * Slice for *About Page → Slice zone*
- */
-export type AboutPageDocumentDataBodyInfoPanelSlice = prismic.Slice<"info_panel", Simplify<AboutPageDocumentDataBodyInfoPanelSlicePrimary>, Simplify<AboutPageDocumentDataBodyInfoPanelSliceItem>>
-
-type AboutPageDocumentDataBodySlice = AboutPageDocumentDataBodyTextSlice | AboutPageDocumentDataBodyTeamSlice | AboutPageDocumentDataBodyInfoPanelSlice
+type AboutPageDocumentDataBodySlice = AboutPageDocumentDataBodyTextSlice | AboutPageDocumentDataBodyTeamSlice | InfoPanelSlice
 
 /**
  * Content for About Page documents
@@ -842,142 +787,7 @@ interface EventsPageDocumentData {
  */
 export type EventsPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<EventsPageDocumentData>, "events_page", Lang>;
 
-/**
- * Primary content in *Home Page → Slice zone → CTA Cards → Primary*
- */
-export interface HomePageDocumentDataBodyCtaCardsSlicePrimary {
-	/**
-	 * CTA Cards Title field in *Home Page → Slice zone → CTA Cards → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.body[].cta_cards.primary.cta_cards_title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	cta_cards_title: prismic.RichTextField;
-	
-	/**
-	 * CTA Explainer Text field in *Home Page → Slice zone → CTA Cards → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.body[].cta_cards.primary.cta_explainer_text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	cta_explainer_text: prismic.RichTextField;
-}
-
-/**
- * Item content in *Home Page → Slice zone → CTA Cards → Items*
- */
-export interface HomePageDocumentDataBodyCtaCardsSliceItem {
-	/**
-	 * CTA Background field in *Home Page → Slice zone → CTA Cards → Items*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.body[].cta_cards.items.cta_background
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	cta_background: prismic.ImageField<never>;
-	
-	/**
-	 * Card Title field in *Home Page → Slice zone → CTA Cards → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.body[].cta_cards.items.card_title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	card_title: prismic.RichTextField;
-	
-	/**
-	 * Card Description field in *Home Page → Slice zone → CTA Cards → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.body[].cta_cards.items.card_description
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	card_description: prismic.RichTextField;
-	
-	/**
-	 * CTA Text field in *Home Page → Slice zone → CTA Cards → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.body[].cta_cards.items.cta_text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	cta_text: prismic.RichTextField;
-	
-	/**
-	 * CTA Internal Link field in *Home Page → Slice zone → CTA Cards → Items*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: /page
-	 * - **API ID Path**: home_page.body[].cta_cards.items.cta_internal_link
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	cta_internal_link: prismic.KeyTextField;
-	
-	/**
-	 * CTA Link field in *Home Page → Slice zone → CTA Cards → Items*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.body[].cta_cards.items.cta_link
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	cta_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-}
-
-/**
- * Slice for *Home Page → Slice zone*
- */
-export type HomePageDocumentDataBodyCtaCardsSlice = prismic.Slice<"cta_cards", Simplify<HomePageDocumentDataBodyCtaCardsSlicePrimary>, Simplify<HomePageDocumentDataBodyCtaCardsSliceItem>>
-
-/**
- * Primary content in *Home Page → Slice zone → Text → Primary*
- */
-export interface HomePageDocumentDataBodyTextSlicePrimary {
-	/**
-	 * anchor field in *Home Page → Slice zone → Text → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: anchor
-	 * - **API ID Path**: home_page.body[].text.primary.anchor
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	anchor: prismic.KeyTextField;
-	
-	/**
-	 * title field in *Home Page → Slice zone → Text → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Title
-	 * - **API ID Path**: home_page.body[].text.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	title: prismic.RichTextField;
-	
-	/**
-	 * text field in *Home Page → Slice zone → Text → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Text content here
-	 * - **API ID Path**: home_page.body[].text.primary.text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	text: prismic.RichTextField;
-}
-
-/**
- * Slice for *Home Page → Slice zone*
- */
-export type HomePageDocumentDataBodyTextSlice = prismic.Slice<"text", Simplify<HomePageDocumentDataBodyTextSlicePrimary>, never>
-
-type HomePageDocumentDataBodySlice = HomePageDocumentDataBodyCtaCardsSlice | HomePageDocumentDataBodyTextSlice
+type HomePageDocumentDataBodySlice = CtaCardsSlice | TextSlice
 
 /**
  * Content for Home Page documents
@@ -1495,6 +1305,110 @@ interface NavigationDocumentData {
  */
 export type NavigationDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<NavigationDocumentData>, "navigation", Lang>;
 
+type PageDocumentDataSlicesSlice = TextSlice | TextWithEmbedSlice | ImageWithCaptionSlice | MediaSlice | CallToActionSlice | PullQuoteSlice | TeamSlice | InfoPanelSlice | CtaCardsSlice | PostListSlice
+
+/**
+ * Content for Page documents
+ */
+interface PageDocumentData {
+	/**
+	 * Title field in *Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: About Us
+	 * - **API ID Path**: page.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Subtitle field in *Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: We Do Things
+	 * - **API ID Path**: page.subtitle
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+	
+	/**
+	 * Image field in *Page*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.image
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Description field in *Page*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.description
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Slice Zone field in *Page*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<PageDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: page.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: page.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Page*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Page document from Prismic
+ *
+ * - **API ID**: `page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
+
 /**
  * Item in *Post → Categories*
  */
@@ -1510,282 +1424,7 @@ export interface PostDocumentDataCategoriesItem {
 	category: prismic.ContentRelationshipField<"blog_post_category">;
 }
 
-/**
- * Primary content in *Post → Slice zone → Image with Caption → Primary*
- */
-export interface PostDocumentDataBodyImageWithCaptionSlicePrimary {
-	/**
-	 * Image field in *Post → Slice zone → Image with Caption → Primary*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post.body[].image_with_caption.primary.image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	image: prismic.ImageField<never>;
-	
-	/**
-	 * Image Caption field in *Post → Slice zone → Image with Caption → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Image Caption...
-	 * - **API ID Path**: post.body[].image_with_caption.primary.image_caption
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	image_caption: prismic.RichTextField;
-}
-
-/**
- * Slice for *Post → Slice zone*
- */
-export type PostDocumentDataBodyImageWithCaptionSlice = prismic.Slice<"image_with_caption", Simplify<PostDocumentDataBodyImageWithCaptionSlicePrimary>, never>
-
-/**
- * Primary content in *Post → Slice zone → Media → Primary*
- */
-export interface PostDocumentDataBodyMediaSlicePrimary {
-	/**
-	 * Media Title field in *Post → Slice zone → Media → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Media Title (optional)
-	 * - **API ID Path**: post.body[].media.primary.media_title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	media_title: prismic.RichTextField;
-	
-	/**
-	 * Media Link field in *Post → Slice zone → Media → Primary*
-	 *
-	 * - **Field Type**: Embed
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post.body[].media.primary.media_link
-	 * - **Documentation**: https://prismic.io/docs/fields/embed
-	 */
-	media_link: prismic.EmbedField
-	
-	/**
-	 * Media Caption field in *Post → Slice zone → Media → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Media Caption (optional)
-	 * - **API ID Path**: post.body[].media.primary.media_caption
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	media_caption: prismic.RichTextField;
-}
-
-/**
- * Slice for *Post → Slice zone*
- */
-export type PostDocumentDataBodyMediaSlice = prismic.Slice<"media", Simplify<PostDocumentDataBodyMediaSlicePrimary>, never>
-
-/**
- * Primary content in *Post → Slice zone → Call to Action → Primary*
- */
-export interface PostDocumentDataBodyCallToActionSlicePrimary {
-	/**
-	 * CTA Title field in *Post → Slice zone → Call to Action → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Go Here for More
-	 * - **API ID Path**: post.body[].call_to_action.primary.cta_title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	cta_title: prismic.RichTextField;
-	
-	/**
-	 * CTA Link field in *Post → Slice zone → Call to Action → Primary*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: https://my-link-to-a-website.com
-	 * - **API ID Path**: post.body[].call_to_action.primary.cta_link
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	cta_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-}
-
-/**
- * Slice for *Post → Slice zone*
- */
-export type PostDocumentDataBodyCallToActionSlice = prismic.Slice<"call_to_action", Simplify<PostDocumentDataBodyCallToActionSlicePrimary>, never>
-
-/**
- * Primary content in *Post → Slice zone → Pull Quote → Primary*
- */
-export interface PostDocumentDataBodyPullQuoteSlicePrimary {
-	/**
-	 * Quote field in *Post → Slice zone → Pull Quote → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Post Quote...
-	 * - **API ID Path**: post.body[].pull_quote.primary.quote
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	quote: prismic.RichTextField;
-}
-
-/**
- * Slice for *Post → Slice zone*
- */
-export type PostDocumentDataBodyPullQuoteSlice = prismic.Slice<"pull_quote", Simplify<PostDocumentDataBodyPullQuoteSlicePrimary>, never>
-
-/**
- * Primary content in *Post → Slice zone → Text → Primary*
- */
-export interface PostDocumentDataBodyTextSlicePrimary {
-	/**
-	 * anchor field in *Post → Slice zone → Text → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: anchor
-	 * - **API ID Path**: post.body[].text.primary.anchor
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	anchor: prismic.KeyTextField;
-	
-	/**
-	 * title field in *Post → Slice zone → Text → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Title
-	 * - **API ID Path**: post.body[].text.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	title: prismic.RichTextField;
-	
-	/**
-	 * text field in *Post → Slice zone → Text → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Text content here
-	 * - **API ID Path**: post.body[].text.primary.text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	text: prismic.RichTextField;
-}
-
-/**
- * Slice for *Post → Slice zone*
- */
-export type PostDocumentDataBodyTextSlice = prismic.Slice<"text", Simplify<PostDocumentDataBodyTextSlicePrimary>, never>
-
-/**
- * Primary content in *Post → Slice zone → Text with Embed → Primary*
- */
-export interface PostDocumentDataBodyTextWithEmbedSlicePrimary {
-	/**
-	 * anchor field in *Post → Slice zone → Text with Embed → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: anchor
-	 * - **API ID Path**: post.body[].text_with_embed.primary.anchor
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	anchor: prismic.KeyTextField;
-	
-	/**
-	 * title field in *Post → Slice zone → Text with Embed → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Title
-	 * - **API ID Path**: post.body[].text_with_embed.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	title: prismic.RichTextField;
-	
-	/**
-	 * Raw Embed field in *Post → Slice zone → Text with Embed → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: <html>...
-	 * - **API ID Path**: post.body[].text_with_embed.primary.raw_embed
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	raw_embed: prismic.RichTextField;
-	
-	/**
-	 * text field in *Post → Slice zone → Text with Embed → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Text content here
-	 * - **API ID Path**: post.body[].text_with_embed.primary.text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	text: prismic.RichTextField;
-}
-
-/**
- * Slice for *Post → Slice zone*
- */
-export type PostDocumentDataBodyTextWithEmbedSlice = prismic.Slice<"text_with_embed", Simplify<PostDocumentDataBodyTextWithEmbedSlicePrimary>, never>
-
-/**
- * Primary content in *Post → Slice zone → Team → Primary*
- */
-export interface PostDocumentDataBodyTeamSlicePrimary {
-	/**
-	 * Team Section field in *Post → Slice zone → Team → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Management
-	 * - **API ID Path**: post.body[].team.primary.team_section
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	team_section: prismic.RichTextField;
-}
-
-/**
- * Item content in *Post → Slice zone → Team → Items*
- */
-export interface PostDocumentDataBodyTeamSliceItem {
-	/**
-	 * First and LastName field in *Post → Slice zone → Team → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: John Doe
-	 * - **API ID Path**: post.body[].team.items.first_and_lastname
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	first_and_lastname: prismic.RichTextField;
-	
-	/**
-	 * Position field in *Post → Slice zone → Team → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Design director
-	 * - **API ID Path**: post.body[].team.items.position
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	position: prismic.RichTextField;
-	
-	/**
-	 * description field in *Post → Slice zone → Team → Items*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: Description of person / position
-	 * - **API ID Path**: post.body[].team.items.description
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	description: prismic.RichTextField;
-	
-	/**
-	 * Portrait field in *Post → Slice zone → Team → Items*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post.body[].team.items.portrait
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	portrait: prismic.ImageField<"Mobile">;
-}
-
-/**
- * Slice for *Post → Slice zone*
- */
-export type PostDocumentDataBodyTeamSlice = prismic.Slice<"team", Simplify<PostDocumentDataBodyTeamSlicePrimary>, Simplify<PostDocumentDataBodyTeamSliceItem>>
-
-type PostDocumentDataBodySlice = PostDocumentDataBodyImageWithCaptionSlice | PostDocumentDataBodyMediaSlice | PostDocumentDataBodyCallToActionSlice | PostDocumentDataBodyPullQuoteSlice | PostDocumentDataBodyTextSlice | PostDocumentDataBodyTextWithEmbedSlice | PostDocumentDataBodyTeamSlice
+type PostDocumentDataBodySlice = ImageWithCaptionSlice | MediaSlice | CallToActionSlice | PullQuoteSlice | TextSlice | TextWithEmbedSlice | TeamSlice
 
 /**
  * Content for Post documents
@@ -2898,7 +2537,663 @@ interface TrailsPageDocumentData {
  */
 export type TrailsPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<TrailsPageDocumentData>, "trails_page", Lang>;
 
-export type AllDocumentTypes = AboutPageDocument | AcknowledgementsDocument | AdvocacyPageDocument | AnnouncementBannerDocument | AuthorDocument | BlogHomeDocument | BlogPostCategoryDocument | EventsPageDocument | HomePageDocument | MembershipPageDocument | NavigationDocument | PostDocument | SponsorsDocument | SponsorshipPageDocument | TennerPageDocument | TennerSeriesDocument | TennerSeriesPageDocument | TerritorialAcknowledgementDocument | TrailsPageDocument;
+export type AllDocumentTypes = AboutPageDocument | AcknowledgementsDocument | AdvocacyPageDocument | AnnouncementBannerDocument | AuthorDocument | BlogHomeDocument | BlogPostCategoryDocument | EventsPageDocument | HomePageDocument | MembershipPageDocument | NavigationDocument | PageDocument | PostDocument | SponsorsDocument | SponsorshipPageDocument | TennerPageDocument | TennerSeriesDocument | TennerSeriesPageDocument | TerritorialAcknowledgementDocument | TrailsPageDocument;
+
+/**
+ * Primary content in *CallToAction → Default → Primary*
+ */
+export interface CallToActionSliceDefaultPrimary {
+	/**
+	 * CTA Title field in *CallToAction → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Go Here for More
+	 * - **API ID Path**: call_to_action.default.primary.cta_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_title: prismic.RichTextField;
+	
+	/**
+	 * CTA Link field in *CallToAction → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: https://my-link-to-a-website.com
+	 * - **API ID Path**: call_to_action.default.primary.cta_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for CallToAction Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CallToActionSliceDefault = prismic.SharedSliceVariation<"default", Simplify<CallToActionSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *CallToAction*
+ */
+type CallToActionSliceVariation = CallToActionSliceDefault
+
+/**
+ * CallToAction Shared Slice
+ *
+ * - **API ID**: `call_to_action`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CallToActionSlice = prismic.SharedSlice<"call_to_action", CallToActionSliceVariation>;
+
+/**
+ * Primary content in *CtaCards → Default → Primary*
+ */
+export interface CtaCardsSliceDefaultPrimary {
+	/**
+	 * CTA Cards Title field in *CtaCards → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: cta_cards.default.primary.cta_cards_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_cards_title: prismic.RichTextField;
+	
+	/**
+	 * CTA Explainer Text field in *CtaCards → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: cta_cards.default.primary.cta_explainer_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_explainer_text: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *CtaCards → Items*
+ */
+export interface CtaCardsSliceDefaultItem {
+	/**
+	 * CTA Background field in *CtaCards → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: cta_cards.items[].cta_background
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	cta_background: prismic.ImageField<never>;
+	
+	/**
+	 * Card Title field in *CtaCards → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: cta_cards.items[].card_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	card_title: prismic.RichTextField;
+	
+	/**
+	 * Card Description field in *CtaCards → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: cta_cards.items[].card_description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	card_description: prismic.RichTextField;
+	
+	/**
+	 * CTA Text field in *CtaCards → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: cta_cards.items[].cta_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_text: prismic.RichTextField;
+	
+	/**
+	 * CTA Internal Link field in *CtaCards → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: /page
+	 * - **API ID Path**: cta_cards.items[].cta_internal_link
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	cta_internal_link: prismic.KeyTextField;
+	
+	/**
+	 * CTA Link field in *CtaCards → Items*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: cta_cards.items[].cta_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for CtaCards Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CtaCardsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<CtaCardsSliceDefaultPrimary>, Simplify<CtaCardsSliceDefaultItem>>;
+
+/**
+ * Slice variation for *CtaCards*
+ */
+type CtaCardsSliceVariation = CtaCardsSliceDefault
+
+/**
+ * CtaCards Shared Slice
+ *
+ * - **API ID**: `cta_cards`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CtaCardsSlice = prismic.SharedSlice<"cta_cards", CtaCardsSliceVariation>;
+
+/**
+ * Primary content in *ImageWithCaption → Default → Primary*
+ */
+export interface ImageWithCaptionSliceDefaultPrimary {
+	/**
+	 * Image field in *ImageWithCaption → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: image_with_caption.default.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Image Caption field in *ImageWithCaption → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Image Caption...
+	 * - **API ID Path**: image_with_caption.default.primary.image_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	image_caption: prismic.RichTextField;
+}
+
+/**
+ * Default variation for ImageWithCaption Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ImageWithCaptionSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ImageWithCaptionSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *ImageWithCaption*
+ */
+type ImageWithCaptionSliceVariation = ImageWithCaptionSliceDefault
+
+/**
+ * ImageWithCaption Shared Slice
+ *
+ * - **API ID**: `image_with_caption`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ImageWithCaptionSlice = prismic.SharedSlice<"image_with_caption", ImageWithCaptionSliceVariation>;
+
+/**
+ * Primary content in *InfoPanel → Default → Primary*
+ */
+export interface InfoPanelSliceDefaultPrimary {
+	/**
+	 * Info Title field in *InfoPanel → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: info_panel.default.primary.info_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	info_title: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *InfoPanel → Items*
+ */
+export interface InfoPanelSliceDefaultItem {
+	/**
+	 * Info Image field in *InfoPanel → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: info_panel.items[].info_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	info_image: prismic.ImageField<never>;
+	
+	/**
+	 * Info Slogan field in *InfoPanel → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: info_panel.items[].info_slogan
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	info_slogan: prismic.RichTextField;
+	
+	/**
+	 * Info Description field in *InfoPanel → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: info_panel.items[].info_description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	info_description: prismic.RichTextField;
+}
+
+/**
+ * Default variation for InfoPanel Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type InfoPanelSliceDefault = prismic.SharedSliceVariation<"default", Simplify<InfoPanelSliceDefaultPrimary>, Simplify<InfoPanelSliceDefaultItem>>;
+
+/**
+ * Slice variation for *InfoPanel*
+ */
+type InfoPanelSliceVariation = InfoPanelSliceDefault
+
+/**
+ * InfoPanel Shared Slice
+ *
+ * - **API ID**: `info_panel`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type InfoPanelSlice = prismic.SharedSlice<"info_panel", InfoPanelSliceVariation>;
+
+/**
+ * Primary content in *Media → Default → Primary*
+ */
+export interface MediaSliceDefaultPrimary {
+	/**
+	 * Media Title field in *Media → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Media Title (optional)
+	 * - **API ID Path**: media.default.primary.media_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	media_title: prismic.RichTextField;
+	
+	/**
+	 * Media Link field in *Media → Default → Primary*
+	 *
+	 * - **Field Type**: Embed
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media.default.primary.media_link
+	 * - **Documentation**: https://prismic.io/docs/fields/embed
+	 */
+	media_link: prismic.EmbedField
+	
+	/**
+	 * Media Caption field in *Media → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Media Caption (optional)
+	 * - **API ID Path**: media.default.primary.media_caption
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	media_caption: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Media Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MediaSliceDefault = prismic.SharedSliceVariation<"default", Simplify<MediaSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Media*
+ */
+type MediaSliceVariation = MediaSliceDefault
+
+/**
+ * Media Shared Slice
+ *
+ * - **API ID**: `media`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MediaSlice = prismic.SharedSlice<"media", MediaSliceVariation>;
+
+/**
+ * Primary content in *Post List → Default → Primary*
+ */
+export interface PostListSliceDefaultPrimary {
+	/**
+	 * Heading field in *Post List → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Latest News
+	 * - **API ID Path**: post_list.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Number of posts field in *Post List → Default → Primary*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: Leave empty to show every post
+	 * - **API ID Path**: post_list.default.primary.limit
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	limit: prismic.NumberField;
+	
+	/**
+	 * Category filter field in *Post List → Default → Primary*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: post_list.default.primary.show_category_filter
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	show_category_filter: prismic.BooleanField;
+}
+
+/**
+ * Default variation for Post List Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PostListSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PostListSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Post List*
+ */
+type PostListSliceVariation = PostListSliceDefault
+
+/**
+ * Post List Shared Slice
+ *
+ * - **API ID**: `post_list`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PostListSlice = prismic.SharedSlice<"post_list", PostListSliceVariation>;
+
+/**
+ * Primary content in *PullQuote → Default → Primary*
+ */
+export interface PullQuoteSliceDefaultPrimary {
+	/**
+	 * Quote field in *PullQuote → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Post Quote...
+	 * - **API ID Path**: pull_quote.default.primary.quote
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	quote: prismic.RichTextField;
+}
+
+/**
+ * Default variation for PullQuote Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PullQuoteSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PullQuoteSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *PullQuote*
+ */
+type PullQuoteSliceVariation = PullQuoteSliceDefault
+
+/**
+ * PullQuote Shared Slice
+ *
+ * - **API ID**: `pull_quote`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PullQuoteSlice = prismic.SharedSlice<"pull_quote", PullQuoteSliceVariation>;
+
+/**
+ * Primary content in *Team → Default → Primary*
+ */
+export interface TeamSliceDefaultPrimary {
+	/**
+	 * Team Section field in *Team → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Management
+	 * - **API ID Path**: team.default.primary.team_section
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	team_section: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *Team → Items*
+ */
+export interface TeamSliceDefaultItem {
+	/**
+	 * First and LastName field in *Team → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: John Doe
+	 * - **API ID Path**: team.items[].first_and_lastname
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	first_and_lastname: prismic.RichTextField;
+	
+	/**
+	 * Position field in *Team → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Design director
+	 * - **API ID Path**: team.items[].position
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	position: prismic.RichTextField;
+	
+	/**
+	 * email field in *Team → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: position@simbs.com
+	 * - **API ID Path**: team.items[].email
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	email: prismic.KeyTextField;
+	
+	/**
+	 * description field in *Team → Items*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Description of person / position
+	 * - **API ID Path**: team.items[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Portrait field in *Team → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team.items[].portrait
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	portrait: prismic.ImageField<"Mobile">;
+}
+
+/**
+ * Default variation for Team Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TeamSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TeamSliceDefaultPrimary>, Simplify<TeamSliceDefaultItem>>;
+
+/**
+ * Slice variation for *Team*
+ */
+type TeamSliceVariation = TeamSliceDefault
+
+/**
+ * Team Shared Slice
+ *
+ * - **API ID**: `team`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TeamSlice = prismic.SharedSlice<"team", TeamSliceVariation>;
+
+/**
+ * Primary content in *Text → Default → Primary*
+ */
+export interface TextSliceDefaultPrimary {
+	/**
+	 * anchor field in *Text → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: anchor
+	 * - **API ID Path**: text.default.primary.anchor
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor: prismic.KeyTextField;
+	
+	/**
+	 * title field in *Text → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Title
+	 * - **API ID Path**: text.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * text field in *Text → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Text content here
+	 * - **API ID Path**: text.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Text Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TextSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Text*
+ */
+type TextSliceVariation = TextSliceDefault
+
+/**
+ * Text Shared Slice
+ *
+ * - **API ID**: `text`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextSlice = prismic.SharedSlice<"text", TextSliceVariation>;
+
+/**
+ * Primary content in *TextWithEmbed → Default → Primary*
+ */
+export interface TextWithEmbedSliceDefaultPrimary {
+	/**
+	 * anchor field in *TextWithEmbed → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: anchor
+	 * - **API ID Path**: text_with_embed.default.primary.anchor
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor: prismic.KeyTextField;
+	
+	/**
+	 * title field in *TextWithEmbed → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Title
+	 * - **API ID Path**: text_with_embed.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Raw Embed field in *TextWithEmbed → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: <html>...
+	 * - **API ID Path**: text_with_embed.default.primary.raw_embed
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	raw_embed: prismic.RichTextField;
+	
+	/**
+	 * text field in *TextWithEmbed → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Text content here
+	 * - **API ID Path**: text_with_embed.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Default variation for TextWithEmbed Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextWithEmbedSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TextWithEmbedSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *TextWithEmbed*
+ */
+type TextWithEmbedSliceVariation = TextWithEmbedSliceDefault
+
+/**
+ * TextWithEmbed Shared Slice
+ *
+ * - **API ID**: `text_with_embed`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextWithEmbedSlice = prismic.SharedSlice<"text_with_embed", TextWithEmbedSliceVariation>;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -2920,8 +3215,6 @@ declare module "@prismicio/client" {
 			AboutPageDocumentDataBodyTextSlicePrimary,
 			AboutPageDocumentDataBodyTeamSlicePrimary,
 			AboutPageDocumentDataBodyTeamSliceItem,
-			AboutPageDocumentDataBodyInfoPanelSlicePrimary,
-			AboutPageDocumentDataBodyInfoPanelSliceItem,
 			AboutPageDocumentDataBodySlice,
 			AcknowledgementsDocument,
 			AcknowledgementsDocumentData,
@@ -2947,9 +3240,6 @@ declare module "@prismicio/client" {
 			EventsPageDocumentDataBodySlice,
 			HomePageDocument,
 			HomePageDocumentData,
-			HomePageDocumentDataBodyCtaCardsSlicePrimary,
-			HomePageDocumentDataBodyCtaCardsSliceItem,
-			HomePageDocumentDataBodyTextSlicePrimary,
 			HomePageDocumentDataBodySlice,
 			MembershipPageDocument,
 			MembershipPageDocumentData,
@@ -2963,17 +3253,12 @@ declare module "@prismicio/client" {
 			NavigationDocument,
 			NavigationDocumentData,
 			NavigationDocumentDataNavtoItem,
+			PageDocument,
+			PageDocumentData,
+			PageDocumentDataSlicesSlice,
 			PostDocument,
 			PostDocumentData,
 			PostDocumentDataCategoriesItem,
-			PostDocumentDataBodyImageWithCaptionSlicePrimary,
-			PostDocumentDataBodyMediaSlicePrimary,
-			PostDocumentDataBodyCallToActionSlicePrimary,
-			PostDocumentDataBodyPullQuoteSlicePrimary,
-			PostDocumentDataBodyTextSlicePrimary,
-			PostDocumentDataBodyTextWithEmbedSlicePrimary,
-			PostDocumentDataBodyTeamSlicePrimary,
-			PostDocumentDataBodyTeamSliceItem,
 			PostDocumentDataBodySlice,
 			SponsorsDocument,
 			SponsorsDocumentData,
@@ -3011,7 +3296,50 @@ declare module "@prismicio/client" {
 			TrailsPageDocumentDataBodyTextSlicePrimary,
 			TrailsPageDocumentDataBodyTextWithEmbedSlicePrimary,
 			TrailsPageDocumentDataBodySlice,
-			AllDocumentTypes
+			AllDocumentTypes,
+			CallToActionSlice,
+			CallToActionSliceDefaultPrimary,
+			CallToActionSliceVariation,
+			CallToActionSliceDefault,
+			CtaCardsSlice,
+			CtaCardsSliceDefaultPrimary,
+			CtaCardsSliceDefaultItem,
+			CtaCardsSliceVariation,
+			CtaCardsSliceDefault,
+			ImageWithCaptionSlice,
+			ImageWithCaptionSliceDefaultPrimary,
+			ImageWithCaptionSliceVariation,
+			ImageWithCaptionSliceDefault,
+			InfoPanelSlice,
+			InfoPanelSliceDefaultPrimary,
+			InfoPanelSliceDefaultItem,
+			InfoPanelSliceVariation,
+			InfoPanelSliceDefault,
+			MediaSlice,
+			MediaSliceDefaultPrimary,
+			MediaSliceVariation,
+			MediaSliceDefault,
+			PostListSlice,
+			PostListSliceDefaultPrimary,
+			PostListSliceVariation,
+			PostListSliceDefault,
+			PullQuoteSlice,
+			PullQuoteSliceDefaultPrimary,
+			PullQuoteSliceVariation,
+			PullQuoteSliceDefault,
+			TeamSlice,
+			TeamSliceDefaultPrimary,
+			TeamSliceDefaultItem,
+			TeamSliceVariation,
+			TeamSliceDefault,
+			TextSlice,
+			TextSliceDefaultPrimary,
+			TextSliceVariation,
+			TextSliceDefault,
+			TextWithEmbedSlice,
+			TextWithEmbedSliceDefaultPrimary,
+			TextWithEmbedSliceVariation,
+			TextWithEmbedSliceDefault
 		}
 	}
 }

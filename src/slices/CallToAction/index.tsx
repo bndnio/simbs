@@ -1,9 +1,9 @@
-import { asLinkAttrs, asText } from "@prismicio/client"
-import type { LegacySliceProps } from "../types"
+import { asLinkAttrs, asText, type Content } from "@prismicio/client"
+import type { SliceComponentProps } from "@prismicio/react"
 
 export default function CallToAction({
   slice,
-}: LegacySliceProps<"call_to_action">) {
+}: SliceComponentProps<Content.CallToActionSlice>) {
   const { href, target } = asLinkAttrs(slice.primary.cta_link)
 
   return (

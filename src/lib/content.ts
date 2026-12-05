@@ -51,6 +51,17 @@ export function getPost(uid: string) {
     .catch(nullIfMissing)
 }
 
+export function getAllPages() {
+  return createClient().getAllByType("page")
+}
+
+// Filtering the list instead of querying by UID keeps working before the
+// page type exists in Prismic, when a UID query is an error
+export async function getPage(uid: string) {
+  const pages = await getAllPages()
+  return pages.find((page) => page.uid === uid) ?? null
+}
+
 export function getCategories() {
   return createClient().getAllByType("blog_post_category")
 }

@@ -26,7 +26,9 @@
       },
       "author": {
         "config": {
-          "customtypes": ["author"],
+          "customtypes": [
+            "author"
+          ],
           "label": "Author",
           "placeholder": "Jane Doe",
           "select": "document"
@@ -49,7 +51,9 @@
           "fields": {
             "category": {
               "config": {
-                "customtypes": ["blog_post_category"],
+                "customtypes": [
+                  "blog_post_category"
+                ],
                 "label": "Category",
                 "placeholder": "Category",
                 "select": "document"
@@ -79,243 +83,25 @@
         "config": {
           "choices": {
             "image_with_caption": {
-              "description": "An image with an optional caption",
-              "fieldset": "Image with Caption",
-              "icon": "image",
-              "non-repeat": {
-                "image": {
-                  "config": {
-                    "constraint": {
-                      "width": null
-                    },
-                    "label": "Image",
-                    "thumbnails": []
-                  },
-                  "type": "Image"
-                },
-                "image_caption": {
-                  "config": {
-                    "label": "Image Caption",
-                    "placeholder": "Image Caption...",
-                    "single": "heading3"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "repeat": {},
-              "type": "Slice"
+              "type": "SharedSlice"
             },
             "media": {
-              "description": "Media with an optional title and caption",
-              "display": "list",
-              "fieldset": "Media",
-              "icon": "personal_video",
-              "non-repeat": {
-                "media_title": {
-                  "config": {
-                    "label": "Media Title",
-                    "placeholder": "Media Title (optional)",
-                    "single": "heading2"
-                  },
-                  "type": "StructuredText"
-                },
-                "media_link": {
-                  "config": {
-                    "label": "Media Link"
-                  },
-                  "type": "Embed"
-                },
-                "media_caption": {
-                  "config": {
-                    "label": "Media Caption",
-                    "placeholder": "Media Caption (optional)",
-                    "single": "heading3"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "repeat": {},
-              "type": "Slice"
+              "type": "SharedSlice"
             },
             "call_to_action": {
-              "description": "CTA button",
-              "display": "list",
-              "fieldset": "Call to Action",
-              "icon": "info",
-              "non-repeat": {
-                "cta_title": {
-                  "config": {
-                    "label": "CTA Title",
-                    "placeholder": "Go Here for More",
-                    "single": "paragraph"
-                  },
-                  "type": "StructuredText"
-                },
-                "cta_link": {
-                  "config": {
-                    "allowTargetBlank": true,
-                    "label": "CTA Link",
-                    "placeholder": "https://my-link-to-a-website.com",
-                    "select": null
-                  },
-                  "type": "Link"
-                }
-              },
-              "repeat": {},
-              "type": "Slice"
+              "type": "SharedSlice"
             },
             "pull_quote": {
-              "description": "A Pull Quote section",
-              "display": "list",
-              "fieldset": "Pull Quote",
-              "icon": "format_quote",
-              "non-repeat": {
-                "quote": {
-                  "config": {
-                    "label": "Quote",
-                    "placeholder": "Post Quote...",
-                    "single": "paragraph"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "repeat": {},
-              "type": "Slice"
+              "type": "SharedSlice"
             },
             "text": {
-              "description": "Rich Text Section",
-              "fieldset": "Text",
-              "icon": "text_fields",
-              "non-repeat": {
-                "anchor": {
-                  "config": {
-                    "label": "anchor",
-                    "placeholder": "anchor"
-                  },
-                  "type": "Text"
-                },
-                "title": {
-                  "config": {
-                    "label": "title",
-                    "placeholder": "Title",
-                    "single": "heading2"
-                  },
-                  "type": "StructuredText"
-                },
-                "text": {
-                  "config": {
-                    "allowTargetBlank": true,
-                    "label": "text",
-                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item",
-                    "placeholder": "Text content here"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "repeat": {},
-              "type": "Slice"
+              "type": "SharedSlice"
             },
             "text_with_embed": {
-              "description": "Rich Text Section with Embed Code",
-              "display": "list",
-              "fieldset": "Text with Embed",
-              "icon": "code",
-              "non-repeat": {
-                "anchor": {
-                  "config": {
-                    "label": "anchor",
-                    "placeholder": "anchor"
-                  },
-                  "type": "Text"
-                },
-                "title": {
-                  "config": {
-                    "label": "title",
-                    "placeholder": "Title",
-                    "single": "heading2"
-                  },
-                  "type": "StructuredText"
-                },
-                "raw_embed": {
-                  "config": {
-                    "label": "Raw Embed",
-                    "placeholder": "<html>...",
-                    "single": "preformatted"
-                  },
-                  "type": "StructuredText"
-                },
-                "text": {
-                  "config": {
-                    "allowTargetBlank": true,
-                    "label": "text",
-                    "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,o-list-item",
-                    "placeholder": "Text content here"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "repeat": {},
-              "type": "Slice"
+              "type": "SharedSlice"
             },
             "team": {
-              "description": "Section for team member information with portrait",
-              "fieldset": "Team",
-              "icon": "person_pin",
-              "non-repeat": {
-                "team_section": {
-                  "config": {
-                    "label": "Team Section",
-                    "placeholder": "Management",
-                    "single": "heading2"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "repeat": {
-                "first_and_lastname": {
-                  "config": {
-                    "label": "First and LastName",
-                    "multi": "heading3",
-                    "placeholder": "John Doe"
-                  },
-                  "type": "StructuredText"
-                },
-                "position": {
-                  "config": {
-                    "label": "Position",
-                    "multi": "paragraph",
-                    "placeholder": "Design director"
-                  },
-                  "type": "StructuredText"
-                },
-                "description": {
-                  "config": {
-                    "allowTargetBlank": true,
-                    "label": "description",
-                    "multi": "paragraph,strong,em,hyperlink",
-                    "placeholder": "Description of person / position"
-                  },
-                  "type": "StructuredText"
-                },
-                "portrait": {
-                  "config": {
-                    "constraint": {
-                      "height": 1000,
-                      "width": 1000
-                    },
-                    "label": "Portrait",
-                    "thumbnails": [
-                      {
-                        "height": 500,
-                        "name": "Mobile",
-                        "width": 500
-                      }
-                    ]
-                  },
-                  "type": "Image"
-                }
-              },
-              "type": "Slice"
+              "type": "SharedSlice"
             }
           },
           "labels": {

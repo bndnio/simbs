@@ -1,0 +1,29 @@
+{
+  "id": "pull_quote",
+  "legacyPaths": {
+    "post::body::pull_quote": "default"
+  },
+  "name": "PullQuote",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "quote": {
+          "config": {
+            "label": "Quote",
+            "placeholder": "Post Quote...",
+            "single": "paragraph"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

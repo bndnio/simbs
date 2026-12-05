@@ -1,9 +1,9 @@
-import { asLinkAttrs, asText } from "@prismicio/client"
+import { asLinkAttrs, asText, type Content } from "@prismicio/client"
 import { imageUrl } from "@/lib/images"
 import RichText from "@/components/RichText"
-import type { LegacySliceProps } from "../types"
+import type { SliceComponentProps } from "@prismicio/react"
 
-type Card = LegacySliceProps<"cta_cards">["slice"]["items"][number]
+type Card = Content.CtaCardsSlice["items"][number]
 
 function CtaCard({ card }: { card: Card }) {
   const background = imageUrl(card.cta_background)
@@ -37,7 +37,9 @@ function CtaCard({ card }: { card: Card }) {
   )
 }
 
-export default function CtaCards({ slice }: LegacySliceProps<"cta_cards">) {
+export default function CtaCards({
+  slice,
+}: SliceComponentProps<Content.CtaCardsSlice>) {
   if (!slice.items.length) return null
 
   return (

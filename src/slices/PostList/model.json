@@ -1,0 +1,42 @@
+{
+  "id": "post_list",
+  "name": "Post List",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "placeholder": "Latest News",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "limit": {
+          "config": {
+            "label": "Number of posts",
+            "min": 1,
+            "placeholder": "Leave empty to show every post"
+          },
+          "type": "Number"
+        },
+        "show_category_filter": {
+          "config": {
+            "default_value": false,
+            "label": "Category filter",
+            "placeholder_false": "Hide",
+            "placeholder_true": "Show"
+          },
+          "type": "Boolean"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

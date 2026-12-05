@@ -1,9 +1,9 @@
-import { isFilled } from "@prismicio/client"
+import { isFilled, type Content } from "@prismicio/client"
 import { imageUrl } from "@/lib/images"
 import RichText from "@/components/RichText"
-import type { LegacySliceProps } from "../types"
+import type { SliceComponentProps } from "@prismicio/react"
 
-type Section = LegacySliceProps<"info_panel">["slice"]["items"][number]
+type Section = Content.InfoPanelSlice["items"][number]
 
 function InfoSection({
   section,
@@ -29,7 +29,9 @@ function InfoSection({
   )
 }
 
-export default function InfoPanel({ slice }: LegacySliceProps<"info_panel">) {
+export default function InfoPanel({
+  slice,
+}: SliceComponentProps<Content.InfoPanelSlice>) {
   if (!slice.items.length) return null
 
   return (

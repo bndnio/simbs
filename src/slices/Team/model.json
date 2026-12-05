@@ -1,0 +1,79 @@
+{
+  "id": "team",
+  "legacyPaths": {
+    "post::body::team": "default"
+  },
+  "name": "Team",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {
+        "first_and_lastname": {
+          "config": {
+            "label": "First and LastName",
+            "multi": "heading3",
+            "placeholder": "John Doe"
+          },
+          "type": "StructuredText"
+        },
+        "position": {
+          "config": {
+            "label": "Position",
+            "multi": "paragraph",
+            "placeholder": "Design director"
+          },
+          "type": "StructuredText"
+        },
+        "email": {
+          "config": {
+            "label": "email",
+            "placeholder": "position@simbs.com"
+          },
+          "type": "Text"
+        },
+        "description": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "description",
+            "multi": "paragraph,strong,em,hyperlink",
+            "placeholder": "Description of person / position"
+          },
+          "type": "StructuredText"
+        },
+        "portrait": {
+          "config": {
+            "constraint": {
+              "height": 1000,
+              "width": 1000
+            },
+            "label": "Portrait",
+            "thumbnails": [
+              {
+                "height": 500,
+                "name": "Mobile",
+                "width": 500
+              }
+            ]
+          },
+          "type": "Image"
+        }
+      },
+      "name": "Default",
+      "primary": {
+        "team_section": {
+          "config": {
+            "label": "Team Section",
+            "placeholder": "Management",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

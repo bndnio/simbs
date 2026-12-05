@@ -1,17 +1,13 @@
-import { asText, isFilled } from "@prismicio/client"
+import { asText, isFilled, type Content } from "@prismicio/client"
+import type { SliceComponentProps } from "@prismicio/react"
 import { imageUrl } from "@/lib/images"
-import type { LegacySliceProps } from "../types"
 
 export default function ImageWithCaption({
   slice,
-}: LegacySliceProps<"image_with_caption">) {
-  const { primary } = slice
-  if (!isFilled.image(primary.image)) return null
-  // The membership page's copy of this slice spells the field "iamge_caption"
-  const caption = asText(
-    "image_caption" in primary ? primary.image_caption : primary.iamge_caption
-  )
-  const { image } = primary
+}: SliceComponentProps<Content.ImageWithCaptionSlice>) {
+  const { image, image_caption } = slice.primary
+  if (!isFilled.image(image)) return null
+  const caption = asText(image_caption)
 
   return (
     <section>

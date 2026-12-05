@@ -1,0 +1,52 @@
+{
+  "id": "info_panel",
+  "legacyPaths": {
+    "about_page::body::info_panel": "default"
+  },
+  "name": "InfoPanel",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {
+        "info_image": {
+          "config": {
+            "constraint": {},
+            "label": "Info Image",
+            "thumbnails": []
+          },
+          "type": "Image"
+        },
+        "info_slogan": {
+          "config": {
+            "label": "Info Slogan",
+            "single": "heading3"
+          },
+          "type": "StructuredText"
+        },
+        "info_description": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Info Description",
+            "single": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "name": "Default",
+      "primary": {
+        "info_title": {
+          "config": {
+            "label": "Info Title",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

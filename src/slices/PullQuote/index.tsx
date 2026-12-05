@@ -1,7 +1,9 @@
-import { asText } from "@prismicio/client"
-import type { LegacySliceProps } from "../types"
+import { asText, type Content } from "@prismicio/client"
+import type { SliceComponentProps } from "@prismicio/react"
 
-export default function PullQuote({ slice }: LegacySliceProps<"pull_quote">) {
+export default function PullQuote({
+  slice,
+}: SliceComponentProps<Content.PullQuoteSlice>) {
   return (
     <section>
       <div className="container pull-quote">

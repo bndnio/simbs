@@ -142,45 +142,7 @@
               "type": "Slice"
             },
             "info_panel": {
-              "description": "Alternating Image + Text Pairs",
-              "display": "list",
-              "fieldset": "Info Panel",
-              "icon": "art_track",
-              "non-repeat": {
-                "info_title": {
-                  "config": {
-                    "label": "Info Title",
-                    "single": "heading2"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "repeat": {
-                "info_image": {
-                  "config": {
-                    "constraint": {},
-                    "label": "Info Image",
-                    "thumbnails": []
-                  },
-                  "type": "Image"
-                },
-                "info_slogan": {
-                  "config": {
-                    "label": "Info Slogan",
-                    "single": "heading3"
-                  },
-                  "type": "StructuredText"
-                },
-                "info_description": {
-                  "config": {
-                    "allowTargetBlank": true,
-                    "label": "Info Description",
-                    "single": "paragraph,strong,em,hyperlink,list-item,o-list-item"
-                  },
-                  "type": "StructuredText"
-                }
-              },
-              "type": "Slice"
+              "type": "SharedSlice"
             }
           },
           "labels": {

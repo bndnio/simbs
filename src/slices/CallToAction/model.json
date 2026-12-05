@@ -1,0 +1,38 @@
+{
+  "id": "call_to_action",
+  "legacyPaths": {
+    "post::body::call_to_action": "default"
+  },
+  "name": "CallToAction",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "cta_title": {
+          "config": {
+            "label": "CTA Title",
+            "placeholder": "Go Here for More",
+            "single": "paragraph"
+          },
+          "type": "StructuredText"
+        },
+        "cta_link": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "CTA Link",
+            "placeholder": "https://my-link-to-a-website.com",
+            "select": null
+          },
+          "type": "Link"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
