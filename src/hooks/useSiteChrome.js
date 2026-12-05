@@ -1,4 +1,10 @@
-import { useState, useEffect, useCallback, useRef } from "react"
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useCallback,
+  useRef,
+} from "react"
 import {
   ANNOUNCEMENT_BANNER_STORAGE_KEY,
   SITE_CHROME_BANNER_DISMISS_CLASS,
@@ -6,9 +12,8 @@ import {
   isAnnouncementBannerEnabled,
 } from "../utils/announcementBanner"
 
-function getInitialDismissed(versionKey) {
+function wasDismissed(versionKey) {
   if (!versionKey) return true
-  if (typeof window === "undefined") return false
   try {
     const chrome = document.querySelector(
       `.site-chrome[data-announcement-version="${versionKey}"]`
@@ -30,6 +35,22 @@ function persistDismissed(versionKey) {
   } catch {
     // sessionStorage unavailable
   }
+}
+
+function useBannerDismissal(versionKey) {
+  const [dismissed, setDismissed] = useState(!versionKey)
+
+  // Read after hydration so the first render matches the server HTML
+  useLayoutEffect(() => {
+    if (wasDismissed(versionKey)) setDismissed(true)
+  }, [versionKey])
+
+  const dismiss = useCallback(() => {
+    persistDismissed(versionKey)
+    setDismissed(true)
+  }, [versionKey])
+
+  return [dismissed, dismiss]
 }
 
 function useNavbarBannerOffset(bannerVisible, bannerRef) {
@@ -67,14 +88,7 @@ export function useSiteChrome(banner) {
   const versionKey = getAnnouncementBannerVersion(banner)
   const bannerRef = useRef(null)
 
-  const [dismissed, setDismissed] = useState(() =>
-    getInitialDismissed(versionKey)
-  )
-
-  const dismissBanner = useCallback(() => {
-    persistDismissed(versionKey)
-    setDismissed(true)
-  }, [versionKey])
+  const [dismissed, dismissBanner] = useBannerDismissal(versionKey)
 
   const bannerVisible = bannerEnabled && !dismissed
   const navbarTop = useNavbarBannerOffset(bannerVisible, bannerRef)

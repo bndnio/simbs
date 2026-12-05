@@ -1,7 +1,6 @@
 import React from "react"
-import { withUnpublishedPreview } from "gatsby-source-prismic"
+import { withPrismicUnpublishedPreview } from "gatsby-plugin-prismic-previews"
 import Layout from "../components/layouts"
-import PostTemplate from "../templates/post"
 
 const NotFoundPage = () => (
   <Layout title="404">
@@ -15,9 +14,6 @@ const NotFoundPage = () => (
   </Layout>
 )
 
-// If an unpublished `post` document is previewed, PostTemplate will be rendered.
-export default withUnpublishedPreview(NotFoundPage, {
-  templateMap: {
-    post: PostTemplate,
-  },
-})
+// If an unpublished document is previewed, the template from
+// `componentResolver` in src/utils/prismicPreviews.js is rendered instead.
+export default withPrismicUnpublishedPreview(NotFoundPage)

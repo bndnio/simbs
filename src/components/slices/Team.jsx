@@ -1,7 +1,6 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import linkResolver from "../../utils/linkResolver"
-import htmlSerializer from "../../utils/htmlSerializer"
+import { asText } from "@prismicio/client"
+import RichText from "../RichText"
 
 function Member({ member }) {
   if (!member) return null
@@ -30,10 +29,10 @@ function Member({ member }) {
         {/* Member summary header section */}
         <div className="team-member-head">
           {/* Render member name */}
-          <h3>{RichText.asText(member.first_and_lastname.raw)}</h3>
+          <h3>{asText(member.first_and_lastname.richText)}</h3>
           {/* Render position title */}
           <h4 className="team-member-position">
-            {RichText.asText(member.position.raw)}
+            {asText(member.position.richText)}
           </h4>
           {/* Render member name */}
           <a href={`mailto:${member.email}`} target="_blank">
@@ -41,7 +40,7 @@ function Member({ member }) {
           </a>
         </div>
         {/* Render description <p> from prismic */}
-        {RichText.render(member.description.raw, linkResolver, htmlSerializer)}
+        <RichText field={member.description.richText} />
       </div>
     </div>
   )
@@ -52,7 +51,7 @@ function TeamHead({ team }) {
   if (!team?.team_section) return null
 
   // Render team section header
-  return <h2>{RichText.asText(team?.team_section.raw)}</h2>
+  return <h2>{asText(team?.team_section.richText)}</h2>
 }
 
 export default function Team({ slice }) {

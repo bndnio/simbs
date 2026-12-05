@@ -1,4 +1,4 @@
-import { RichText } from "prismic-reactjs"
+import { asText } from "@prismicio/client"
 
 export const ANNOUNCEMENT_BANNER_STORAGE_KEY = "announcement-banner-dismissed"
 
@@ -18,9 +18,9 @@ export function getAnnouncementBannerHref(link) {
 
 export function isAnnouncementBannerEnabled(banner) {
   if (!banner?.data?.show_banner) return false
-  const message = banner.data.message?.raw
+  const message = banner.data.message?.richText
   const href = getAnnouncementBannerHref(banner.data.link)
   if (!message || !href) return false
-  const text = RichText.asText(message)
+  const text = asText(message)
   return Boolean(text?.trim())
 }

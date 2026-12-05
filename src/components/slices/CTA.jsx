@@ -1,5 +1,5 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
+import { asText } from "@prismicio/client"
 
 export default function CTA({ slice }) {
   if (!slice?.primary) return null
@@ -14,7 +14,7 @@ export default function CTA({ slice }) {
         rel="noopener"
         href={slice.primary.cta_link?.url}
       >
-        {RichText.asText(slice.primary.cta_title.raw)}
+        {asText(slice.primary.cta_title.richText)}
       </a>
     </div>
   )

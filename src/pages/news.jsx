@@ -1,8 +1,8 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
-import { useLocation } from "@reach/router"
+import { useLocation } from "@gatsbyjs/reach-router"
 import queryString from "query-string"
 import Layout from "../components/layouts"
 import Banner from "../components/Banner"
@@ -14,14 +14,15 @@ import toArray from "../utils/toArray"
 export const query = graphql`
   {
     prismicBlogHome {
+      _previewable
       id
       type
       data {
         title {
-          raw
+          richText
         }
         subtitle {
-          raw
+          richText
         }
         image {
           url
@@ -29,14 +30,15 @@ export const query = graphql`
         }
       }
     }
-    allPrismicPost(sort: { order: DESC, fields: data___date }) {
+    allPrismicPost(sort: { data: { date: DESC } }) {
       nodes {
+        _previewable
         id
         uid
         type
         data {
           title {
-            raw
+            richText
           }
           author {
             document {
@@ -66,15 +68,15 @@ export const query = graphql`
             }
           }
           body {
-            ... on PrismicPostBodyText {
+            ... on PrismicPostDataBodyText {
               slice_type
               primary {
                 anchor
                 title {
-                  raw
+                  richText
                 }
                 text {
-                  raw
+                  richText
                 }
               }
             }
@@ -88,7 +90,7 @@ export const query = graphql`
         data {
           name
           description {
-            raw
+            richText
           }
         }
       }
@@ -120,8 +122,8 @@ const NewsHead = ({ page, categories }) => {
     <div className="news-header" data-wio-id={page.id}>
       <Banner
         url={page.data.image?.url}
-        title={page.data.title && RichText.asText(page.data.title.raw)}
-        subtitle={page.data.subtitle && RichText.asText(page.data.subtitle.raw)}
+        title={page.data.title && asText(page.data.title.richText)}
+        subtitle={page.data.subtitle && asText(page.data.subtitle.richText)}
       />
 
       <div className="container">
@@ -131,7 +133,7 @@ const NewsHead = ({ page, categories }) => {
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Get router location hook
   const location = useLocation()
 

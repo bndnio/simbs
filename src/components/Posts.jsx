@@ -1,6 +1,6 @@
 import React from "react"
 import { Link } from "gatsby"
-import { RichText, Date } from "prismic-reactjs"
+import { asText } from "@prismicio/client"
 import linkResolver from "../utils/linkResolver"
 import getTextPreview from "../utils/getTextPreview"
 import Categories from "./Categories"
@@ -14,7 +14,7 @@ const firstParagraph = (post) => {
   if (firstTextSlice != null) {
     // Set the character limit for the text we'll show in the homepage
     const textLimit = 160
-    const text = RichText.asText(firstTextSlice.primary.text.raw)
+    const text = asText(firstTextSlice.primary.text.richText)
     return <p>{getTextPreview(text, textLimit)}</p>
   } else {
     // If there are no slices of type 'text', return nothing
@@ -50,8 +50,8 @@ const PostSummary = ({ post }) => {
           )}
           <div className="card-header">
             <h3 className="card-title h5">
-              {RichText.asText(post.data.title.raw).length !== 0
-                ? RichText.asText(post.data.title.raw)
+              {asText(post.data.title.richText).length !== 0
+                ? asText(post.data.title.richText)
                 : defaultTitle}
             </h3>
             <div className="card-subtitle text-gray">

@@ -11,5 +11,6 @@ module.exports = {
   navigation: require("./navigation.json"),
   post: require("./post.json"),
   sponsors: require("./sponsors.json"),
+  territorial_acknowledgement: require("./territorial_acknowledgement.json"),
   trails_page: require("./trails_page.json"),
 }

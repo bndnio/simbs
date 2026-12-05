@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react"
-import { navigate, useLocation } from "@reach/router"
+import { navigate } from "gatsby"
+import { useLocation } from "@gatsbyjs/reach-router"
 import queryString from "query-string"
 import toArray from "../utils/toArray"
 
@@ -184,7 +185,7 @@ export default function Categories({
       {displayAll && <AllCategory enableToggle={enableToggle} />}
       {categories.map((c) => {
         // Get category object despite hows it's passed in
-        const category = "category" in c ? c.category.document : c
+        const category = "category" in c ? c.category?.document : c
 
         // Return if category object not found
         if (!category) return null

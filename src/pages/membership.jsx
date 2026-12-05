@@ -1,48 +1,48 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import RichText from "../components/RichText"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
 import Banner from "../components/Banner"
 import Layout from "../components/layouts"
 import Slices from "../components/slices"
 import MembershipGraph from "../components/MembershipGraph"
-import linkResolver from "../utils/linkResolver"
-import htmlSerializer from "../utils/htmlSerializer"
 
 // Query for the Blog Home content in Prismic
 export const query = graphql`
   {
     prismicMembershipPage {
+      _previewable
       id
       data {
         title {
-          raw
+          richText
         }
         subtitle {
-          raw
+          richText
         }
         image {
           url
           alt
         }
         description {
-          raw
+          richText
         }
         body {
-          ... on PrismicMembershipPageBodyText {
+          ... on PrismicMembershipPageDataBodyText {
             slice_type
             slice_label
             primary {
               anchor
               text {
-                raw
+                richText
               }
               title {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicMembershipPageBodyImageWithCaption {
+          ... on PrismicMembershipPageDataBodyImageWithCaption {
             slice_type
             slice_label
             primary {
@@ -51,50 +51,50 @@ export const query = graphql`
                 alt
               }
               image_caption {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicMembershipPageBodyMedia {
+          ... on PrismicMembershipPageDataBodyMedia {
             slice_type
             slice_label
             primary {
               media_caption {
-                raw
+                richText
               }
               media_link {
                 type
                 embed_url
               }
               media_title {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicMembershipPageBodyCtaCards {
+          ... on PrismicMembershipPageDataBodyCtaCards {
             slice_type
             slice_label
             primary {
               cta_cards_title {
-                raw
+                richText
               }
               cta_explainer_text {
-                raw
+                richText
               }
             }
             items {
               card_description {
-                raw
+                richText
               }
               cta_background {
                 url
                 alt
               }
               card_title {
-                raw
+                richText
               }
               cta_text {
-                raw
+                richText
               }
               cta_internal_link
               cta_link {
@@ -116,17 +116,13 @@ const MembershipHead = ({ page }) => {
     <div className="membership-header" data-wio-id={page.id}>
       <Banner
         url={page.data.image?.url}
-        title={page.data.title && RichText.asText(page.data.title.raw)}
-        subtitle={page.data.subtitle && RichText.asText(page.data.subtitle.raw)}
+        title={page.data.title && asText(page.data.title.richText)}
+        subtitle={page.data.subtitle && asText(page.data.subtitle.richText)}
       />
 
       {page.data.description && (
         <div className="container">
-          {RichText.render(
-            page.data.description.raw,
-            linkResolver,
-            htmlSerializer
-          )}
+          <RichText field={page.data.description.richText} />
         </div>
       )}
     </div>
@@ -195,7 +191,7 @@ const MembershipHighlights = ({ highlights }) => {
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Define the Blog Home & Blog Post content returned from Prismic
   const doc = data.prismicMembershipPage
   if (!doc) return null

@@ -1,5 +1,4 @@
 const linkResolver = require("./src/utils/linkResolver")
-const htmlSerializer = require("./src/utils/htmlSerializer")
 
 module.exports = {
   siteMetadata: {
@@ -10,20 +9,15 @@ module.exports = {
   },
   plugins: [
     `gatsby-plugin-react-helmet`,
+    `gatsby-plugin-image`,
     {
       resolve: "gatsby-source-prismic",
       options: {
         repositoryName: "simbs",
-        accessToken: process.env.API_KEY || "",
-        linkResolver: ({ node, key, value }) => linkResolver,
-        htmlSerializer: htmlSerializer,
+        accessToken: process.env.API_KEY,
+        linkResolver,
         schemas: require("./src/schemas/index"),
         lang: "*",
-        prismicToolbar: false,
-        shouldDownloadImage: ({ node, key, value }) => {
-          // Return true to download the image or false to skip.
-          return false
-        },
         imageImgixParams: {
           auto: "compress,format",
           fit: "max",
@@ -36,7 +30,36 @@ module.exports = {
         },
       },
     },
-    `gatsby-plugin-sass`,
+    {
+      resolve: "gatsby-plugin-prismic-previews",
+      options: {
+        repositoryName: "simbs",
+        accessToken: process.env.API_KEY,
+        lang: "*",
+        imageImgixParams: {
+          auto: "compress,format",
+          fit: "max",
+          q: 50,
+        },
+        imagePlaceholderImgixParams: {
+          w: 100,
+          blur: 15,
+          q: 50,
+        },
+      },
+    },
+    {
+      resolve: `gatsby-plugin-sass`,
+      options: {
+        sassOptions: {
+          // Silence deprecation warnings coming from spectre.css
+          quietDeps: true,
+          // gatsby-plugin-sass uses the legacy JS API, and our stylesheets still
+          // use @import. Both keep working until Dart Sass 3.0.
+          silenceDeprecations: ["legacy-js-api", "import"],
+        },
+      },
+    },
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
@@ -49,7 +72,6 @@ module.exports = {
         icon: `src/images/favicon.png`, // This path is relative to the root of the site.
       },
     },
-    `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
       resolve: `gatsby-source-filesystem`,
@@ -58,23 +80,5 @@ module.exports = {
         path: `${__dirname}/src/images`,
       },
     },
-    {
-      resolve: "gatsby-plugin-eslint",
-      options: {
-        test: /\.js$|\.jsx$/,
-        exclude: /(node_modules|.cache|build|public)/,
-        stages: ["develop"],
-        options: {
-          emitWarning: true,
-          failOnError: false,
-        },
-      },
-    },
-    {
-      resolve: "gatsby-plugin-react-svg",
-    },
-    // this (optional) plugin enables Progressive Web App + Offline functionality
-    // To learn more, visit: https://gatsby.dev/offline
-    // 'gatsby-plugin-offline',
   ],
 }

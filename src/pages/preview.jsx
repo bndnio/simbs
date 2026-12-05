@@ -1,23 +1,21 @@
-import React from "react"
-import { withPreviewResolver } from "gatsby-source-prismic"
-import { navigate } from "@reach/router"
-import linkResolver from "../utils/linkResolver"
+import React, { useEffect } from "react"
+import { navigate } from "gatsby"
+import { withPrismicPreviewResolver } from "gatsby-plugin-prismic-previews"
 import Layout from "../components/layouts"
 
-const PreviewPage = ({ isPreview, isLoading }) => {
-  if (isPreview === false) {
-    navigate("/")
-    return null
-  }
+// Prismic redirects editors here when they click "Preview". The resolver
+// fetches the preview session and navigates to the previewed document's page.
+const PreviewPage = ({ isPrismicPreview }) => {
+  // Without a preview session there is nothing to resolve, so go home
+  useEffect(() => {
+    if (isPrismicPreview === false) navigate("/")
+  }, [isPrismicPreview])
 
   return (
     <Layout>
-      <p>Loading: {!!isLoading}</p>
+      <p>Loading preview…</p>
     </Layout>
   )
 }
 
-export default withPreviewResolver(PreviewPage, {
-  repositoryName: "simbs",
-  linkResolver: () => linkResolver,
-})
+export default withPrismicPreviewResolver(PreviewPage)

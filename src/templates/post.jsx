@@ -1,6 +1,7 @@
 import React from "react"
 import { graphql, Link } from "gatsby"
-import { RichText } from "prismic-reactjs"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
+import { asText } from "@prismicio/client"
 import Layout from "../components/layouts"
 import Categories from "../components/Categories"
 import Slices from "../components/slices"
@@ -9,12 +10,13 @@ import Slices from "../components/slices"
 export const query = graphql`
   query BlogPostQuery($uid: String) {
     prismicPost(uid: { eq: $uid }) {
+      _previewable
       id
       uid
       type
       data {
         title {
-          raw
+          richText
         }
         author {
           document {
@@ -47,47 +49,47 @@ export const query = graphql`
         }
         body {
           __typename
-          ... on PrismicPostBodyText {
+          ... on PrismicPostDataBodyText {
             slice_type
             slice_label
             primary {
               anchor
               title {
-                raw
+                richText
               }
               text {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicPostBodyTextWithEmbed {
+          ... on PrismicPostDataBodyTextWithEmbed {
             slice_type
             slice_label
             primary {
               anchor
               text {
-                raw
+                richText
                 html
               }
               title {
-                raw
+                richText
               }
               raw_embed {
-                raw
+                richText
               }
             }
           }
 
-          ... on PrismicPostBodyPullQuote {
+          ... on PrismicPostDataBodyPullQuote {
             slice_type
             slice_label
             primary {
               quote {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicPostBodyImageWithCaption {
+          ... on PrismicPostDataBodyImageWithCaption {
             slice_type
             slice_label
             primary {
@@ -96,16 +98,16 @@ export const query = graphql`
                 alt
               }
               image_caption {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicPostBodyMedia {
+          ... on PrismicPostDataBodyMedia {
             slice_type
             slice_label
             primary {
               media_caption {
-                raw
+                richText
               }
               media_link {
                 type
@@ -113,11 +115,11 @@ export const query = graphql`
                 html
               }
               media_title {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicPostBodyCallToAction {
+          ... on PrismicPostDataBodyCallToAction {
             slice_type
             slice_label
             primary {
@@ -127,31 +129,31 @@ export const query = graphql`
                 url
               }
               cta_title {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicPostBodyTeam {
+          ... on PrismicPostDataBodyTeam {
             slice_type
             slice_label
             primary {
               team_section {
-                raw
+                richText
               }
             }
             items {
               position {
-                raw
+                richText
               }
               portrait {
                 url
                 alt
               }
               first_and_lastname {
-                raw
+                richText
               }
               description {
-                raw
+                richText
               }
               email
             }
@@ -185,7 +187,7 @@ const PostBody = ({ blogPost, acknowledgements }) => {
           </div>
           {/* Render the edit button */}
           <h1 data-wio-id={blogPost.id}>
-            {titled ? RichText.asText(blogPost.data.title.raw) : "Untitled"}
+            {titled ? asText(blogPost.data.title.richText) : "Untitled"}
           </h1>
           <div className="post-meta">
             {/* Render post date */}
@@ -221,14 +223,14 @@ const PostBody = ({ blogPost, acknowledgements }) => {
         <Slices slices={blogPost.data.body} />
         {/* Render acknowledgements */}
         {acknowledgements && (
-          <p>{RichText.asText(blogPost.data.acknowledgements.raw)}</p>
+          <p>{asText(blogPost.data.acknowledgements.richText)}</p>
         )}
       </div>
     </div>
   )
 }
 
-export default ({ data }) => {
+const PostTemplate = ({ data }) => {
   // Define the Post content returned from Prismic
   const doc = data.prismicPost
   if (!doc) return null
@@ -246,7 +248,7 @@ export default ({ data }) => {
 
   return (
     <Layout
-      title={RichText.asText(title.raw)}
+      title={asText(title.richText)}
       author={author}
       keywords={seo_keywords}
       description={seo_description}
@@ -256,3 +258,5 @@ export default ({ data }) => {
     </Layout>
   )
 }
+
+export default withPrismicPreview(PostTemplate)

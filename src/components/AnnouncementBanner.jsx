@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react"
-import { RichText } from "prismic-reactjs"
+import RichText from "./RichText"
 import {
   getAnnouncementBannerHref,
   getAnnouncementBannerVersion,
@@ -52,7 +52,7 @@ const AnnouncementBanner = forwardRef(function AnnouncementBanner(
         rel="noopener noreferrer"
       >
         <span className="announcement-banner-message">
-          {RichText.render(message.raw)}
+          <RichText field={message.richText} />
         </span>
       </a>
       <button

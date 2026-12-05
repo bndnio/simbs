@@ -5,39 +5,36 @@
   "version": "0.1.0",
   "author": "Brendon",
   "dependencies": {
-    "@reach/router": "^1.3.4",
-    "d3": "^6.3.1",
-    "gatsby": "^2.29.3",
-    "gatsby-plugin-manifest": "^2.9.0",
-    "gatsby-plugin-offline": "^3.7.0",
-    "gatsby-plugin-react-helmet": "^3.7.0",
-    "gatsby-plugin-react-svg": "^3.0.0",
-    "gatsby-plugin-sass": "^2.8.0",
-    "gatsby-plugin-sharp": "^2.11.1",
-    "gatsby-source-filesystem": "^2.8.0",
-    "gatsby-source-prismic": "^3.3.3",
-    "gatsby-transformer-sharp": "^2.9.0",
-    "node-sass": "^4.14.1",
-    "prismic-javascript": "^2.7.1",
-    "prismic-reactjs": "^1.3.3",
-    "prop-types": "^15.7.2",
-    "query-string": "^6.13.7",
-    "react": "^16.14.0",
-    "react-dom": "^16.14.0",
-    "react-helmet": "^5.2.1",
-    "react-is-visible": "^1.1.2",
+    "@gatsbyjs/reach-router": "^2.0.1",
+    "@prismicio/client": "^7.23.1",
+    "@prismicio/react": "^3.5.1",
+    "@svgr/webpack": "^8.1.0",
+    "d3": "^7.9.2",
+    "gatsby": "^5.16.1",
+    "gatsby-plugin-image": "^3.16.0",
+    "gatsby-plugin-manifest": "^5.16.0",
+    "gatsby-plugin-prismic-previews": "^6.0.2",
+    "gatsby-plugin-react-helmet": "^6.16.0",
+    "gatsby-plugin-sass": "^6.16.0",
+    "gatsby-plugin-sharp": "^5.16.0",
+    "gatsby-source-filesystem": "^5.16.0",
+    "gatsby-source-prismic": "^6.0.3",
+    "query-string": "^10.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet": "^6.1.0",
+    "react-is-visible": "^1.2.0",
+    "sass": "^1.108.2",
     "spectre.css": "^0.5.9"
   },
   "devDependencies": {
-    "babel-eslint": "^10.1.0",
-    "eslint": "^7.16.0",
-    "eslint-config-prettier": "^6.15.0",
-    "eslint-loader": "^4.0.2",
-    "eslint-plugin-import": "^2.22.1",
-    "eslint-plugin-prettier": "^3.3.0",
-    "eslint-plugin-react": "^7.21.5",
-    "gatsby-plugin-eslint": "^2.0.8",
-    "prettier": "^2.2.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
   },
   "keywords": [
     "gatsby",
@@ -52,12 +49,12 @@
   "license": "MIT",
   "scripts": {
     "build": "gatsby build",
-    "format": "prettier --write . && eslint './**/*.{js,jsx}' --fix",
+    "format": "prettier --write . && eslint . --fix",
     "start": "gatsby develop",
     "serve": "gatsby serve",
-    "now-build": "gatsby build",
     "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
+    "test": "npm run lint",
+    "lint": "eslint . && prettier --check ."
   },
   "repository": {
     "type": "git",
@@ -66,8 +63,27 @@
   "bugs": {
     "url": "https://github.com/bndnio/simbs/issues"
   },
-  "volta": {
-    "node": "14.15.5",
-    "yarn": "1.22.10"
+  "engines": {
+    "node": "^24"
+  },
+  "allowScripts": {
+    "@parcel/watcher": true,
+    "core-js": false,
+    "core-js-pure": false,
+    "es5-ext": false,
+    "fsevents": false,
+    "gatsby": true,
+    "gatsby-cli": false,
+    "lmdb": true,
+    "msgpackr-extract": true
+  },
+  "overrides": {
+    "cookie@<0.7.0": "^0.7.2",
+    "immutable@3": "^3.8.4",
+    "lodash@<4.18.1": "^4.18.1",
+    "path-to-regexp@0.1": "^0.1.13",
+    "sharp": "^0.35.6",
+    "webpack@5": "^5.113.0",
+    "ws@8": "^8.23.1"
   }
 }

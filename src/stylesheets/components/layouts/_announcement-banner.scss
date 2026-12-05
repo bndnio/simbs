@@ -1,5 +1,7 @@
+@use "sass:color";
+
 $announcement-banner-height: 2.5rem;
-$announcement-banner-hover-bg: scale-color($color-primary, $lightness: -8%);
+$announcement-banner-hover-bg: color.scale($color-primary, $lightness: -8%);
 
 .announcement-banner {
   position: relative;

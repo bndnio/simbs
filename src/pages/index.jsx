@@ -1,6 +1,6 @@
 import React from "react"
-import { RichText, Link } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
 import { BannerBG } from "../components/Banner"
 import Layout from "../components/layouts"
@@ -12,6 +12,7 @@ import Dial from "../components/Dial"
 export const query = graphql`
   {
     prismicHomePage {
+      _previewable
       id
       type
       data {
@@ -21,46 +22,46 @@ export const query = graphql`
           url
         }
         sponsors_title {
-          raw
+          richText
         }
         subtitle {
-          raw
+          richText
         }
         cta_text {
-          raw
+          richText
         }
         title {
-          raw
+          richText
         }
         banner {
           url
           alt
         }
         body {
-          ... on PrismicHomePageBodyCtaCards {
+          ... on PrismicHomePageDataBodyCtaCards {
             slice_type
             slice_label
             primary {
               cta_cards_title {
-                raw
+                richText
               }
               cta_explainer_text {
-                raw
+                richText
               }
             }
             items {
               card_description {
-                raw
+                richText
               }
               cta_background {
                 url
                 alt
               }
               card_title {
-                raw
+                richText
               }
               cta_text {
-                raw
+                richText
               }
               cta_internal_link
               cta_link {
@@ -70,15 +71,15 @@ export const query = graphql`
               }
             }
           }
-          ... on PrismicHomePageBodyText {
+          ... on PrismicHomePageDataBodyText {
             slice_type
             slice_label
             primary {
               text {
-                raw
+                richText
               }
               title {
-                raw
+                richText
               }
               anchor
             }
@@ -87,6 +88,7 @@ export const query = graphql`
       }
     }
     prismicSponsors {
+      _previewable
       data {
         sponsor {
           logo {
@@ -102,14 +104,15 @@ export const query = graphql`
         }
       }
     }
-    allPrismicPost(limit: 3, sort: { order: DESC, fields: data___date }) {
+    allPrismicPost(limit: 3, sort: { data: { date: DESC } }) {
       nodes {
+        _previewable
         id
         uid
         type
         data {
           title {
-            raw
+            richText
           }
           banner {
             url(imgixParams: { ar: "16:9", fit: "crop" })
@@ -143,16 +146,16 @@ export const query = graphql`
           }
           body {
             __typename
-            ... on PrismicPostBodyText {
+            ... on PrismicPostDataBodyText {
               slice_type
               slice_label
               primary {
                 anchor
                 title {
-                  raw
+                  richText
                 }
                 text {
-                  raw
+                  richText
                 }
               }
             }
@@ -170,14 +173,14 @@ const HomeHead = ({ home }) => {
       <BannerBG hero url={home.data.banner.url}>
         <div className="banner-content">
           <div className="banner-content-unit">
-            <h1>{RichText.asText(home.data.title.raw)}</h1>
-            <p className="h4">{RichText.asText(home.data.subtitle.raw)}</p>
+            <h1>{asText(home.data.title.richText)}</h1>
+            <p className="h4">{asText(home.data.subtitle.richText)}</p>
             <a
               className="btn btn-clr"
               href={home.data.cta_link?.url}
               target="_blank"
             >
-              {RichText.asText(home.data.cta_text.raw)}
+              {asText(home.data.cta_text.richText)}
             </a>
           </div>
         </div>
@@ -192,11 +195,7 @@ const HomeSponsor = ({ sponsor }) => {
 
   if (sponsor.link?.link_type === "Web") {
     return (
-      <a
-        href={Link.url(sponsor.link)}
-        rel="noopener"
-        target={sponsor.link?.target}
-      >
+      <a href={sponsor.link?.url} rel="noopener" target={sponsor.link?.target}>
         <SponsorImg />
       </a>
     )
@@ -210,9 +209,7 @@ const HomeSponsors = ({ title, sponsors = [] }) => {
 
   return (
     <div className="home-sponsors">
-      {title && (
-        <h2 className="h3 sponsors-title">{RichText.asText(title.raw)}</h2>
-      )}
+      {title && <h2 className="h3 sponsors-title">{asText(title.richText)}</h2>}
       <div className="sponsors-row">
         {sponsors.map((sponsor, i) => (
           <HomeSponsor sponsor={sponsor} key={i} />
@@ -296,7 +293,7 @@ const HomeSocial = ({ social }) => {
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Define the Blog Home & Blog Post content returned from Prismic
   const doc = data.prismicHomePage
   if (!doc) return null
@@ -304,7 +301,7 @@ export default withPreview(({ data }) => {
   const posts = data.allPrismicPost?.nodes
   const sponsors = data.prismicSponsors?.data?.sponsor
 
-  const description = RichText.asText(doc.data.subtitle.raw)
+  const description = asText(doc.data.subtitle.richText)
 
   return (
     <Layout title="Home" description={description} className="home" clearNav>

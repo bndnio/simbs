@@ -1,5 +1,5 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
+import { asText } from "@prismicio/client"
 
 // Default Image
 function DefaultImage({ slice }) {
@@ -10,9 +10,9 @@ function DefaultImage({ slice }) {
       <figcaption className="block-img">
         <img src={slice.primary.image?.url} alt={slice.primary.image?.alt} />
         {slice.primary.caption &&
-        RichText.asText(slice.primary.caption.raw) !== "" ? (
+        asText(slice.primary.caption.richText) !== "" ? (
           <figcaption className="image-label">
-            {RichText.asText(slice.primary.caption.raw)}
+            {asText(slice.primary.caption.richText)}
           </figcaption>
         ) : null}
       </figcaption>
@@ -29,9 +29,9 @@ function EmphasizedImage({ slice }) {
       <figcaption className="block-img emphasized">
         <img src={slice.primary.image?.url} alt={slice.primary.image?.alt} />
         {slice.primary.caption &&
-        RichText.asText(slice.primary.caption.raw) !== "" ? (
+        asText(slice.primary.caption.richText) !== "" ? (
           <figcaption className="image-label">
-            {RichText.asText(slice.primary.caption.raw)}
+            {asText(slice.primary.caption.richText)}
           </figcaption>
         ) : null}
       </figcaption>
@@ -50,9 +50,9 @@ function FullWidthImage({ slice }) {
     >
       <div className="wrapper">
         {slice.primary.caption &&
-        RichText.asText(slice.primary.caption.raw) !== "" ? (
+        asText(slice.primary.caption.richText) !== "" ? (
           <span className="image-label">
-            {RichText.asText(slice.primary.caption.raw)}
+            {asText(slice.primary.caption.richText)}
           </span>
         ) : null}
       </div>

@@ -1,6 +1,6 @@
 import React from "react"
-import { Link as PrismicLink, RichText } from "prismic-reactjs"
-import { StaticQuery, graphql } from "gatsby"
+import RichText from "../RichText"
+import { graphql, useStaticQuery } from "gatsby"
 import FacebookLogo from "../../images/facebook-logo.svg"
 import InstagramLogo from "../../images/instagram-logo.svg"
 import YoutubeLogo from "../../images/youtube-logo.svg"
@@ -25,15 +25,9 @@ const sponsorQuery = graphql`
       }
     }
     prismicTerritorialAcknowledgement {
-      dataRaw {
+      data {
         text {
-          type
-          text
-          spans {
-            end
-            type
-            start
-          }
+          richText
         }
       }
     }
@@ -42,11 +36,7 @@ const sponsorQuery = graphql`
 
 function Sponsor({ sponsor }) {
   return (
-    <a
-      href={PrismicLink.url(sponsor.link)}
-      rel="noopener"
-      target={sponsor.link?.target}
-    >
+    <a href={sponsor.link?.url} rel="noopener" target={sponsor.link?.target}>
       <img src={sponsor.logo.url} alt={sponsor.logo.alt} className="sponsor" />
     </a>
   )
@@ -69,8 +59,8 @@ function Sponsors({ sponsors, hideTopTierSponsors }) {
         <>
           <h5 className="sponsors-row-title">Double Black Diamond Sponsors</h5>
           <div className="sponsors-row">
-            {doubleBlackSponsors.map((sponsor) => (
-              <Sponsor sponsor={sponsor} />
+            {doubleBlackSponsors.map((sponsor, i) => (
+              <Sponsor sponsor={sponsor} key={i} />
             ))}
           </div>
         </>
@@ -79,16 +69,16 @@ function Sponsors({ sponsors, hideTopTierSponsors }) {
         <>
           <h5 className="sponsors-row-title">Black Diamond Sponsors</h5>
           <div className="sponsors-row">
-            {blackSponsors.map((sponsor) => (
-              <Sponsor sponsor={sponsor} />
+            {blackSponsors.map((sponsor, i) => (
+              <Sponsor sponsor={sponsor} key={i} />
             ))}
           </div>
         </>
       )}
       <h5 className="sponsors-row-title">Blue Square Sponsors</h5>
       <div className="sponsors-row">
-        {blueSponsors.map((sponsor) => (
-          <Sponsor sponsor={sponsor} />
+        {blueSponsors.map((sponsor, i) => (
+          <Sponsor sponsor={sponsor} key={i} />
         ))}
       </div>
     </>
@@ -99,12 +89,14 @@ function Footer(props) {
   const { hideTopTierSponsors } = props
   const currentYear = new Date().getFullYear()
 
-  const ackText = props.prismicTerritorialAcknowledgement.dataRaw.text
+  const ackText = props.prismicTerritorialAcknowledgement.data.text.richText
 
   return (
     <footer>
       <div className="container">
-        <div className="acknowledge-text">{RichText.render(ackText)}</div>
+        <div className="acknowledge-text">
+          <RichText field={ackText} />
+        </div>
         <Sponsors
           sponsors={props.prismicSponsors.data.sponsor}
           hideTopTierSponsors={hideTopTierSponsors}
@@ -144,6 +136,7 @@ function Footer(props) {
   )
 }
 
-export default function () {
-  return <StaticQuery query={sponsorQuery} render={Footer} />
+export default function FooterWithData() {
+  const data = useStaticQuery(sponsorQuery)
+  return <Footer {...data} />
 }
