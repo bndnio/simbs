@@ -1,7 +1,6 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import linkResolver from "../../utils/linkResolver"
-import htmlSerializer from "../../utils/htmlSerializer"
+import { asText } from "@prismicio/client"
+import RichText from "../RichText"
 
 function CTACard({ card }) {
   if (!card) return null
@@ -27,16 +26,16 @@ function CTACard({ card }) {
         style={ctaBG}
       >
         <div className="card-top">
-          <h3>{RichText.asText(card.card_title.raw)}</h3>
+          <h3>{asText(card.card_title.richText)}</h3>
           {card.card_description &&
-            RichText.asText(card.card_description.raw) && (
+            asText(card.card_description.richText) && (
               <span className="h5">
-                {RichText.asText(card.card_description.raw)}
+                {asText(card.card_description.richText)}
               </span>
             )}
         </div>
-        {card.cta_text && RichText.asText(card.cta_text.raw) && (
-          <span className="btn">{RichText.asText(card.cta_text.raw)}</span>
+        {card.cta_text && asText(card.cta_text.richText) && (
+          <span className="btn">{asText(card.cta_text.richText)}</span>
         )}
       </div>
     </a>
@@ -48,21 +47,13 @@ export default function CTACards({ slice }) {
 
   return (
     <div className="container">
-      {RichText.render(
-        slice.primary.cta_cards_title.raw,
-        linkResolver,
-        htmlSerializer
-      )}
+      <RichText field={slice.primary.cta_cards_title.richText} />
       <div className="cta-cards">
         {slice.items.map((ctaCard, i) => (
           <CTACard card={ctaCard} key={i} />
         ))}
       </div>
-      {RichText.render(
-        slice.primary.cta_explainer_text.raw,
-        linkResolver,
-        htmlSerializer
-      )}
+      <RichText field={slice.primary.cta_explainer_text.richText} />
     </div>
   )
 }

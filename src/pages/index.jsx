@@ -1,6 +1,6 @@
 import React from "react"
-import { RichText, Link } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
 import { BannerBG } from "../components/Banner"
 import Layout from "../components/layouts"
@@ -9,151 +9,152 @@ import Posts from "../components/Posts"
 import Dial from "../components/Dial"
 
 // Query for the Blog Home content in Prismic
-export const query = graphql`
-  {
-    prismicHomePage {
-      id
-      type
-      data {
-        cta_link {
+export const query = graphql`{
+  prismicHomePage {
+    _previewable
+    id
+    type
+    data {
+      cta_link {
+        target
+        link_type
+        url
+      }
+      sponsors_title {
+        richText
+      }
+      subtitle {
+        richText
+      }
+      cta_text {
+        richText
+      }
+      title {
+        richText
+      }
+      banner {
+        url
+        alt
+      }
+      body {
+        ... on PrismicHomePageDataBodyCtaCards {
+          slice_type
+          slice_label
+          primary {
+            cta_cards_title {
+              richText
+            }
+            cta_explainer_text {
+              richText
+            }
+          }
+          items {
+            card_description {
+              richText
+            }
+            cta_background {
+              url
+              alt
+            }
+            card_title {
+              richText
+            }
+            cta_text {
+              richText
+            }
+            cta_internal_link
+            cta_link {
+              target
+              link_type
+              url
+            }
+          }
+        }
+        ... on PrismicHomePageDataBodyText {
+          slice_type
+          slice_label
+          primary {
+            text {
+              richText
+            }
+            title {
+              richText
+            }
+            anchor
+          }
+        }
+      }
+    }
+  }
+  prismicSponsors {
+    _previewable
+    data {
+      sponsor {
+        logo {
+          url
+          alt
+        }
+        name
+        link {
           target
           link_type
           url
         }
-        sponsors_title {
-          raw
-        }
-        subtitle {
-          raw
-        }
-        cta_text {
-          raw
-        }
+      }
+    }
+  }
+  allPrismicPost(limit: 3, sort: {data: {date: DESC}}) {
+    nodes {
+      _previewable
+      id
+      uid
+      type
+      data {
         title {
-          raw
+          richText
         }
         banner {
-          url
+          url(imgixParams: {ar: "16:9", fit: "crop"})
           alt
         }
-        body {
-          ... on PrismicHomePageBodyCtaCards {
-            slice_type
-            slice_label
-            primary {
-              cta_cards_title {
-                raw
-              }
-              cta_explainer_text {
-                raw
-              }
-            }
-            items {
-              card_description {
-                raw
-              }
-              cta_background {
-                url
-                alt
-              }
-              card_title {
-                raw
-              }
-              cta_text {
-                raw
-              }
-              cta_internal_link
-              cta_link {
-                target
-                link_type
-                url
+        author {
+          document {
+            ... on PrismicAuthor {
+              data {
+                first_name
+                last_name
               }
             }
           }
-          ... on PrismicHomePageBodyText {
-            slice_type
-            slice_label
-            primary {
-              text {
-                raw
-              }
-              title {
-                raw
-              }
-              anchor
-            }
-          }
+          uid
         }
-      }
-    }
-    prismicSponsors {
-      data {
-        sponsor {
-          logo {
-            url
-            alt
-          }
-          name
-          link {
-            target
-            link_type
-            url
-          }
-        }
-      }
-    }
-    allPrismicPost(limit: 3, sort: { order: DESC, fields: data___date }) {
-      nodes {
-        id
-        uid
-        type
-        data {
-          title {
-            raw
-          }
-          banner {
-            url(imgixParams: { ar: "16:9", fit: "crop" })
-            alt
-          }
-          author {
+        date
+        seo_keywords
+        seo_description
+        categories {
+          category {
             document {
-              ... on PrismicAuthor {
+              ... on PrismicBlogPostCategory {
+                uid
                 data {
-                  first_name
-                  last_name
-                }
-              }
-            }
-            uid
-          }
-          date
-          seo_keywords
-          seo_description
-          categories {
-            category {
-              document {
-                ... on PrismicBlogPostCategory {
-                  uid
-                  data {
-                    name
-                  }
+                  name
                 }
               }
             }
           }
-          body {
-            __typename
-            ... on PrismicPostBodyText {
-              slice_type
-              slice_label
-              primary {
-                anchor
-                title {
-                  raw
-                }
-                text {
-                  raw
-                }
+        }
+        body {
+          __typename
+          ... on PrismicPostDataBodyText {
+            slice_type
+            slice_label
+            primary {
+              anchor
+              title {
+                richText
+              }
+              text {
+                richText
               }
             }
           }
@@ -161,7 +162,7 @@ export const query = graphql`
       }
     }
   }
-`
+}`
 
 // Using the queried Blog Home document data, we render the top section
 const HomeHead = ({ home }) => {
@@ -170,14 +171,14 @@ const HomeHead = ({ home }) => {
       <BannerBG hero url={home.data.banner.url}>
         <div className="banner-content">
           <div className="banner-content-unit">
-            <h1>{RichText.asText(home.data.title.raw)}</h1>
-            <p className="h4">{RichText.asText(home.data.subtitle.raw)}</p>
+            <h1>{asText(home.data.title.richText)}</h1>
+            <p className="h4">{asText(home.data.subtitle.richText)}</p>
             <a
               className="btn btn-clr"
               href={home.data.cta_link?.url}
               target="_blank"
             >
-              {RichText.asText(home.data.cta_text.raw)}
+              {asText(home.data.cta_text.richText)}
             </a>
           </div>
         </div>
@@ -193,7 +194,7 @@ const HomeSponsor = ({ sponsor }) => {
   if (sponsor.link?.link_type === "Web") {
     return (
       <a
-        href={Link.url(sponsor.link)}
+        href={sponsor.link?.url}
         rel="noopener"
         target={sponsor.link?.target}
       >
@@ -211,7 +212,7 @@ const HomeSponsors = ({ title, sponsors = [] }) => {
   return (
     <div className="home-sponsors">
       {title && (
-        <h2 className="h3 sponsors-title">{RichText.asText(title.raw)}</h2>
+        <h2 className="h3 sponsors-title">{asText(title.richText)}</h2>
       )}
       <div className="sponsors-row">
         {sponsors.map((sponsor, i) => (
@@ -296,7 +297,7 @@ const HomeSocial = ({ social }) => {
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Define the Blog Home & Blog Post content returned from Prismic
   const doc = data.prismicHomePage
   if (!doc) return null
@@ -304,7 +305,7 @@ export default withPreview(({ data }) => {
   const posts = data.allPrismicPost?.nodes
   const sponsors = data.prismicSponsors?.data?.sponsor
 
-  const description = RichText.asText(doc.data.subtitle.raw)
+  const description = asText(doc.data.subtitle.richText)
 
   return (
     <Layout title="Home" description={description} className="home" clearNav>

@@ -1,8 +1,11 @@
 import React from "react"
-import { PreviewStoreProvider } from "gatsby-source-prismic"
+import { PrismicPreviewProvider } from "gatsby-plugin-prismic-previews"
+import { repositoryConfigs } from "./src/utils/prismicPreviews"
 
 export const wrapRootElement = ({ element }) => (
-  <PreviewStoreProvider>{element}</PreviewStoreProvider>
+  <PrismicPreviewProvider repositoryConfigs={repositoryConfigs}>
+    {element}
+  </PrismicPreviewProvider>
 )
 
 const announcementBannerDismissScript = `

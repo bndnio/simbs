@@ -1,8 +1,8 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
-import { useLocation } from "@reach/router"
+import { useLocation } from "@gatsbyjs/reach-router"
 import queryString from "query-string"
 import Layout from "../components/layouts"
 import Banner from "../components/Banner"
@@ -11,90 +11,90 @@ import Categories from "../components/Categories"
 import toArray from "../utils/toArray"
 
 // Query for the News Home content in Prismic
-export const query = graphql`
-  {
-    prismicBlogHome {
+export const query = graphql`{
+  prismicBlogHome {
+    _previewable
+    id
+    type
+    data {
+      title {
+        richText
+      }
+      subtitle {
+        richText
+      }
+      image {
+        url
+        alt
+      }
+    }
+  }
+  allPrismicPost(sort: {data: {date: DESC}}) {
+    nodes {
+      _previewable
       id
+      uid
       type
       data {
         title {
-          raw
+          richText
         }
-        subtitle {
-          raw
+        author {
+          document {
+            ... on PrismicAuthor {
+              data {
+                first_name
+                last_name
+              }
+            }
+          }
         }
-        image {
-          url
+        date
+        banner {
+          url(imgixParams: {ar: "16:9", fit: "crop"})
           alt
         }
-      }
-    }
-    allPrismicPost(sort: { order: DESC, fields: data___date }) {
-      nodes {
-        id
-        uid
-        type
-        data {
-          title {
-            raw
-          }
-          author {
+        categories {
+          category {
             document {
-              ... on PrismicAuthor {
+              ... on PrismicBlogPostCategory {
+                uid
                 data {
-                  first_name
-                  last_name
-                }
-              }
-            }
-          }
-          date
-          banner {
-            url(imgixParams: { ar: "16:9", fit: "crop" })
-            alt
-          }
-          categories {
-            category {
-              document {
-                ... on PrismicBlogPostCategory {
-                  uid
-                  data {
-                    name
-                  }
-                }
-              }
-            }
-          }
-          body {
-            ... on PrismicPostBodyText {
-              slice_type
-              primary {
-                anchor
-                title {
-                  raw
-                }
-                text {
-                  raw
+                  name
                 }
               }
             }
           }
         }
-      }
-    }
-    allPrismicBlogPostCategory {
-      nodes {
-        uid
-        data {
-          name
-          description {
-            raw
+        body {
+          ... on PrismicPostDataBodyText {
+            slice_type
+            primary {
+              anchor
+              title {
+                richText
+              }
+              text {
+                richText
+              }
+            }
           }
         }
       }
     }
   }
-`
+  allPrismicBlogPostCategory {
+    nodes {
+      uid
+      data {
+        name
+        description {
+          richText
+        }
+      }
+    }
+  }
+}`
 
 function postHasCategories(post, categories) {
   // If categories are falsey allow all posts
@@ -120,8 +120,8 @@ const NewsHead = ({ page, categories }) => {
     <div className="news-header" data-wio-id={page.id}>
       <Banner
         url={page.data.image?.url}
-        title={page.data.title && RichText.asText(page.data.title.raw)}
-        subtitle={page.data.subtitle && RichText.asText(page.data.subtitle.raw)}
+        title={page.data.title && asText(page.data.title.richText)}
+        subtitle={page.data.subtitle && asText(page.data.subtitle.richText)}
       />
 
       <div className="container">
@@ -131,7 +131,7 @@ const NewsHead = ({ page, categories }) => {
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Get router location hook
   const location = useLocation()
 

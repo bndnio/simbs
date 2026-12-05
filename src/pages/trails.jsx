@@ -1,9 +1,8 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import RichText from "../components/RichText"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
-import { linkResolver } from "../utils/linkResolver"
-import htmlSerializer from "../utils/htmlSerializer"
 import Banner from "../components/Banner"
 import Layout from "../components/layouts"
 import Slices from "../components/slices"
@@ -12,50 +11,51 @@ import Slices from "../components/slices"
 export const query = graphql`
   {
     prismicTrailsPage {
+      _previewable
       id
       data {
         title {
-          raw
+          richText
         }
         subtitle {
-          raw
+          richText
         }
         image {
           url
           alt
         }
         description {
-          raw
+          richText
         }
         body {
-          ... on PrismicTrailsPageBodyText {
+          ... on PrismicTrailsPageDataBodyText {
             slice_type
             slice_label
             primary {
               anchor
               text {
-                raw
+                richText
                 html
               }
               title {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicTrailsPageBodyTextWithEmbed {
+          ... on PrismicTrailsPageDataBodyTextWithEmbed {
             slice_type
             slice_label
             primary {
               anchor
               text {
-                raw
+                richText
                 html
               }
               title {
-                raw
+                richText
               }
               raw_embed {
-                raw
+                richText
               }
             }
           }
@@ -71,24 +71,20 @@ const TrailsHead = ({ page }) => {
     <div className="trails-header" data-wio-id={page.id}>
       <Banner
         url={page.data.image?.url}
-        title={page.data.title && RichText.asText(page.data.title.raw)}
-        subtitle={page.data.subtitle && RichText.asText(page.data.subtitle.raw)}
+        title={page.data.title && asText(page.data.title.richText)}
+        subtitle={page.data.subtitle && asText(page.data.subtitle.richText)}
       />
 
       {page.data.description && (
         <div className="container">
-          {RichText.render(
-            page.data.description.raw,
-            linkResolver,
-            htmlSerializer
-          )}
+          <RichText field={page.data.description.richText} />
         </div>
       )}
     </div>
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Define the Blog Home & Blog Post content returned from Prismic
   const doc = data.prismicTrailsPage
   if (!doc) return null

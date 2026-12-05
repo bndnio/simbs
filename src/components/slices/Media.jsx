@@ -1,5 +1,5 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
+import { asText } from "@prismicio/client"
 
 export default function MediaSlice({ slice }) {
   if (!slice?.primary) return null
@@ -9,7 +9,7 @@ export default function MediaSlice({ slice }) {
       {/* Optionally render media title */}
       {slice.primary.media_title && (
         <h3 className="media-title">
-          {RichText.asText(slice.primary.media_title.raw)}
+          {asText(slice.primary.media_title.richText)}
         </h3>
       )}
       <div
@@ -18,9 +18,9 @@ export default function MediaSlice({ slice }) {
       />
       {/* Optionally render media caption */}
       {slice.primary.media_caption &&
-      RichText.asText(slice.primary.media_caption.raw) !== "" ? (
+      asText(slice.primary.media_caption.richText) !== "" ? (
         <span className="media-caption">
-          {RichText.asText(slice.primary.media_caption.raw)}
+          {asText(slice.primary.media_caption.richText)}
         </span>
       ) : null}
     </div>

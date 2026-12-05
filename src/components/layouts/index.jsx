@@ -1,46 +1,44 @@
 import React from "react"
-import { StaticQuery, graphql } from "gatsby"
+import { graphql, useStaticQuery } from "gatsby"
 import { Helmet } from "react-helmet"
-import { useLocation } from "@reach/router"
+import { useLocation } from "@gatsbyjs/reach-router"
 import Analytics, { tagManagerScript } from "./Analytics"
 import Footer from "./Footer"
 import SiteChrome from "./SiteChrome"
 import getTextPreview from "../../utils/getTextPreview"
 import "../../stylesheets/main.scss"
 
-export default (props) => (
-  <StaticQuery
-    query={graphql`
-      query SiteQuery {
-        site {
-          siteMetadata {
-            title
-            keywords
-            description
-            author
-          }
+export default function LayoutWithData(props) {
+  const data = useStaticQuery(graphql`
+    query SiteQuery {
+      site {
+        siteMetadata {
+          title
+          keywords
+          description
+          author
         }
-        prismicAnnouncementBanner {
-          id
-          last_publication_date
-          data {
-            show_banner
-            message {
-              raw
-            }
-            link {
-              url
-              link_type
-              target
-              isBroken
-            }
+      }
+      prismicAnnouncementBanner {
+        id
+        last_publication_date
+        data {
+          show_banner
+          message {
+            richText
+          }
+          link {
+            url
+            link_type
+            target
+            isBroken
           }
         }
       }
-    `}
-    render={(data) => <Layout {...props} data={data} />}
-  />
-)
+    }
+  `)
+  return <Layout {...props} data={data} />
+}
 
 const Layout = (props) => {
   const location = useLocation()

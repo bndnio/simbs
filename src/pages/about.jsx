@@ -1,89 +1,89 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import RichText from "../components/RichText"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
 import Banner from "../components/Banner"
 import Layout from "../components/layouts"
 import Slices from "../components/slices"
-import linkResolver from "../utils/linkResolver"
-import htmlSerializer from "../utils/htmlSerializer"
 
 // Query for the Blog Home content in Prismic
 export const query = graphql`
   {
     prismicAboutPage {
+      _previewable
       id
       data {
         title {
-          raw
+          richText
         }
         subtitle {
-          raw
+          richText
         }
         image {
           url
           alt
         }
         description {
-          raw
+          richText
         }
         body {
-          ... on PrismicAboutPageBodyText {
+          ... on PrismicAboutPageDataBodyText {
             slice_type
             slice_label
             primary {
               anchor
               text {
-                raw
+                richText
               }
               title {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicAboutPageBodyTeam {
+          ... on PrismicAboutPageDataBodyTeam {
             slice_type
             slice_label
             primary {
               team_section {
-                raw
+                richText
               }
             }
             items {
               position {
-                raw
+                richText
               }
               portrait {
                 url
                 alt
               }
               first_and_lastname {
-                raw
+                richText
               }
               description {
-                raw
+                richText
               }
               email
             }
           }
-          ... on PrismicAboutPageBodyInfoPanel {
+          ... on PrismicAboutPageDataBodyInfoPanel {
             slice_type
             slice_label
             primary {
               info_title {
-                raw
+                richText
               }
             }
             items {
               info_description {
-                raw
+                richText
               }
               info_image {
                 url
                 alt
               }
               info_slogan {
-                raw
+                richText
               }
             }
           }
@@ -99,24 +99,20 @@ const AboutHead = ({ page }) => {
     <div className="about-header" data-wio-id={page.id}>
       <Banner
         url={page.data.image?.url}
-        title={page.data.title && RichText.asText(page.data.title.raw)}
-        subtitle={page.data.subtitle && RichText.asText(page.data.subtitle.raw)}
+        title={page.data.title && asText(page.data.title.richText)}
+        subtitle={page.data.subtitle && asText(page.data.subtitle.richText)}
       />
 
       {page.data.description && (
         <div className="container">
-          {RichText.render(
-            page.data.description.raw,
-            linkResolver,
-            htmlSerializer
-          )}
+          <RichText field={page.data.description.richText} />
         </div>
       )}
     </div>
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Define the Blog Home & Blog Post content returned from Prismic
   const doc = data.prismicAboutPage
   if (!doc) return null

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react"
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react"
 import {
   ANNOUNCEMENT_BANNER_STORAGE_KEY,
   SITE_CHROME_BANNER_DISMISS_CLASS,
@@ -67,9 +67,14 @@ export function useSiteChrome(banner) {
   const versionKey = getAnnouncementBannerVersion(banner)
   const bannerRef = useRef(null)
 
-  const [dismissed, setDismissed] = useState(() =>
-    getInitialDismissed(versionKey)
-  )
+  // The first render must match the server-rendered HTML (React 18 treats a
+  // mismatch as a hydration error), so read the stored dismissal afterwards.
+  // Until then, the inline script in gatsby-ssr.js hides a dismissed banner.
+  const [dismissed, setDismissed] = useState(!versionKey)
+
+  useLayoutEffect(() => {
+    if (getInitialDismissed(versionKey)) setDismissed(true)
+  }, [versionKey])
 
   const dismissBanner = useCallback(() => {
     persistDismissed(versionKey)

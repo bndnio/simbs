@@ -14,7 +14,7 @@
       stroke: $color-text-primary;
       stroke-linecap: round;
 
-      &:last-of-type() {
+      &:last-of-type {
         stroke: $color-primary;
       }
     }
@@ -22,7 +22,7 @@
       font-weight: 900;
       text-anchor: middle;
 
-      &:last-of-type() {
+      &:last-of-type {
         fill: $color-primary;
       }
     }

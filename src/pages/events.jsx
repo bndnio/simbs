@@ -1,9 +1,8 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import { withPreview } from "gatsby-source-prismic"
+import { asText } from "@prismicio/client"
+import RichText from "../components/RichText"
+import { withPrismicPreview } from "gatsby-plugin-prismic-previews"
 import { graphql } from "gatsby"
-import linkResolver from "../utils/linkResolver"
-import htmlSerializer from "../utils/htmlSerializer"
 import Banner from "../components/Banner"
 import Layout from "../components/layouts"
 import Slices from "../components/slices"
@@ -12,48 +11,49 @@ import Slices from "../components/slices"
 export const query = graphql`
   {
     prismicEventsPage {
+      _previewable
       id
       data {
         title {
-          raw
+          richText
         }
         subtitle {
-          raw
+          richText
         }
         image {
           url
           alt
         }
         description {
-          raw
+          richText
         }
         body {
-          ... on PrismicEventsPageBodyText {
+          ... on PrismicEventsPageDataBodyText {
             slice_type
             slice_label
             primary {
               anchor
               text {
-                raw
+                richText
               }
               title {
-                raw
+                richText
               }
             }
           }
-          ... on PrismicEventsPageBodyTextWithEmbed {
+          ... on PrismicEventsPageDataBodyTextWithEmbed {
             slice_type
             slice_label
             primary {
               anchor
               text {
-                raw
+                richText
               }
               title {
-                raw
+                richText
               }
               raw_embed {
-                raw
+                richText
               }
             }
           }
@@ -69,24 +69,20 @@ const EventsHead = ({ page }) => {
     <div className="events-header" data-wio-id={page.id}>
       <Banner
         url={page.data.image?.url}
-        title={page.data.title && RichText.asText(page.data.title.raw)}
-        subtitle={page.data.subtitle && RichText.asText(page.data.subtitle.raw)}
+        title={page.data.title && asText(page.data.title.richText)}
+        subtitle={page.data.subtitle && asText(page.data.subtitle.richText)}
       />
 
       {page.data.description && (
         <div className="container">
-          {RichText.render(
-            page.data.description.raw,
-            linkResolver,
-            htmlSerializer
-          )}
+          <RichText field={page.data.description.richText} />
         </div>
       )}
     </div>
   )
 }
 
-export default withPreview(({ data }) => {
+export default withPrismicPreview(({ data }) => {
   // Define the Blog Home & Blog Post content returned from Prismic
   const doc = data.prismicEventsPage
   if (!doc) return null

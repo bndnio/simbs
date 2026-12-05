@@ -1,7 +1,5 @@
 import React from "react"
-import { RichText } from "prismic-reactjs"
-import linkResolver from "../../utils/linkResolver"
-import htmlSerializer from "../../utils/htmlSerializer"
+import RichText from "../RichText"
 
 function InfoImage({ image }) {
   if (!image) return <div className="image-placeholder" />
@@ -15,12 +13,8 @@ function InfoSection({ section, opposite }) {
     <div className={`info-section ${opposite ? "opposite" : ""}`}>
       <InfoImage image={section.info_image} />
       <div className="info-content">
-        {RichText.render(section.info_slogan.raw, linkResolver, htmlSerializer)}
-        {RichText.render(
-          section.info_description.raw,
-          linkResolver,
-          htmlSerializer
-        )}
+        <RichText field={section.info_slogan.richText} />
+        <RichText field={section.info_description.richText} />
       </div>
     </div>
   )
@@ -33,11 +27,7 @@ export default function InfoPanel({ slice }) {
   return (
     <div className="info-panel-wrapper">
       <div className="info-panel container">
-        {RichText.render(
-          slice.primary.info_title.raw,
-          linkResolver,
-          htmlSerializer
-        )}
+        <RichText field={slice.primary.info_title.richText} />
         {infoSections.map((section, i) => (
           <InfoSection section={section} opposite={i % 2} key={i} />
         ))}

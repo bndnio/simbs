@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { StaticQuery, graphql } from "gatsby"
-import { Link } from "gatsby"
+import { graphql, Link, useStaticQuery } from "gatsby"
 import SimbsLandscapeLogo from "../../images/simbs-logo-landscape.svg"
 
 // The debounce function receives our function as a parameter
@@ -35,40 +34,54 @@ function NavItems({ navItems, list }) {
   )
 }
 
+// Gatsby's Link only handles internal routes, so external pages (like the
+// merch store) get a plain anchor
+function NavLink({ to, className, selectedClassName, children }) {
+  if (/^https?:\/\//.test(to)) {
+    return (
+      <a className={className} href={to}>
+        {children}
+      </a>
+    )
+  }
+
+  return (
+    <Link
+      className={className}
+      to={to}
+      getProps={({ isCurrent, isPartiallyCurrent }) => {
+        if (isCurrent && isPartiallyCurrent)
+          return {
+            className: selectedClassName,
+          }
+      }}
+    >
+      {children}
+    </Link>
+  )
+}
+
 function NavItem({ navItem, list }) {
   if (!navItem) return null
 
   if (list) {
     return (
       <li className="nav-item">
-        <Link
-          to={navItem.page}
-          getProps={({ isCurrent, isPartiallyCurrent }) => {
-            if (isCurrent && isPartiallyCurrent)
-              return {
-                className: "nav-item selected",
-              }
-          }}
-        >
+        <NavLink to={navItem.page} selectedClassName="nav-item selected">
           {navItem.page_name}
-        </Link>
+        </NavLink>
       </li>
     )
   }
 
   return (
-    <Link
+    <NavLink
       className="nav-item btn btn-link"
       to={navItem.page}
-      getProps={({ isCurrent, isPartiallyCurrent }) => {
-        if (isCurrent && isPartiallyCurrent)
-          return {
-            className: "nav-item btn btn-link selected",
-          }
-      }}
+      selectedClassName="nav-item btn btn-link selected"
     >
       {navItem.page_name}
-    </Link>
+    </NavLink>
   )
 }
 
@@ -159,31 +172,27 @@ function Nav({ clearNav, data, navbarTop }) {
   )
 }
 
-export default function (props) {
-  return (
-    <StaticQuery
-      query={graphql`
-        query NavQuery {
-          allPrismicNavigation {
-            edges {
-              node {
-                id
-                data {
-                  navto {
-                    page
-                    page_name
-                  }
-                  logo {
-                    url
-                    alt
-                  }
-                }
+export default function NavWithData(props) {
+  const data = useStaticQuery(graphql`
+    query NavQuery {
+      allPrismicNavigation {
+        edges {
+          node {
+            id
+            data {
+              navto {
+                page
+                page_name
+              }
+              logo {
+                url
+                alt
               }
             }
           }
         }
-      `}
-      render={(data) => <Nav {...props} data={data}></Nav>}
-    />
-  )
+      }
+    }
+  `)
+  return <Nav {...props} data={data} />
 }

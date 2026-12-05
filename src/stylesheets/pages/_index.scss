@@ -1,3 +1,5 @@
+@use "sass:color";
+
 .home {
   h2 {
     text-align: center;
@@ -12,7 +14,7 @@
     }
 
     .banner-content-unit {
-      background-color: change-color($color: #222, $alpha: 0.5);
+      background-color: color.change($color: #222, $alpha: 0.5);
     }
 
     .btn {
@@ -29,7 +31,7 @@
 }
 
 .home {
-  & > div:last-of-type() {
+  & > div:last-of-type {
     margin-bottom: 0;
   }
   @include for-phone-only() {
@@ -109,7 +111,7 @@
     text-anchor: middle;
     fill: $color-text-secondary;
 
-    &:last-of-type() {
+    &:last-of-type {
       fill: $color-primary;
     }
   }

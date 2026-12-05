@@ -1,3 +1,5 @@
+@use "sass:color";
+
 header {
   $navbar-height: 3rem;
 
@@ -21,14 +23,14 @@ header {
 
     transition: background-color 0.2s ease-in-out,
       border-bottom-color 0.2s ease-in-out;
-    background-color: change-color($color: $color-background, $alpha: 1);
+    background-color: color.change($color: $color-background, $alpha: 1);
     border-bottom: 1px solid
-      change-color($color: $color-background-darkest, $alpha: 1);
+      color.change($color: $color-background-darkest, $alpha: 1);
 
     &.clear-nav {
-      background-color: change-color($color: #222, $alpha: 0.4);
+      background-color: color.change($color: #222, $alpha: 0.4);
       border-bottom: 1px solid
-        change-color($color: $color-background-darkest, $alpha: 0);
+        color.change($color: $color-background-darkest, $alpha: 0);
       .nav-item {
         color: $color-text-inverted;
       }
