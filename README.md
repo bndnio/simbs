@@ -40,27 +40,34 @@ npm run format     # fix formatting and auto-fixable lint issues
 
 ## Project layout
 
-- [`src/app`](src/app): routes. The About, Advocacy, Events, Membership and Trails pages share [`src/components/StandardPage.tsx`](src/components/StandardPage.tsx).
-- [`src/slices`](src/slices): one component per Prismic slice, registered in [`src/slices/index.ts`](src/slices/index.ts).
+- [`src/app`](src/app): routes. Pages built from the `page` type are served by [`src/app/[uid]`](src/app/[uid]/page.tsx); posts by [`src/app/news/[uid]`](src/app/news/[uid]/page.tsx).
+- [`src/slices`](src/slices): one folder per Prismic slice, with its model (`model.json`) and component (`index.tsx`). The CLI generates [`src/slices/index.ts`](src/slices/index.ts).
 - [`src/lib/content.ts`](src/lib/content.ts): Prismic queries.
 - [`src/stylesheets`](src/stylesheets): Sass, built on [Spectre.css](https://picturepan2.github.io/spectre/).
 - Redirects (including the `/join` and `/donate` shortcuts) are in [`next.config.ts`](next.config.ts).
 
 ## Prismic
 
-### Content models and types
+### Pages and slices
 
-The content models live in [`customtypes`](customtypes), and [`prismic.config.json`](prismic.config.json) maps each type to its URL. TypeScript types for the models are generated into [`prismicio-types.d.ts`](prismicio-types.d.ts) with the [Prismic CLI](https://prismic.io/docs/cli):
+Most pages are documents of the `page` type, built from shared slices, so a new page needs no code: create a `page` in Prismic and its UID becomes its URL. Posts use the same slices. The Post List slice shows the latest posts or all of them, optionally with the category filter.
+
+### Content models
+
+Content models live in [`customtypes`](customtypes) and [`src/slices`](src/slices), and are synced with the [Prismic CLI](https://prismic.io/docs/cli). Log in with `npx prismic login`, then:
 
 ```bash
+npx prismic pull     # update local models from Prismic
+npx prismic status   # see what differs before a push
+npx prismic push     # send local model changes to Prismic
 npx prismic gen types
 ```
 
-Regenerate them whenever a model changes.
+The CLI rewrites [`prismic.config.json`](prismic.config.json) and keeps only the routes of page types there, so routes for the other types are in [`src/prismicio.ts`](src/prismicio.ts). Regenerate the TypeScript types ([`prismicio-types.d.ts`](prismicio-types.d.ts)) whenever a model changes.
 
 ### Previews
 
-Prismic's preview settings point to the site's domain with `/preview` as the route. That route turns on Next.js [Draft Mode](https://nextjs.org/docs/app/guides/draft-mode) and redirects to the previewed page, which then renders draft content. The Prismic toolbar's "exit preview" calls `/api/exit-preview`. Unpublished posts can be previewed too.
+Prismic's preview settings point to the site's domain with `/preview` as the route. That route turns on Next.js [Draft Mode](https://nextjs.org/docs/app/guides/draft-mode) and redirects to the previewed page, which then renders draft content. The Prismic toolbar's "exit preview" calls `/api/exit-preview`. Unpublished posts and pages can be previewed too.
 
 ## Dependency install scripts
 
