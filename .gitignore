@@ -1,5 +1,3 @@
-public
-
 # Created by https://www.toptal.com/developers/gitignore/api/vscode,yarn,macos,windows,react,node
 # Edit at https://www.toptal.com/developers/gitignore?templates=vscode,yarn,macos,windows,react,node
 
@@ -121,12 +119,6 @@ typings/
 .nuxt
 dist
 
-# Gatsby files
-.cache/
-# Comment in the public line in if your project uses Gatsby and not Next.js
-# https://nextjs.org/blog/next-9-1#public-directory-support
-# public
-
 # vuepress build output
 .vuepress/dist
 
@@ -209,3 +201,7 @@ $RECYCLE.BIN/
 .pnp.*
 
 # End of https://www.toptal.com/developers/gitignore/api/vscode,yarn,macos,windows,react,node
+
+# Next.js
+next-env.d.ts
+.netlify

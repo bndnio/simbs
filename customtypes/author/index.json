@@ -1,0 +1,25 @@
+{
+  "id": "author",
+  "label": "Author",
+  "repeatable": true,
+  "status": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "first_name": {
+        "type": "Text",
+        "config": {
+          "label": "First Name",
+          "placeholder": "Jane"
+        }
+      },
+      "last_name": {
+        "type": "Text",
+        "config": {
+          "label": "Last Name",
+          "placeholder": "Doe"
+        }
+      }
+    }
+  }
+}

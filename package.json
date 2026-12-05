@@ -1,43 +1,22 @@
 {
   "name": "simbs",
   "private": true,
-  "description": "The SIMBS website built using Gatsby connected to Prismic CMS",
+  "description": "The SIMBS website built using Next.js connected to Prismic CMS",
   "version": "0.1.0",
   "author": "Brendon",
   "dependencies": {
-    "@gatsbyjs/reach-router": "^2.0.1",
+    "@next/third-parties": "^16.5.0",
     "@prismicio/client": "^7.23.1",
+    "@prismicio/next": "^3.0.0",
     "@prismicio/react": "^3.5.1",
-    "@svgr/webpack": "^8.1.0",
-    "d3": "^7.9.2",
-    "gatsby": "^5.16.1",
-    "gatsby-plugin-image": "^3.16.0",
-    "gatsby-plugin-manifest": "^5.16.0",
-    "gatsby-plugin-prismic-previews": "^6.0.2",
-    "gatsby-plugin-react-helmet": "^6.16.0",
-    "gatsby-plugin-sass": "^6.16.0",
-    "gatsby-plugin-sharp": "^5.16.0",
-    "gatsby-source-filesystem": "^5.16.0",
-    "gatsby-source-prismic": "^6.0.3",
-    "query-string": "^10.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-helmet": "^6.1.0",
-    "react-is-visible": "^1.2.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sass": "^1.108.2",
     "spectre.css": "^0.5.9"
   },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.2"
-  },
   "keywords": [
-    "gatsby",
+    "nextjs",
     "prismic",
     "mtb",
     "victoria",
@@ -48,13 +27,13 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build": "gatsby build",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
     "format": "prettier --write . && eslint . --fix",
-    "start": "gatsby develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "npm run lint",
-    "lint": "eslint . && prettier --check ."
+    "test": "npm run lint && npm run typecheck"
   },
   "repository": {
     "type": "git",
@@ -67,23 +46,19 @@
     "node": "^24"
   },
   "allowScripts": {
-    "@parcel/watcher": true,
-    "core-js": false,
-    "core-js-pure": false,
-    "es5-ext": false,
-    "fsevents": false,
-    "gatsby": true,
-    "gatsby-cli": false,
-    "lmdb": true,
-    "msgpackr-extract": true
+    "@parcel/watcher": false
   },
-  "overrides": {
-    "cookie@<0.7.0": "^0.7.2",
-    "immutable@3": "^3.8.4",
-    "lodash@<4.18.1": "^4.18.1",
-    "path-to-regexp@0.1": "^0.1.13",
-    "sharp": "^0.35.6",
-    "webpack@5": "^5.113.0",
-    "ws@8": "^8.23.1"
+  "overrides": {},
+  "devDependencies": {
+    "@svgr/webpack": "^8.1.0",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
   }
 }
