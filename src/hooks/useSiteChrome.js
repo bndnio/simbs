@@ -12,9 +12,8 @@ import {
   isAnnouncementBannerEnabled,
 } from "../utils/announcementBanner"
 
-function getInitialDismissed(versionKey) {
+function wasDismissed(versionKey) {
   if (!versionKey) return true
-  if (typeof window === "undefined") return false
   try {
     const chrome = document.querySelector(
       `.site-chrome[data-announcement-version="${versionKey}"]`
@@ -36,6 +35,22 @@ function persistDismissed(versionKey) {
   } catch {
     // sessionStorage unavailable
   }
+}
+
+function useBannerDismissal(versionKey) {
+  const [dismissed, setDismissed] = useState(!versionKey)
+
+  // Read after hydration so the first render matches the server HTML
+  useLayoutEffect(() => {
+    if (wasDismissed(versionKey)) setDismissed(true)
+  }, [versionKey])
+
+  const dismiss = useCallback(() => {
+    persistDismissed(versionKey)
+    setDismissed(true)
+  }, [versionKey])
+
+  return [dismissed, dismiss]
 }
 
 function useNavbarBannerOffset(bannerVisible, bannerRef) {
@@ -73,19 +88,7 @@ export function useSiteChrome(banner) {
   const versionKey = getAnnouncementBannerVersion(banner)
   const bannerRef = useRef(null)
 
-  // The first render must match the server-rendered HTML (React 18 treats a
-  // mismatch as a hydration error), so read the stored dismissal afterwards.
-  // Until then, the inline script in gatsby-ssr.js hides a dismissed banner.
-  const [dismissed, setDismissed] = useState(!versionKey)
-
-  useLayoutEffect(() => {
-    if (getInitialDismissed(versionKey)) setDismissed(true)
-  }, [versionKey])
-
-  const dismissBanner = useCallback(() => {
-    persistDismissed(versionKey)
-    setDismissed(true)
-  }, [versionKey])
+  const [dismissed, dismissBanner] = useBannerDismissal(versionKey)
 
   const bannerVisible = bannerEnabled && !dismissed
   const navbarTop = useNavbarBannerOffset(bannerVisible, bannerRef)
