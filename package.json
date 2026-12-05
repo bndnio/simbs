@@ -75,7 +75,15 @@
     "gatsby": true,
     "gatsby-cli": false,
     "lmdb": true,
-    "msgpackr-extract": true,
-    "sharp": true
+    "msgpackr-extract": true
+  },
+  "overrides": {
+    "cookie@<0.7.0": "^0.7.2",
+    "immutable@3": "^3.8.4",
+    "lodash@<4.18.1": "^4.18.1",
+    "path-to-regexp@0.1": "^0.1.13",
+    "sharp": "^0.35.6",
+    "webpack@5": "^5.113.0",
+    "ws@8": "^8.23.1"
   }
 }
