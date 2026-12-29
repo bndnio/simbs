@@ -1,4 +1,4 @@
-import { asLinkAttrs, asText, type Content } from "@prismicio/client"
+import { asLinkAttrs, asText, isFilled, type Content } from "@prismicio/client"
 import { SliceZone } from "@prismicio/react"
 import { getLatestPosts, getSingleton } from "@/lib/content"
 import { imageUrl } from "@/lib/images"
@@ -45,7 +45,7 @@ function HomeSponsor({ sponsor }: { sponsor: Sponsor }) {
   const logo = (
     <img
       src={imageUrl(sponsor.logo) ?? undefined}
-      alt={sponsor.logo.alt ?? undefined}
+      alt={sponsor.logo.alt || (sponsor.name ?? "")}
     />
   )
   if (sponsor.link.link_type !== "Web") return logo
@@ -121,7 +121,9 @@ export default async function HomePage() {
       <SliceZone slices={home.data.body} components={components} />
       <HomeSponsors
         title={home.data.sponsors_title}
-        sponsors={sponsors.data.sponsor}
+        sponsors={sponsors.data.sponsor.filter((sponsor) =>
+          isFilled.image(sponsor.logo)
+        )}
       />
       <HomeNews posts={posts.map(toPostSummary)} />
       <FacebookFeed />
