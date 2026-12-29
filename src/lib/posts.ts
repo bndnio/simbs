@@ -38,7 +38,7 @@ export function postAuthor(post: Content.PostDocument) {
   const { author } = post.data
   if (!isFilled.contentRelationship(author)) return null
   const { first_name, last_name } = (author.data ?? {}) as AuthorData
-  return `${first_name} ${last_name}`
+  return [first_name, last_name].filter(Boolean).join(" ") || null
 }
 
 export function postCategories(post: Content.PostDocument): CategoryTag[] {
@@ -71,7 +71,11 @@ export function toPostSummary(post: Content.PostDocument): PostSummary {
     title: postTitle(post),
     date: postDate(post),
     author: postAuthor(post),
-    cardImage: imageUrl(post.data.banner, { ar: "16:9", fit: "crop" }),
+    cardImage: imageUrl(post.data.banner, {
+      ar: "16:9",
+      fit: "crop",
+      w: 800,
+    }),
     categories: postCategories(post),
     excerpt: postExcerpt(post),
   }

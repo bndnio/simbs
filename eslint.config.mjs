@@ -10,7 +10,8 @@ export default defineConfig([
   {
     rules: {
       "prettier/prettier": "warn",
-      // Prismic's image CDN (imgix) already resizes and compresses images
+      // Prismic's image CDN (imgix) resizes and compresses images, using the
+      // sizes set in src/lib/images.ts
       "@next/next/no-img-element": "off",
     },
   },

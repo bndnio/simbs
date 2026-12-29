@@ -1,6 +1,7 @@
 import { Fragment } from "react"
 import {
   asLinkAttrs,
+  isFilled,
   type Content,
   type RichTextField,
 } from "@prismicio/client"
@@ -20,8 +21,8 @@ function SponsorLogo({ sponsor }: { sponsor: Sponsor }) {
   return (
     <a href={href} rel="noopener" target={target}>
       <img
-        src={imageUrl(sponsor.logo, { height: 100 }) ?? undefined}
-        alt={sponsor.logo.alt ?? undefined}
+        src={imageUrl(sponsor.logo, { h: 200 }) ?? undefined}
+        alt={sponsor.logo.alt || (sponsor.name ?? "")}
         className="sponsor"
       />
     </a>
@@ -35,6 +36,7 @@ function SponsorTiers({ sponsors }: { sponsors: Sponsor[] }) {
       <div className="sponsors-row">
         {sponsors
           .filter((sponsor) => sponsor.tier === tier)
+          .filter((sponsor) => isFilled.image(sponsor.logo))
           .map((sponsor, i) => (
             <SponsorLogo sponsor={sponsor} key={i} />
           ))}
@@ -64,7 +66,10 @@ export default function Footer({
             </a>
           </li>
           <li className="social-item">
-            <a href="https://www.instagram.com/southislandmountainbikesociety">
+            <a
+              href="https://www.instagram.com/southislandmountainbikesociety"
+              title="Instagram"
+            >
               <InstagramLogo />
             </a>
           </li>

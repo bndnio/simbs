@@ -28,6 +28,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node -e \"fs.rmSync('.next/cache/fetch-cache', { recursive: true, force: true })\"",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
