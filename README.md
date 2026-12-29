@@ -69,6 +69,33 @@ The CLI rewrites [`prismic.config.json`](prismic.config.json) and keeps only the
 
 Prismic's preview settings point to the site's domain with `/preview` as the route. That route turns on Next.js [Draft Mode](https://nextjs.org/docs/app/guides/draft-mode) and redirects to the previewed page, which then renders draft content. The Prismic toolbar's "exit preview" calls `/api/exit-preview`. Unpublished posts and pages can be previewed too.
 
+## Ride map
+
+[`/map`](src/app/map/page.tsx) is an interactive 3D guide for visiting riders, drawn with [MapLibre GL](https://maplibre.org/). The components are in [`src/components/rideMap`](src/components/rideMap), and the map's look is one function of what's selected, in [`mapStyle.ts`](src/lib/rideMap/mapStyle.ts).
+
+What to edit:
+
+- Riding areas, their descriptions, trailheads and SIMBS community routes: [`areas.ts`](src/lib/rideMap/areas.ts)
+- Places visitors arrive: [`arrivals.ts`](src/lib/rideMap/arrivals.ts)
+- Which trails and places are included: [`scripts/ride-map`](scripts/ride-map)
+
+Then rebuild the generated data in [`public/ride-map`](public/ride-map) and [`src/data/rideMap`](src/data/rideMap), and commit it:
+
+```bash
+npm run build:ride-map
+```
+
+Downloads are cached in `.ride-map-cache`. Delete that folder to pick up new trails and places from OpenStreetMap.
+
+Where the data comes from:
+
+- **Trails, greenways, ferries, shops and other places:** [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL, credited on the map). To fix a trail, fix it there.
+- **Terrain and elevation:** [Mapterhorn](https://mapterhorn.com/attribution). **Base map tiles:** [OpenFreeMap](https://openfreemap.org). Both load in the visitor's browser and need no key.
+- **Travel times:** [BRouter](https://brouter.de) for bikes and [OSRM](https://project-osrm.org) for cars, without traffic. Bus stops were picked from BC Transit's schedule data and are listed in [`access.ts`](scripts/ride-map/access.ts).
+- **Trailforks:** links and its official route widgets only. [Its data policy](https://trailforks.com/about/data) allows other uses only through an API key that it grants.
+- **Strava:** links only. [Its API policy](https://www.strava.com/legal/api_policy) doesn't allow showing other riders' data.
+- **SIMBS:** news and sponsors come from Prismic. Difficulty ratings that OpenStreetMap lacks come from SIMBS posts.
+
 ## Dependency install scripts
 
 The `allowScripts` field in `package.json` records which dependencies' install scripts have been reviewed and approved (`true`) or denied (`false`). If `npm install` warns about unreviewed install scripts after adding or upgrading a package, list them with `npm approve-scripts --allow-scripts-pending`, then use `npm approve-scripts <pkg>` or `npm deny-scripts <pkg>`.

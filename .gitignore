@@ -205,3 +205,6 @@ $RECYCLE.BIN/
 # Next.js
 next-env.d.ts
 .netlify
+
+# Downloads cached by the ride map build script
+.ride-map-cache

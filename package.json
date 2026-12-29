@@ -10,6 +10,7 @@
     "@prismicio/client": "^7.23.1",
     "@prismicio/next": "^3.0.0",
     "@prismicio/react": "^3.5.1",
+    "maplibre-gl": "^6.23.1",
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -35,7 +36,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write . && eslint . --fix",
     "test": "npm run lint && npm run typecheck",
-    "migrate:pages": "node scripts/migrate-pages.ts"
+    "migrate:pages": "node scripts/migrate-pages.ts",
+    "build:ride-map": "node scripts/ride-map/build.ts"
   },
   "repository": {
     "type": "git",
@@ -53,6 +55,7 @@
   "overrides": {},
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -61,6 +64,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3"
   }
 }

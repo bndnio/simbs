@@ -6,3 +6,6 @@ customtypes
 src/slices/index.ts
 src/slices/*/model.json
 prismic.config.json
+public/ride-map
+src/data/rideMap
+.ride-map-cache
