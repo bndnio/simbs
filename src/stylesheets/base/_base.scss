@@ -8,11 +8,8 @@
   background: #fff7c7; /* Gecko Browsers */
 }
 
-// Gatsby "Fixers"
 html,
-body,
-#___gatsby,
-#gatsby-focus-wrapper {
+body {
   display: flex;
   flex-direction: column;
   width: 100%;

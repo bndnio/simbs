@@ -2,7 +2,7 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/c52d7f93-80d5-44c5-ad4f-3bbb2ea02def/deploy-status)](https://app.netlify.com/sites/simbs/deploys)
 
-This application is built using [Gatsby](https://www.gatsbyjs.com/) 5 and [React](https://react.dev/) 18, backed by a [Prismic](https://prismic.io) CMS, and hosted on [Netlify](https://www.netlify.com/).
+This application is built with [Next.js](https://nextjs.org/) 16 (App Router) and [React](https://react.dev/) 19 in TypeScript, backed by a [Prismic](https://prismic.io) CMS, and hosted on [Netlify](https://www.netlify.com/).
 
 ## Requirements
 
@@ -11,53 +11,60 @@ This application is built using [Gatsby](https://www.gatsbyjs.com/) 5 and [React
 
 ## Launch this project in your local environment
 
-Run the following commands:
-
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-Then you can access it at [http://localhost:8000](http://localhost:8000). The GraphQL explorer is at [http://localhost:8000/\_\_\_graphql](http://localhost:8000/___graphql).
+Then open [http://localhost:3000](http://localhost:3000).
 
-Content is fetched from the `simbs` Prismic repository at build time. The repository's API is public, so no token is needed. If it is ever made private, set an `API_KEY` environment variable with a Prismic access token.
+Content is fetched from the `simbs` Prismic repository. The repository's API is public, so no token is needed. If it is ever made private, set a `PRISMIC_ACCESS_TOKEN` environment variable with a Prismic access token.
 
 ## Building for production
 
-Run the following command to compile the project:
-
 ```bash
 npm run build
+npm start  # serves the production build on http://localhost:3000
 ```
 
-Then deploy the `public` folder to a static hosting service. To test the production build locally, use `npm run serve`. Run `npm run clean` if you see stale data or caching issues.
+Pages are prerendered at build time and cached until the next deploy, so publishing in Prismic shows up once Netlify rebuilds the site. Netlify detects Next.js and deploys it with its Next.js runtime, which also runs the preview routes ([`netlify.toml`](netlify.toml)).
 
-## Linting and formatting
+## Linting, formatting and types
 
 ```bash
-npm run lint    # ESLint + Prettier check (also runs in CI)
-npm run format  # Fix formatting and auto-fixable lint issues
+npm run lint       # ESLint + Prettier check
+npm run typecheck  # TypeScript
+npm test           # both, as CI runs them
+npm run format     # fix formatting and auto-fixable lint issues
 ```
+
+## Project layout
+
+- [`src/app`](src/app): routes. The About, Advocacy, Events, Membership and Trails pages share [`src/components/StandardPage.tsx`](src/components/StandardPage.tsx).
+- [`src/slices`](src/slices): one component per Prismic slice, registered in [`src/slices/index.ts`](src/slices/index.ts).
+- [`src/lib/content.ts`](src/lib/content.ts): Prismic queries.
+- [`src/stylesheets`](src/stylesheets): Sass, built on [Spectre.css](https://picturepan2.github.io/spectre/).
+- Redirects (including the `/join` and `/donate` shortcuts) are in [`next.config.ts`](next.config.ts).
 
 ## Prismic
 
-### Content models
+### Content models and types
 
-The site uses the [`gatsby-source-prismic`](https://github.com/prismicio/prismic-gatsby/tree/main/docs) plugin, which needs a JSON model for each Custom Type. The models live in [`src/schemas`](src/schemas) and are registered in [`src/schemas/index.js`](src/schemas/index.js).
+The content models live in [`customtypes`](customtypes), and [`prismic.config.json`](prismic.config.json) maps each type to its URL. TypeScript types for the models are generated into [`prismicio-types.d.ts`](prismicio-types.d.ts) with the [Prismic CLI](https://prismic.io/docs/cli):
 
-When you change a Custom Type in Prismic, copy its JSON from the Custom Type editor (the "JSON editor" tab) into the matching file in `src/schemas`. For a new Custom Type, also add it to `src/schemas/index.js`. Documents of types without a model are skipped, and the build prints a warning listing them.
+```bash
+npx prismic gen types
+```
+
+Regenerate them whenever a model changes.
 
 ### Previews
 
-Previews use [`gatsby-plugin-prismic-previews`](https://github.com/prismicio/prismic-gatsby/blob/main/docs/06-preview-drafts.md). In Prismic, under **Settings → Previews**, the preview should point to the site's domain with `/preview` as the route. Pages opt into previews with `withPrismicPreview` and a `_previewable` field in their query. Unpublished posts are rendered with the template listed in [`src/utils/prismicPreviews.js`](src/utils/prismicPreviews.js).
-
-### A note on Gatsby support
-
-Prismic no longer officially supports Gatsby, and the Gatsby plugins (`gatsby-source-prismic` and `gatsby-plugin-prismic-previews` v6) are no longer maintained. Their documentation lives in the archived [prismicio/prismic-gatsby](https://github.com/prismicio/prismic-gatsby/tree/main/docs) repository. They work with Gatsby 5, but a future move to a framework Prismic supports, such as Next.js, is the long-term path.
+Prismic's preview settings point to the site's domain with `/preview` as the route. That route turns on Next.js [Draft Mode](https://nextjs.org/docs/app/guides/draft-mode) and redirects to the previewed page, which then renders draft content. The Prismic toolbar's "exit preview" calls `/api/exit-preview`. Unpublished posts can be previewed too.
 
 ## Dependency install scripts
 
-The `allowScripts` field in `package.json` records which dependencies' install scripts have been reviewed and approved (`true`) or denied (`false`). If `npm install` warns about unreviewed install scripts after adding or upgrading a package, list them with `npm approve-scripts --allow-scripts-pending`, then use `npm approve-scripts <pkg>` or `npm deny-scripts <pkg>`. Native modules such as `sharp` and `lmdb` need their scripts to work.
+The `allowScripts` field in `package.json` records which dependencies' install scripts have been reviewed and approved (`true`) or denied (`false`). If `npm install` warns about unreviewed install scripts after adding or upgrading a package, list them with `npm approve-scripts --allow-scripts-pending`, then use `npm approve-scripts <pkg>` or `npm deny-scripts <pkg>`.
 
 ## (Inherited) License
 

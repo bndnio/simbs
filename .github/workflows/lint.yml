@@ -1,16 +1,14 @@
 name: Lint
 
 on:
-  # Trigger the workflow on push or pull request,
-  # but only for the main branch
+  # Trigger the workflow on pushes to main and on every pull request, including
+  # one that targets another branch
   push:
     branches:
       - main
   # Replace pull_request with pull_request_target if you
   # plan to use this action with forks, see the Limitations section
   pull_request:
-    branches:
-      - main
 
 # Down scope as necessary via https://docs.github.com/en/actions/security-guides/automatic-token-authentication#modifying-the-permissions-for-the-github_token
 permissions:
@@ -41,3 +39,9 @@ jobs:
         with:
           eslint: true
           prettier: true
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
