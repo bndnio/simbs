@@ -3,6 +3,10 @@
 //
 //   node scripts/migrate-pages.ts            # dry run: shows what it would create
 //   PRISMIC_WRITE_TOKEN=... node scripts/migrate-pages.ts --write
+//
+// Use --write once. The script only sees published pages, not ones waiting in
+// the migration release, so a second run would create them again. If a run
+// fails partway, delete the pages it created in Prismic before trying again.
 
 import {
   createClient,
@@ -10,7 +14,11 @@ import {
   createWriteClient,
 } from "@prismicio/client"
 import prismicConfig from "../prismic.config.json" with { type: "json" }
-import { legacyPages, toPageData } from "../src/lib/legacyPages.ts"
+import {
+  legacyPages,
+  toPageData,
+  unsupportedSlices,
+} from "../src/lib/legacyPages.ts"
 
 const { repositoryName } = prismicConfig
 const write = process.argv.includes("--write")
@@ -43,6 +51,7 @@ const existingPages = new Set(
   (await client.getAllByType("page")).map((page) => page.uid)
 )
 const migration = createMigration()
+let incomplete = false
 
 for (const { uid, type, metaTitle } of legacyPages) {
   if (existingPages.has(uid)) {
@@ -50,6 +59,7 @@ for (const { uid, type, metaTitle } of legacyPages) {
     continue
   }
   const legacy = await client.getSingle(type)
+  if (unsupportedSlices(legacy).length) incomplete = true
   const data = forMigration(toPageData(legacy, metaTitle))
   const slices = (data as { slices: { slice_type: string }[] }).slices
   console.log(
@@ -61,7 +71,12 @@ for (const { uid, type, metaTitle } of legacyPages) {
   )
 }
 
-if (!write) {
+if (incomplete) {
+  console.error(
+    "\nStopped: the slices left out above would be lost. Remove them from the old pages or add them to the page type first."
+  )
+  process.exitCode = 1
+} else if (!write) {
   console.log(
     "\nDry run. Add --write to create these in the migration release."
   )
@@ -69,15 +84,22 @@ if (!write) {
   const writeToken = process.env.PRISMIC_WRITE_TOKEN
   if (!writeToken) throw new Error("Set PRISMIC_WRITE_TOKEN to a write token")
   const writeClient = createWriteClient(repositoryName, { writeToken })
-  await writeClient.migrate(migration, {
-    reporter: (event) => {
-      if (event.type === "documents:creating") {
-        console.log(
-          `  ${event.data.current}/${event.data.total} ${event.data.document.title}`
-        )
-      }
-    },
-  })
+  try {
+    await writeClient.migrate(migration, {
+      reporter: (event) => {
+        if (event.type === "documents:creating") {
+          console.log(
+            `  ${event.data.current}/${event.data.total} ${event.data.document.title}`
+          )
+        }
+      },
+    })
+  } catch (error) {
+    console.error(
+      "\nFailed partway. Delete the pages it created from the migration release in Prismic before running this again."
+    )
+    throw error
+  }
   console.log(
     "\nDone. Review the migration release in Prismic, then publish it."
   )
