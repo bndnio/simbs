@@ -5,6 +5,7 @@ type ImgixURLParams = NonNullable<Parameters<typeof asImageSrc>[1]>
 const defaultParams: ImgixURLParams = {
   auto: ["compress", "format"],
   fit: "max",
+  w: 2000,
   q: 50,
 }
 
