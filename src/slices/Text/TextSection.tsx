@@ -3,6 +3,7 @@ import {
   type KeyTextField,
   type RichTextField,
 } from "@prismicio/client"
+import Embed from "@/components/Embed"
 import RichText from "@/components/RichText"
 
 export default function TextSection({
@@ -22,9 +23,7 @@ export default function TextSection({
         <header>
           <RichText field={title} />
         </header>
-        {rawEmbed && (
-          <div dangerouslySetInnerHTML={{ __html: asText(rawEmbed) }} />
-        )}
+        {rawEmbed && <Embed html={asText(rawEmbed)} />}
         <RichText field={text} />
       </div>
     </section>
