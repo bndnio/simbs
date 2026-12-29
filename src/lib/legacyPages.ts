@@ -42,10 +42,16 @@ const allPostsWithCategoryFilter = {
   items: [],
 } satisfies Content.PostListSlice
 
+// Slices the old page types allow but the page type doesn't. The site leaves
+// them out, so that one of them can't stop a deploy.
+export function unsupportedSlices(document: LegacyPageDocument) {
+  if (document.type === "blog_home") return []
+  return document.data.body
+    .map((slice) => slice.slice_type as string)
+    .filter((sliceType) => !pageSliceTypes.has(sliceType))
+}
+
 function toPageSlice(slice: { slice_type: string; primary: object }) {
-  if (!pageSliceTypes.has(slice.slice_type)) {
-    throw new Error(`The page type has no "${slice.slice_type}" slice`)
-  }
   const { primary } = slice
   // The membership page's copy of this slice spelled its caption "iamge_caption"
   const fixedPrimary =
@@ -81,11 +87,17 @@ export function toPageData(
     return { ...shared, description: [], slices: [allPostsWithCategoryFilter] }
   }
 
+  for (const sliceType of unsupportedSlices(document)) {
+    console.warn(
+      `Left a "${sliceType}" slice out of ${document.type}: the page type doesn't have it`
+    )
+  }
+
   return {
     ...shared,
     description: document.data.description,
-    slices: document.data.body.map(
-      toPageSlice
-    ) as Content.PageDocumentData["slices"],
+    slices: document.data.body
+      .filter((slice) => pageSliceTypes.has(slice.slice_type))
+      .map(toPageSlice) as Content.PageDocumentData["slices"],
   }
 }

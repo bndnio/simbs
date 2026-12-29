@@ -1,5 +1,6 @@
 import { asText, type Content } from "@prismicio/client"
 import type { SliceComponentProps } from "@prismicio/react"
+import Embed from "@/components/Embed"
 
 export default function Media({
   slice,
@@ -10,11 +11,9 @@ export default function Media({
     <section>
       <div className="media container">
         <h3 className="media-title">{asText(slice.primary.media_title)}</h3>
-        <div
+        <Embed
           className="media-embed-wrapper"
-          dangerouslySetInnerHTML={{
-            __html: slice.primary.media_link.html ?? "",
-          }}
+          html={slice.primary.media_link.html ?? ""}
         />
         {caption && <span className="media-caption">{caption}</span>}
       </div>

@@ -50,7 +50,17 @@ npm run format     # fix formatting and auto-fixable lint issues
 
 ### Pages and slices
 
-Most pages are documents of the `page` type, built from shared slices, so a new page needs no code: create a `page` in Prismic and its UID becomes its URL. Posts use the same slices. The Post List slice shows the latest posts or all of them, optionally with the category filter.
+Most pages are documents of the `page` type, built from shared slices, so a new page needs no code: create a `page` in Prismic and its UID becomes its URL. Some addresses are taken, such as `join` and `preview`: a page with one of those UIDs is left out, with a warning in the build log ([`src/lib/reservedUids.ts`](src/lib/reservedUids.ts)). Posts use the same slices. The Post List slice shows the latest posts or all of them, optionally with the category filter.
+
+### Moving the old pages
+
+The About, Advocacy, Events, Membership, Trails and News pages used to be a content type each. Once the content models are pushed, the old Gatsby site can no longer read them, so do this only when the Next.js site has been live for a while. Then, in one sitting:
+
+1. Push the models with `npx prismic push`.
+2. Run `npm run migrate:pages` and check what it would create. It stops if a page has a slice that would be lost.
+3. Run it once more with `-- --write` and a `PRISMIC_WRITE_TOKEN`. Don't repeat it: it can't see pages that aren't published yet, so it would create them twice.
+4. Review the migration release in Prismic and publish it.
+5. Point links at the new pages, including the Trails card on the home page, then archive the old documents so nobody edits the wrong one.
 
 ### Content models
 
