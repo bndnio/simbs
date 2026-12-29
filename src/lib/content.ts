@@ -1,5 +1,6 @@
 import { NotFoundError, type Content } from "@prismicio/client"
 import { createClient } from "@/prismicio"
+import { getReservedUids } from "./reservedUids"
 
 type SingletonType = Exclude<
   Content.AllDocumentTypes,
@@ -51,8 +52,16 @@ export function getPost(uid: string) {
     .catch(nullIfMissing)
 }
 
-export function getAllPages() {
-  return createClient().getAllByType("page")
+export async function getAllPages() {
+  const [pages, reservedUids] = await Promise.all([
+    createClient().getAllByType("page"),
+    getReservedUids(),
+  ])
+  return pages.filter(({ uid }) => {
+    if (!reservedUids.has(uid)) return true
+    console.warn(`Left out the page "${uid}": that address is reserved`)
+    return false
+  })
 }
 
 // Filtering the list instead of querying by UID keeps working before the

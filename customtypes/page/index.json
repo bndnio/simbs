@@ -5,7 +5,8 @@
     "Main": {
       "uid": {
         "config": {
-          "label": "UID"
+          "label": "UID (the page's address)",
+          "placeholder": "about. Not join, donate, roses, home, admin, api or preview"
         },
         "type": "UID"
       },
