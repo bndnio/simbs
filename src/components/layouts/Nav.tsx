@@ -101,12 +101,15 @@ export default function Nav({
           <HomeLogoLink />
         </div>
         <div className="navbar-section off-canvas show-md">
-          <a
+          <button
+            type="button"
             className="off-canvas-toggle btn btn-clr"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpenOn(pathname)}
           >
             <i className="icon icon-menu"></i>
-          </a>
+          </button>
           <div className={`off-canvas-sidebar ${menuOpen ? "active" : ""}`}>
             <ul className="nav">
               <li className="nav-item">
