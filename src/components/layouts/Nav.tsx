@@ -41,17 +41,19 @@ function NavLink({
   item,
   className = "",
   selectedClassName,
+  onClick,
 }: {
   item: NavItem
   className?: string
   selectedClassName: string
+  onClick?: () => void
 }) {
   const pathname = usePathname()
   const href = item.page ?? "/"
 
   if (isExternal(href)) {
     return (
-      <a className={className || undefined} href={href}>
+      <a className={className || undefined} href={href} onClick={onClick}>
         {item.page_name}
       </a>
     )
@@ -62,15 +64,16 @@ function NavLink({
     <Link
       className={(selected ? selectedClassName : className) || undefined}
       href={href}
+      onClick={onClick}
     >
       {item.page_name}
     </Link>
   )
 }
 
-function HomeLogoLink() {
+function HomeLogoLink({ onClick }: { onClick?: () => void }) {
   return (
-    <Link href="/">
+    <Link href="/" onClick={onClick}>
       <SimbsLandscapeLogo className="logo" />
     </Link>
   )
@@ -85,9 +88,11 @@ export default function Nav({
 }) {
   const pathname = usePathname()
   const scrolled = useScrolledPastTop()
-  // The mobile menu closes when a link navigates to another page
+  // The mobile menu belongs to the page it was opened on. Its links also close
+  // it, so it isn't open again when the visitor comes back to that page.
   const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null)
   const menuOpen = menuOpenOn === pathname
+  const closeMenu = () => setMenuOpenOn(null)
 
   const clearNav = pathname === "/" && !scrolled
   const style = navbarTop != null ? { top: `${navbarTop}px` } : undefined
@@ -113,19 +118,20 @@ export default function Nav({
           <div className={`off-canvas-sidebar ${menuOpen ? "active" : ""}`}>
             <ul className="nav">
               <li className="nav-item">
-                <HomeLogoLink />
+                <HomeLogoLink onClick={closeMenu} />
               </li>
               {navItems.map((item, i) => (
                 <li className="nav-item" key={i}>
-                  <NavLink item={item} selectedClassName="nav-item selected" />
+                  <NavLink
+                    item={item}
+                    selectedClassName="nav-item selected"
+                    onClick={closeMenu}
+                  />
                 </li>
               ))}
             </ul>
           </div>
-          <div
-            className="off-canvas-overlay"
-            onClick={() => setMenuOpenOn(null)}
-          ></div>
+          <div className="off-canvas-overlay" onClick={closeMenu}></div>
         </div>
 
         {/* Center nav */}
